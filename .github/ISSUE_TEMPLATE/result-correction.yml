@@ -20,6 +20,7 @@ body:
         - Legacy series (BB-001 to BB-012, June 2026)
         - field-14 (retrospective extract, December 2026)
         - browser-3 (retrospective extract, December 2026)
+        - Pack 01 (public task or verifier)
         - A later preregistered report
         - Methodology or documentation
     validations:

@@ -7,7 +7,8 @@ credentials, or provider session identifiers.
 
 Default targets, relative to the repository root:
 
-- every file under ``docs/rounds/``
+- every file under ``docs/rounds/`` and ``docs/pack/``
+- Pack 01 briefs, fixtures, verifiers and controls under ``tasks/``
 - the legacy scaffold logs ``runs/*/agents/agy/agy-cli.log``
 
 Paths given on the command line replace the default targets.
@@ -29,6 +30,7 @@ from pathlib import Path
 from typing import Callable, Iterable, Optional, Sequence
 
 ROUNDS_DIR = "docs/rounds"
+EXPORTS = (ROUNDS_DIR, "docs/pack")
 LEGACY_LOG_GLOB = "runs/*/agents/agy/agy-cli.log"
 
 # Text formats that can be scanned line by line. Anything else under
@@ -196,7 +198,7 @@ def _is_under(path: Path, parent: Path) -> bool:
 def scan_file(path: Path, root: Path) -> list[Finding]:
     shown = _display(path, root)
     findings: list[Finding] = []
-    in_rounds = _is_under(path.parent, root / ROUNDS_DIR)
+    in_rounds = any(_is_under(path.parent, root / folder) for folder in EXPORTS)
 
     def add(line: int, rule_id: str, category: str) -> None:
         findings.append(Finding(shown, line, rule_id, category))
@@ -239,9 +241,14 @@ def _walk(path: Path) -> Iterable[Path]:
 
 def default_targets(root: Path) -> list[Path]:
     targets: list[Path] = []
-    rounds = root / ROUNDS_DIR
-    if rounds.is_dir():
-        targets.extend(_walk(rounds))
+    for folder in EXPORTS:
+        if (root / folder).is_dir():
+            targets.extend(_walk(root / folder))
+    for item in sorted((root / "tasks").glob("BB-01[3-6]-*")):
+        targets.extend(f for f in _walk(item) if "__pycache__" not in f.parts)
+    guide = root / "tasks" / "pack-01.md"
+    if guide.exists() or guide.is_symlink():
+        targets.append(guide)
     targets.extend(sorted(root.glob(LEGACY_LOG_GLOB)))
     return targets
 
@@ -271,7 +278,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "paths",
         nargs="*",
         type=Path,
-        help=f"files or directories to scan (default: {ROUNDS_DIR}/ and {LEGACY_LOG_GLOB})",
+        help=f"files or directories to scan (default: {ROUNDS_DIR}/, docs/pack/, Pack 01 tasks and {LEGACY_LOG_GLOB})",
     )
     parser.add_argument(
         "--root",

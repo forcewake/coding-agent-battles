@@ -1,0 +1,327 @@
+[
+  {
+    "id": "empty-history",
+    "critical": false,
+    "input": {
+      "events": [],
+      "queries": [
+        {"warehouse": "W", "at": 0},
+        {"warehouse": "E", "at": 10}
+      ]
+    },
+    "expected": [
+      {"stock": {}, "rejected": []},
+      {"stock": {}, "rejected": []}
+    ]
+  },
+  {
+    "id": "receive-reserve-release-ship",
+    "critical": false,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "a", "at": 0, "op": "receive", "lines": {"bag": 10, "cap": 5}},
+        {"warehouse": "W", "id": "b", "at": 1, "op": "reserve", "lines": {"bag": 6, "cap": 2}, "order": "B"},
+        {"warehouse": "W", "id": "c", "at": 2, "op": "reserve", "lines": {"bag": 3}, "order": "B"},
+        {"warehouse": "W", "id": "d", "at": 3, "op": "release", "lines": {"bag": 2}, "order": "B"},
+        {"warehouse": "W", "id": "e", "at": 4, "op": "ship", "lines": {"bag": 7, "cap": 1}, "order": "B"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 2},
+        {"warehouse": "W", "at": 3},
+        {"warehouse": "W", "at": 4}
+      ]
+    },
+    "expected": [
+      {"stock": {"bag": [10, 9, 1], "cap": [5, 2, 3]}, "rejected": []},
+      {"stock": {"bag": [10, 7, 3], "cap": [5, 2, 3]}, "rejected": []},
+      {"stock": {"bag": [3, 0, 3], "cap": [4, 1, 3]}, "rejected": []}
+    ]
+  },
+  {
+    "id": "late-delivery-and-repeated-cutoffs",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "a", "at": 8, "op": "ship", "lines": {"bag": 3}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 4, "op": "reserve", "lines": {"bag": 4}, "order": "A"},
+        {"warehouse": "W", "id": "c", "at": 2, "op": "receive", "lines": {"bag": 5}},
+        {"warehouse": "W", "id": "d", "at": 7, "op": "release", "lines": {"bag": 1}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 8},
+        {"warehouse": "W", "at": 1},
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 8},
+        {"warehouse": "W", "at": 7}
+      ]
+    },
+    "expected": [
+      {"stock": {"bag": [2, 0, 2]}, "rejected": []},
+      {"stock": {}, "rejected": []},
+      {"stock": {"bag": [5, 4, 1]}, "rejected": []},
+      {"stock": {"bag": [2, 0, 2]}, "rejected": []},
+      {"stock": {"bag": [5, 3, 2]}, "rejected": []}
+    ]
+  },
+  {
+    "id": "same-time-arrival-order",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "z", "at": 5, "op": "reserve", "lines": {"mug": 1}, "order": "A"},
+        {"warehouse": "W", "id": "x", "at": 5, "op": "receive", "lines": {"mug": 2}},
+        {"warehouse": "W", "id": "b", "at": 5, "op": "reserve", "lines": {"mug": 2}, "order": "B"},
+        {"warehouse": "W", "id": "a", "at": 5, "op": "reserve", "lines": {"mug": 1}, "order": "A"},
+        {"warehouse": "W", "id": "p", "at": 5, "op": "ship", "lines": {"mug": 2}, "order": "B"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 5}
+      ]
+    },
+    "expected": [
+      {"stock": {}, "rejected": []},
+      {"stock": {"mug": [0, 0, 0]}, "rejected": ["z", "a"]}
+    ]
+  },
+  {
+    "id": "identical-retries",
+    "critical": false,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"usb": 9}},
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"usb": 9}},
+        {"warehouse": "W", "id": "h", "at": 2, "op": "reserve", "lines": {"usb": 3}, "order": "A"},
+        {"warehouse": "W", "id": "h", "at": 2, "op": "reserve", "lines": {"usb": 3}, "order": "A"},
+        {"warehouse": "W", "id": "s", "at": 3, "op": "ship", "lines": {"usb": 2}, "order": "A"},
+        {"warehouse": "W", "id": "s", "at": 3, "op": "ship", "lines": {"usb": 2}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 3}
+      ]
+    },
+    "expected": [
+      {"stock": {"usb": [7, 1, 6]}, "rejected": []}
+    ]
+  },
+  {
+    "id": "backdated-retry-before-cutoff",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 8, "op": "receive", "lines": {"cap": 10}},
+        {"warehouse": "W", "id": "h", "at": 4, "op": "reserve", "lines": {"cap": 2}, "order": "A"},
+        {"warehouse": "W", "id": "r", "at": 2, "op": "receive", "lines": {"cap": 4}},
+        {"warehouse": "W", "id": "s", "at": 9, "op": "reserve", "lines": {"cap": 6}, "order": "B"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 3},
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 9}
+      ]
+    },
+    "expected": [
+      {"stock": {}, "rejected": []},
+      {"stock": {}, "rejected": ["h"]},
+      {"stock": {"cap": [10, 6, 4]}, "rejected": ["h"]}
+    ]
+  },
+  {
+    "id": "rejected-id-stays-consumed",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"tag": 4}},
+        {"warehouse": "W", "id": "h", "at": 2, "op": "reserve", "lines": {"tag": 6}, "order": "A"},
+        {"warehouse": "W", "id": "v", "at": 3, "op": "receive", "lines": {"tag": 3}},
+        {"warehouse": "W", "id": "h", "at": 4, "op": "reserve", "lines": {"tag": 6}, "order": "A"},
+        {"warehouse": "W", "id": "x", "at": 5, "op": "ship", "lines": {"tag": 2}, "order": "A"},
+        {"warehouse": "W", "id": "y", "at": 6, "op": "reserve", "lines": {"tag": 7}, "order": "B"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 6}
+      ]
+    },
+    "expected": [
+      {"stock": {"tag": [7, 0, 7]}, "rejected": ["h"]},
+      {"stock": {"tag": [7, 7, 0]}, "rejected": ["h", "x"]}
+    ]
+  },
+  {
+    "id": "backdated-retry-changes-operation",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"cup": 6}},
+        {"warehouse": "W", "id": "h", "at": 2, "op": "reserve", "lines": {"cup": 5}, "order": "A"},
+        {"warehouse": "W", "id": "x", "at": 6, "op": "ship", "lines": {"cup": 3}, "order": "A"},
+        {"warehouse": "W", "id": "x", "at": 3, "op": "release", "lines": {"cup": 5}, "order": "A"},
+        {"warehouse": "W", "id": "y", "at": 4, "op": "reserve", "lines": {"cup": 4}, "order": "B"},
+        {"warehouse": "W", "id": "z", "at": 7, "op": "ship", "lines": {"cup": 2}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 7}
+      ]
+    },
+    "expected": [
+      {"stock": {"cup": [6, 5, 1]}, "rejected": ["y"]},
+      {"stock": {"cup": [1, 0, 1]}, "rejected": ["y"]}
+    ]
+  },
+  {
+    "id": "warehouse-local-identity-and-holds",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"mug": 5}},
+        {"warehouse": "E", "id": "r", "at": 1, "op": "receive", "lines": {"mug": 9}},
+        {"warehouse": "W", "id": "h", "at": 2, "op": "reserve", "lines": {"mug": 3}, "order": "A"},
+        {"warehouse": "E", "id": "s", "at": 3, "op": "ship", "lines": {"mug": 1}, "order": "A"},
+        {"warehouse": "E", "id": "h", "at": 4, "op": "reserve", "lines": {"mug": 2}, "order": "A"},
+        {"warehouse": "W", "id": "s", "at": 5, "op": "ship", "lines": {"mug": 2}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "E", "at": 4},
+        {"warehouse": "W", "at": 5},
+        {"warehouse": "N", "at": 5},
+        {"warehouse": "E", "at": 1}
+      ]
+    },
+    "expected": [
+      {"stock": {"mug": [9, 2, 7]}, "rejected": ["s"]},
+      {"stock": {"mug": [3, 1, 2]}, "rejected": []},
+      {"stock": {}, "rejected": []},
+      {"stock": {"mug": [9, 0, 9]}, "rejected": []}
+    ]
+  },
+  {
+    "id": "cannot-borrow-another-orders-hold",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"lamp": 10}},
+        {"warehouse": "W", "id": "a", "at": 2, "op": "reserve", "lines": {"lamp": 2}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 3, "op": "reserve", "lines": {"lamp": 6}, "order": "B"},
+        {"warehouse": "W", "id": "c", "at": 4, "op": "release", "lines": {"lamp": 3}, "order": "A"},
+        {"warehouse": "W", "id": "d", "at": 5, "op": "ship", "lines": {"lamp": 4}, "order": "A"},
+        {"warehouse": "W", "id": "e", "at": 6, "op": "ship", "lines": {"lamp": 6}, "order": "B"},
+        {"warehouse": "W", "id": "f", "at": 7, "op": "release", "lines": {"lamp": 2}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 5},
+        {"warehouse": "W", "at": 7}
+      ]
+    },
+    "expected": [
+      {"stock": {"lamp": [10, 8, 2]}, "rejected": ["c", "d"]},
+      {"stock": {"lamp": [4, 0, 4]}, "rejected": ["c", "d"]}
+    ]
+  },
+  {
+    "id": "atomic-reserve-after-split-holds",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"box": 5, "lid": 5}},
+        {"warehouse": "W", "id": "a", "at": 2, "op": "reserve", "lines": {"lid": 4}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 3, "op": "reserve", "lines": {"box": 4, "lid": 2}, "order": "B"},
+        {"warehouse": "W", "id": "c", "at": 4, "op": "reserve", "lines": {"box": 5, "lid": 1}, "order": "C"},
+        {"warehouse": "W", "id": "d", "at": 5, "op": "ship", "lines": {"box": 1}, "order": "B"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 3},
+        {"warehouse": "W", "at": 5}
+      ]
+    },
+    "expected": [
+      {"stock": {"box": [5, 0, 5], "lid": [5, 4, 1]}, "rejected": ["b"]},
+      {"stock": {"box": [5, 5, 0], "lid": [5, 5, 0]}, "rejected": ["b", "d"]}
+    ]
+  },
+  {
+    "id": "atomic-release-keeps-existing-claim",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"box": 6, "lid": 5}},
+        {"warehouse": "W", "id": "a", "at": 2, "op": "reserve", "lines": {"box": 4, "lid": 1}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 3, "op": "reserve", "lines": {"lid": 3}, "order": "B"},
+        {"warehouse": "W", "id": "c", "at": 4, "op": "release", "lines": {"box": 3, "lid": 2}, "order": "A"},
+        {"warehouse": "W", "id": "d", "at": 5, "op": "reserve", "lines": {"box": 3}, "order": "B"},
+        {"warehouse": "W", "id": "e", "at": 6, "op": "ship", "lines": {"box": 4, "lid": 1}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 6}
+      ]
+    },
+    "expected": [
+      {"stock": {"box": [6, 4, 2], "lid": [5, 4, 1]}, "rejected": ["c"]},
+      {"stock": {"box": [2, 0, 2], "lid": [4, 3, 1]}, "rejected": ["c", "d"]}
+    ]
+  },
+  {
+    "id": "atomic-shipment-then-valid-retry",
+    "critical": true,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"box": 5, "lid": 3}},
+        {"warehouse": "W", "id": "a", "at": 2, "op": "reserve", "lines": {"box": 4, "lid": 2}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 3, "op": "ship", "lines": {"box": 3, "lid": 3}, "order": "A"},
+        {"warehouse": "W", "id": "c", "at": 4, "op": "ship", "lines": {"box": 4, "lid": 2}, "order": "A"},
+        {"warehouse": "W", "id": "d", "at": 5, "op": "release", "lines": {"box": 1}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 3},
+        {"warehouse": "W", "at": 5}
+      ]
+    },
+    "expected": [
+      {"stock": {"box": [5, 4, 1], "lid": [3, 2, 1]}, "rejected": ["b"]},
+      {"stock": {"box": [1, 0, 1], "lid": [1, 0, 1]}, "rejected": ["b", "d"]}
+    ]
+  },
+  {
+    "id": "unknown-products-and-rejection-order",
+    "critical": false,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "a", "at": 9, "op": "ship", "lines": {"red": 2, "blue": 1}, "order": "B"},
+        {"warehouse": "W", "id": "z", "at": 2, "op": "reserve", "lines": {"gold": 3, "red": 2}, "order": "A"},
+        {"warehouse": "W", "id": "x", "at": 4, "op": "release", "lines": {"blue": 2}, "order": "C"},
+        {"warehouse": "W", "id": "i", "at": 6, "op": "receive", "lines": {"red": 2}}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 4},
+        {"warehouse": "W", "at": 9}
+      ]
+    },
+    "expected": [
+      {"stock": {}, "rejected": ["z", "x"]},
+      {"stock": {"red": [2, 0, 2]}, "rejected": ["z", "x", "a"]}
+    ]
+  },
+  {
+    "id": "sold-out-and-restocked",
+    "critical": false,
+    "input": {
+      "events": [
+        {"warehouse": "W", "id": "r", "at": 1, "op": "receive", "lines": {"kit": 4}},
+        {"warehouse": "W", "id": "a", "at": 2, "op": "reserve", "lines": {"kit": 4}, "order": "A"},
+        {"warehouse": "W", "id": "b", "at": 3, "op": "ship", "lines": {"kit": 4}, "order": "A"},
+        {"warehouse": "W", "id": "c", "at": 4, "op": "receive", "lines": {"kit": 3}},
+        {"warehouse": "W", "id": "d", "at": 5, "op": "reserve", "lines": {"kit": 1}, "order": "A"}
+      ],
+      "queries": [
+        {"warehouse": "W", "at": 3},
+        {"warehouse": "W", "at": 5}
+      ]
+    },
+    "expected": [
+      {"stock": {"kit": [0, 0, 0]}, "rejected": []},
+      {"stock": {"kit": [3, 1, 2]}, "rejected": []}
+    ]
+  }
+]

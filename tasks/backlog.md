@@ -1,5 +1,20 @@
 # Candidate Battle Tasks
 
+## Available for local grading
+
+[Pack 01](pack-01.md) · Four original exercises with external checks and reference solutions. Agent results are pending a future series.
+
+| ID | Task | Main failure mode |
+|---|---|---|
+| BB-013 | [Warehouse stock](BB-013-stock-ledger/task.md) | Wrong replay order or partial transaction |
+| BB-014 | [Search state](BB-014-search-state/task.md) | Stale response after cancellation or retry |
+| BB-015 | [Service downtime](BB-015-incident-time/task.md) | Nested intervals and scheduled maintenance |
+| BB-016 | [Calendar tests](BB-016-test-design/task.md) | Assertions that miss corrupted state |
+
+## Original June task proposals
+
+The table below records the original intentions. The [archive audit](../docs/audit/legacy-reconciliation.md) describes the actual coverage.
+
 Status legend: `candidate`, `selected`, `running`, `done`, `rejected`.
 
 | ID | Level | Name | Core skill tested | Repo shape | Verification |
@@ -17,7 +32,7 @@ Status legend: `candidate`, `selected`, `running`, `done`, `rejected`.
 | BB-011 | 4 | Long-horizon greenfield mini-product | Planning + implementation + browser proof | New full-stack app | E2E flow + artifact quality rubric |
 | BB-012 | 4 | Unknown repo leverage task | Find/use OSS repo to solve user-facing task | External repo integration | Repro script + output validator |
 
-## First recommended battle pack
+## Historical calibration plan
 
 1. **BB-001** — calibration: verifies command discipline and basic test loop.
 2. **BB-005** — realistic backend bug, enough context to punish shallow edits.

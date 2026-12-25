@@ -134,6 +134,15 @@ class FileTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("2 files scanned", output)
 
+    def test_pack_source_and_viewer_are_scanned(self):
+        for name in ("tasks/BB-015-incident-time/fixture/report.sql",
+                     "tasks/pack-01.md", "docs/pack/data.js"):
+            self.write(self.root / name, SAMPLES["email-address"])
+        code, output = run_main(["--root", str(self.root)])
+        self.assertEqual(code, 1)
+        self.assertEqual(output.count("email-address"), 3)
+        self.assertNotIn(SAMPLES["email-address"], output)
+
     def test_missing_rounds_directory_is_ok(self):
         code, _ = run_main(["--root", str(self.root / "nowhere")])
         self.assertEqual(code, 0)

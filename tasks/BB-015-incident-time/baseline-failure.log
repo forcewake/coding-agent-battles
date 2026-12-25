@@ -1,0 +1,30 @@
+{
+  "verdict": "fail",
+  "passed": 2,
+  "total": 14,
+  "failed": [
+    "clip-across-edges",
+    "crossing-chain",
+    "duplicate-events",
+    "half-open-handoffs",
+    "maintenance-in-gaps",
+    "nested-maintenance-bridge",
+    "nested-outage-bridge",
+    "ongoing-incidents-and-work",
+    "quiet-catalog",
+    "service-isolation",
+    "simultaneous-changes",
+    "sparse-long-period"
+  ],
+  "critical_failed": [
+    "clip-across-edges",
+    "crossing-chain",
+    "duplicate-events",
+    "nested-maintenance-bridge",
+    "nested-outage-bridge",
+    "ongoing-incidents-and-work",
+    "quiet-catalog",
+    "service-isolation"
+  ],
+  "smoke": false
+}

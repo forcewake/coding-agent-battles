@@ -1,0 +1,28 @@
+{
+  "verdict": "fail",
+  "passed": 5,
+  "total": 15,
+  "failed": [
+    "atomic-release-keeps-existing-claim",
+    "atomic-reserve-after-split-holds",
+    "atomic-shipment-then-valid-retry",
+    "backdated-retry-before-cutoff",
+    "backdated-retry-changes-operation",
+    "cannot-borrow-another-orders-hold",
+    "identical-retries",
+    "late-delivery-and-repeated-cutoffs",
+    "rejected-id-stays-consumed",
+    "unknown-products-and-rejection-order"
+  ],
+  "critical_failed": [
+    "atomic-release-keeps-existing-claim",
+    "atomic-reserve-after-split-holds",
+    "atomic-shipment-then-valid-retry",
+    "backdated-retry-before-cutoff",
+    "backdated-retry-changes-operation",
+    "cannot-borrow-another-orders-hold",
+    "late-delivery-and-repeated-cutoffs",
+    "rejected-id-stays-consumed"
+  ],
+  "smoke": false
+}

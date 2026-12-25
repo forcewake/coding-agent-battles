@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Run a task · Coding Agent Battles</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../logbook.css">
+  <link rel="stylesheet" href="pack.css">
+  <script defer src="data.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to results</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../index.html"><img src="../mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Logbook</a>
+        <a href="../archive.html">June archive</a>
+        <a href="https://github.com/forcewake/coding-agent-battles">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Pack 01 <span>/</span> Public exercises</div>
+        <h1>Run a task</h1>
+      </div>
+      <a class="proof" href="pack-01.json" download>Download the manifest ↓</a>
+    </div>
+    <p class="lead">Try your agent on a fresh copy. See which defects survive a quick smoke test.</p>
+    <noscript>Read the <a href="https://github.com/forcewake/coding-agent-battles/blob/main/tasks/pack-01.md">offline instructions</a>.</noscript>
+    <nav id="picker" aria-label="Choose exercise"></nav>
+    <section class="work" aria-labelledby="name">
+      <div>
+        <div class="eyebrow" id="runtime"></div>
+        <h2 id="name"></h2>
+        <p id="description"></p>
+        <p><a id="prompt">Open brief ↗</a> · <a id="source">Inspect task files ↗</a></p>
+      </div>
+      <div class="run">
+        <h3>From the repository root</h3>
+        <p>Prepare a new folder. Give the agent only that folder and its brief.</p>
+        <pre><code id="start"></code></pre>
+        <p>Review the code before running it. Use a disposable VM for untrusted code.</p>
+        <pre><code id="grade"></code></pre>
+        <a id="setup" href="https://github.com/forcewake/coding-agent-battles/blob/main/tasks/pack-01.md">Setup and replay instructions ↗</a>
+      </div>
+    </section>
+    <section id="compare" aria-labelledby="comparison">
+      <h2 id="comparison">Compare the checks</h2>
+      <p class="lead">Start with the three calibration solutions or open two local grading receipts. Files stay in this tab.</p>
+      <div class="compare">
+        <div class="card a">
+          <div class="lane"><span class="letter">A</span><select id="a" aria-label="Solution A"></select></div>
+          <div id="aResult" aria-live="polite"></div>
+          <label class="upload">Open receipt A<input type="file" id="aFile" accept=".json,application/json"></label>
+          <p class="error" id="aError" role="alert"></p>
+        </div>
+        <div class="card b">
+          <div class="lane"><span class="letter">B</span><select id="b" aria-label="Solution B"></select></div>
+          <div id="bResult" aria-live="polite"></div>
+          <label class="upload">Open receipt B<input type="file" id="bFile" accept=".json,application/json"></label>
+          <p class="error" id="bError" role="alert"></p>
+        </div>
+      </div>
+      <div class="sectionhead">
+        <p id="scopeNote" aria-live="polite"></p>
+        <label><input id="diff" type="checkbox"> Differences only</label>
+      </div>
+      <table>
+        <thead><tr><th>Check</th><th class="a">A</th><th class="b">B</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+      <p id="empty" hidden>The two solutions passed exactly the same checks.</p>
+    </section>
+    <section class="limits">
+      <h2>What this proves</h2>
+      <p>Starter, partial fix and reference are authored controls. The partial fix passes the smoke test and misses at least one critical check. No agent has been ranked on this pack.</p>
+      <p>The cases are public. A receipt can be edited. The viewer checks its structure, task revision and arithmetic. Use the command-line replay with the actual solution to verify the result.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../index.html">← Logbook</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/blob/main/CONTRIBUTING.md">Contribute</a>
+  </footer>
+</body>
+</html>

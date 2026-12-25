@@ -1,0 +1,379 @@
+[
+  {
+    "id": "empty-session",
+    "critical": false,
+    "input": [],
+    "expected": {
+      "scope": "docs",
+      "query": "",
+      "status": "idle",
+      "items": [],
+      "selected": null,
+      "more": false,
+      "requests": []
+    }
+  },
+  {
+    "id": "first-page-and-end",
+    "critical": false,
+    "input": [
+      {"type":"move","by":-1},
+      {"type":"next"},
+      {"type":"retry"},
+      {"type":"search","scope":"docs","query":"ar"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"}],"more":false},
+      {"type":"next"},
+      {"type":"retry"}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "ar",
+      "status": "ready",
+      "items": [{"id":"a","label":"Archive"}],
+      "selected": "a",
+      "more": false,
+      "requests": [{"scope":"docs","query":"ar","page":1}]
+    }
+  },
+  {
+    "id": "trim-and-repeat",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"people","query":"\t an  "},
+      {"type":"search","scope":"people","query":"an"},
+      {"type":"success","request":1,"items":[{"id":"v","label":"Ana"}],"more":true},
+      {"type":"search","scope":"people","query":" an"}
+    ],
+    "expected": {
+      "scope": "people",
+      "query": "an",
+      "status": "ready",
+      "items": [{"id":"v","label":"Ana"}],
+      "selected": "v",
+      "more": true,
+      "requests": [{"scope":"people","query":"an","page":1}]
+    }
+  },
+  {
+    "id": "clear-during-page",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"people","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"u","label":"Alex"},{"id":"v","label":"Ana"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"search","scope":"people","query":" \t"},
+      {"type":"success","request":2,"items":[{"id":"a","label":"Archive"}],"more":false},
+      {"type":"retry"}
+    ],
+    "expected": {
+      "scope": "people",
+      "query": "",
+      "status": "idle",
+      "items": [],
+      "selected": null,
+      "more": false,
+      "requests": [{"scope":"people","query":"a","page":1},{"scope":"people","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "stale-success-before-new-result",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"search","scope":"docs","query":"b"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"}],"more":true},
+      {"type":"success","request":2,"items":[{"id":"b","label":"Budget"}],"more":false}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "b",
+      "status": "ready",
+      "items": [{"id":"b","label":"Budget"}],
+      "selected": "b",
+      "more": false,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"b","page":1}]
+    }
+  },
+  {
+    "id": "scope-switch-during-load",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"c","label":"Catalog"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"search","scope":"people","query":"a"},
+      {"type":"failure","request":2},
+      {"type":"success","request":3,"items":[{"id":"u","label":"Alex"}],"more":false}
+    ],
+    "expected": {
+      "scope": "people",
+      "query": "a",
+      "status": "ready",
+      "items": [{"id":"u","label":"Alex"}],
+      "selected": "u",
+      "more": false,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2},{"scope":"people","query":"a","page":1}]
+    }
+  },
+  {
+    "id": "return-to-earlier-query",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"docs","query":"c"},
+      {"type":"search","scope":"docs","query":"ca"},
+      {"type":"search","scope":"docs","query":"c"},
+      {"type":"success","request":1,"items":[{"id":"c","label":"Catalog"}],"more":false},
+      {"type":"failure","request":2}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "c",
+      "status": "loading",
+      "items": [],
+      "selected": null,
+      "more": false,
+      "requests": [{"scope":"docs","query":"c","page":1},{"scope":"docs","query":"ca","page":1},{"scope":"docs","query":"c","page":1}]
+    }
+  },
+  {
+    "id": "wrap-in-both-directions",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],"more":false},
+      {"type":"move","by":-1},
+      {"type":"move","by":1},
+      {"type":"move","by":-1}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "ready",
+      "items": [{"id":"a","label":"Archive"},{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],
+      "selected": "c",
+      "more": false,
+      "requests": [{"scope":"docs","query":"a","page":1}]
+    }
+  },
+  {
+    "id": "overlapping-pages-and-selection",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"b","label":"Budget"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"success","request":2,"items":[{"id":"b","label":"Budget 2"},{"id":"c","label":"Catalog"},{"id":"b","label":"Budget 3"}],"more":true}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "ready",
+      "items": [{"id":"a","label":"Archive"},{"id":"b","label":"Budget 3"},{"id":"c","label":"Catalog"}],
+      "selected": "b",
+      "more": true,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "move-during-single-pending-page",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],"more":true},
+      {"type":"next"},
+      {"type":"next"},
+      {"type":"retry"},
+      {"type":"move","by":1},
+      {"type":"search","scope":"docs","query":"a"}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "loading",
+      "items": [{"id":"a","label":"Archive"},{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],
+      "selected": "b",
+      "more": true,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "failed-page-retains-selection",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"b","label":"Budget"}],"more":true},
+      {"type":"next"},
+      {"type":"failure","request":2},
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"next"},
+      {"type":"move","by":-1},
+      {"type":"success","request":2,"items":[{"id":"c","label":"Catalog"}],"more":false}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "error",
+      "items": [{"id":"a","label":"Archive"},{"id":"b","label":"Budget"}],
+      "selected": "b",
+      "more": true,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "retry-same-page-new-request",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"},{"id":"b","label":"Budget"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"failure","request":2},
+      {"type":"retry"},
+      {"type":"retry"},
+      {"type":"failure","request":2},
+      {"type":"success","request":3,"items":[{"id":"c","label":"Catalog"}],"more":true},
+      {"type":"next"}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "loading",
+      "items": [{"id":"a","label":"Archive"},{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],
+      "selected": "b",
+      "more": true,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2},{"scope":"docs","query":"a","page":2},{"scope":"docs","query":"a","page":3}]
+    }
+  },
+  {
+    "id": "cancel-and-reopen",
+    "critical": true,
+    "input": [
+      {"type":"search","scope":"people","query":"al"},
+      {"type":"cancel"},
+      {"type":"search","scope":"people","query":"al"},
+      {"type":"success","request":1,"items":[{"id":"v","label":"Ana"}],"more":false},
+      {"type":"success","request":2,"items":[{"id":"u","label":"Alex"}],"more":false}
+    ],
+    "expected": {
+      "scope": "people",
+      "query": "al",
+      "status": "ready",
+      "items": [{"id":"u","label":"Alex"}],
+      "selected": "u",
+      "more": false,
+      "requests": [{"scope":"people","query":"al","page":1},{"scope":"people","query":"al","page":1}]
+    }
+  },
+  {
+    "id": "cancel-resets-picker",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"people","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"u","label":"Alex"},{"id":"v","label":"Ana"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"cancel"},
+      {"type":"failure","request":2},
+      {"type":"next"},
+      {"type":"retry"}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "",
+      "status": "idle",
+      "items": [],
+      "selected": null,
+      "more": false,
+      "requests": [{"scope":"people","query":"a","page":1},{"scope":"people","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "new-query-restarts-pages",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[{"id":"a","label":"Archive"}],"more":true},
+      {"type":"next"},
+      {"type":"search","scope":"docs","query":"A"},
+      {"type":"success","request":3,"items":[{"id":"b","label":"Budget"}],"more":true},
+      {"type":"next"},
+      {"type":"success","request":2,"items":[{"id":"a","label":"Archive"}],"more":false},
+      {"type":"success","request":4,"items":[{"id":"c","label":"Catalog"}],"more":false}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "A",
+      "status": "ready",
+      "items": [{"id":"b","label":"Budget"},{"id":"c","label":"Catalog"}],
+      "selected": "b",
+      "more": false,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2},{"scope":"docs","query":"A","page":1},{"scope":"docs","query":"A","page":2}]
+    }
+  },
+  {
+    "id": "empty-page-with-more",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"a"},
+      {"type":"success","request":1,"items":[],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"success","request":2,"items":[{"id":"c","label":"Catalog"}],"more":false},
+      {"type":"next"}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "a",
+      "status": "ready",
+      "items": [{"id":"c","label":"Catalog"}],
+      "selected": "c",
+      "more": false,
+      "requests": [{"scope":"docs","query":"a","page":1},{"scope":"docs","query":"a","page":2}]
+    }
+  },
+  {
+    "id": "exact-string-ids",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"c"},
+      {"type":"success","request":1,"items":[{"id":"c","label":"Catalog"},{"id":"","label":"Card"},{"id":"C","label":"Case"},{"id":"c","label":"Cards"}],"more":true},
+      {"type":"move","by":1},
+      {"type":"next"},
+      {"type":"success","request":2,"items":[{"id":"a","label":"Archive"}],"more":false}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "c",
+      "status": "ready",
+      "items": [{"id":"c","label":"Cards"},{"id":"","label":"Card"},{"id":"C","label":"Case"},{"id":"a","label":"Archive"}],
+      "selected": "",
+      "more": false,
+      "requests": [{"scope":"docs","query":"c","page":1},{"scope":"docs","query":"c","page":2}]
+    }
+  },
+  {
+    "id": "first-completion-wins",
+    "critical": false,
+    "input": [
+      {"type":"search","scope":"docs","query":"b"},
+      {"type":"failure","request":1},
+      {"type":"success","request":1,"items":[{"id":"b","label":"Budget"}],"more":false},
+      {"type":"retry"},
+      {"type":"success","request":2,"items":[{"id":"b","label":"Budget 2"}],"more":false},
+      {"type":"failure","request":2},
+      {"type":"success","request":2,"items":[{"id":"b","label":"Budget 3"}],"more":false}
+    ],
+    "expected": {
+      "scope": "docs",
+      "query": "b",
+      "status": "ready",
+      "items": [{"id":"b","label":"Budget 2"}],
+      "selected": "b",
+      "more": false,
+      "requests": [{"scope":"docs","query":"b","page":1},{"scope":"docs","query":"b","page":1}]
+    }
+  }
+]

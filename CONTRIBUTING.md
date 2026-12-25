@@ -15,11 +15,12 @@ This repository is a public logbook of coding-agent comparisons. Its value depen
 Run these from the repository root before opening a pull request. Use Python 3.11+ and Node.js 20+. These checks run offline with no third-party packages.
 
 ```bash
-python3 scripts/check_public_data.py        # scan round files and selected legacy logs for identifiers
+python3 scripts/check_public_data.py        # scan exercises, exports and selected legacy logs for identifiers
+python3 scripts/battle.py self-test         # calibrate the public exercises
 python3 scripts/build_logbook.py --check    # generated round pages match their source data
 python3 scripts/verify_legacy.py            # legacy evidence still matches the audit
 python3 -m unittest discover -s tests
-node --test tests/logbook.test.cjs
+node --test tests/*.test.cjs
 ```
 
 CI runs the same commands on every pull request, along with JavaScript syntax checks. See [the workflow](.github/workflows/verify.yml).
@@ -32,7 +33,7 @@ What a green run means:
 
 Other limits:
 
-- The runner scripts in `scripts/` were written for the legacy series. They contain a fixed run date and call scaffold CLIs that must already be installed and authenticated. There is no one-command reproduction of any round.
+- The original June runner scripts predate [Pack 01](tasks/pack-01.md). They contain a fixed run date and call scaffold CLIs that must already be installed and authenticated. There is no one-command reproduction of any round.
 - The repository has no licence file. Until the owner adds one, the terms for reuse and for contributions are undefined; raise this in an issue before investing significant work.
 
 Do not describe a command or behaviour in documentation unless you ran it and it is committed.
@@ -64,6 +65,8 @@ How corrections are made (`METHODOLOGY.md` B9):
 **Private data.** If the problem is a leaked credential or personal identifier, do not quote the value. Name the file and the kind of data. The 12 legacy `agy` logs are redacted in the current tree only; git history is unchanged, and other legacy paths carry no guarantee.
 
 ## Submitting a task
+
+Use [Pack 01](tasks/pack-01.md) as a worked example. Include a realistic partial fix that passes smoke and fails at least one critical external check.
 
 A task submission contains:
 

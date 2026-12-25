@@ -4,6 +4,17 @@ A public benchmark logbook for people choosing a coding agent. Compare two confi
 
 **[Open the logbook](https://forcewake.github.io/coding-agent-battles/)** · [Methodology](METHODOLOGY.md) · [Data dictionary](docs/rounds/README.md) · [June audit](docs/audit/legacy-reconciliation.md) · [Contribute or challenge a result](CONTRIBUTING.md)
 
+## Try a task with your own agent
+
+[Pack 01](tasks/pack-01.md) adds four public exercises and 63 named checks. Reconstruct stock from late deliveries, repair stale search results, calculate service downtime or write tests for a booking calendar. In each exercise a partial fix passes smoke while leaving a critical defect.
+
+```sh
+python3 scripts/battle.py self-test
+python3 scripts/battle.py prepare BB-013 ../try-BB-013
+```
+
+Give the agent only the new directory. Review its change before running the [grade and replay commands](tasks/pack-01.md#3-grade-and-reproduce). The [comparison page](https://forcewake.github.io/coding-agent-battles/pack/) can read two grading receipts locally. The starter, partial and reference examples calibrate the verifier. They are separate from agent results.
+
 ## Three ways to read the logbook
 
 | Series | What ran | What you can check here |
@@ -24,20 +35,23 @@ These are individual observations. No general ranking follows from one attempt p
 
 ## Verify from a clean checkout
 
-Use Python 3.11+ and Node.js 20+. These checks need no packages, agent accounts or network. They read published evidence and run tests on the reporting code.
+Use Python 3.11+ and Node.js 20+. These checks need no packages, agent accounts or network. They check published evidence, grading tools and the bundled controls.
 
 ```sh
 python3 scripts/check_public_data.py
+python3 scripts/battle.py self-test
 python3 scripts/build_logbook.py --check
 python3 scripts/verify_legacy.py
 python3 -m unittest discover -s tests
 node --check docs/app.js
 node --check docs/rounds/data.js
 node --check docs/logbook.js
-node --test tests/logbook.test.cjs
+node --check docs/pack/data.js
+node --check docs/pack/viewer.js
+node --test tests/*.test.cjs
 ```
 
-The legacy verifier prints `PASS WITH KNOWN DEFECTS` when the documented discrepancies match. New drift fails verification. The public data check scans the December exports and the 12 redacted legacy logs. It is a heuristic guardrail, with no claim of complete detection. Earlier Git history still contains the original identifiers.
+The legacy verifier prints `PASS WITH KNOWN DEFECTS` when the documented discrepancies match. New drift fails verification. The public data check scans the public exercise files and viewer, December exports and the 12 redacted legacy logs. It is a heuristic guardrail, with no claim of complete detection. Earlier Git history still contains the original identifiers.
 
 Open [docs/index.html](docs/index.html) locally to use the December viewer offline. The URL fragment keeps the task set, both configurations, metric, filter and open row. The viewer can exclude the two judgment tasks from all its totals. The June archive uses HTTP to load its historical data.
 
