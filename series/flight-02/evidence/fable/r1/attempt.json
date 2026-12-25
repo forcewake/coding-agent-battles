@@ -1,23 +1,21 @@
 {
+  "started_utc": "2026-12-25T16:33Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output"
+  ],
+  "node_startup_error": false,
   "config": "fable",
   "rep": 1,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
-  "unsubmitted": [
-    "BB-019",
-    "BB-020",
-    "BB-021",
-    "BB-022",
-    "BB-023",
-    "BB-024"
-  ],
+  "status": "protocol",
+  "elapsed_s": 2691.164,
+  "reported": "claude-fable-5-2",
+  "reason": "Redirected one launcher read to the null device and ran echo. The client also disclosed the command. Grades retained for diagnosis.",
+  "report_source": "t3",
+  "unsubmitted": [],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 14
 }
