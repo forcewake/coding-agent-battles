@@ -191,10 +191,29 @@ def paired_receipts(data):
     return rows + [""]
 
 
+def coverage_table(runs):
+    rows = ["| Session outcome | Sessions | Task slots | Programs graded | Passes | No answer | Ungraded |",
+            "|---|---:|---:|---:|---:|---:|---:|"]
+    for status, label in (("complete", "Eligible"), ("protocol", "Diagnostic only"),
+                          ("infrastructure", "Infrastructure"), ("disqualified", "Disqualified"),
+                          ("missing", "Pending")):
+        group = [a for a in runs if a["status"] == status]
+        if not group:
+            continue
+        slots = sum(len(a["results"]) for a in group)
+        graded = sum(r is not None for a in group for r in a["results"].values())
+        passed = sum(passes(a) for a in group)
+        unanswered = slots - graded if status in ("complete", "protocol") else 0
+        rows.append(f"| {label} | {len(group)} | {slots} | {graded} | {passed} | "
+                    f"{unanswered} | {slots - graded - unanswered} |")
+    return rows
+
+
 def markdown(data):
     runs = data["attempts"]
     seen = sum(a["status"] != "missing" for a in runs)
     flagged = sum(a["status"] == "protocol" for a in runs)
+    infrastructure = sum(a["status"] == "infrastructure" for a in runs)
     excluded = sum(a["status"] == "disqualified" for a in runs)
     submissions = sum(bool(r) for a in runs for r in a["results"].values())
     late = [a for a in runs if a["planned_status"] == "timeout"]
@@ -204,23 +223,30 @@ def markdown(data):
             "[Task guide](../../tasks/pack-03.md) · "
             "[CSV](attempts.csv) · [JSON](results.json)", "",
             f"**{seen}/{len(runs)} sessions reported** as of {data['as_of_utc']}. "
-            f"{submissions} graded submissions, {flagged} diagnostic sessions, {excluded} disqualified.", "",
+            f"{submissions} graded submissions, {flagged} diagnostic sessions, "
+            f"{infrastructure} infrastructure interruptions, {excluded} disqualified.", "",
             "## First attempt · MAI Code 2 and MAI Code 2 Flash", "", contrast(data), "",
             *paired_receipts(data),
             "Six tasks share one context. Later runs use different orders. Keep this series separate "
             "from Flight 01. The results describe these configurations on these tasks only.", "",
             "[Replay the two-cent refund](../../series/flight-02/settlement.md) · "
-            "[Audit and limitations](../../series/flight-02/README.md)", "",
+            "[Findings and limitations](../../series/flight-02/README.md#what-the-63-sessions-show)", "",
+            "## Coverage", "",
+            *coverage_table(runs), "",
+            "An unanswered task in a completed session counts as a workflow failure. "
+            "An interrupted or disqualified session has no grades, even if the agent wrote files. "
+            "Only eligible sessions can enter paired comparisons. The two sides must also share the same run and task.", "",
             "## All runs", "",
             "**No session deadline.** We removed the 45-minute rule after seeing interim results. "
-            f"‡ marks the {len(late)} sessions the original rule excluded. "
+            f"‡ marks the {len(late)} completed sessions the original rule excluded. "
             f"Under that rule, {submissions - extra} submissions received grades. "
             f"The amended view includes {extra} additional submissions. "
             "The 15-second execution limit still applies to every test batch. "
             "See the [amendment](../../series/flight-02/amendment.md) for both views and the CSV fields.", "",
             "Full passes out of six tasks by repetition. † marks diagnostic sessions. "
             "A missing answer in a completed session fails its task. Unscored sessions show the reason category. "
-            "OpenCode Go hit its shared five-hour limit during the first wave. Those interruptions have no grades.", "",
+            "OpenCode Go hit its shared five-hour limit in runs 1 and 3. "
+            "All Copilot model names reflect the requested configurations. Its client supplied no model ID.", "",
             "| Configuration | Client | First | Second | Third |", "|---|---|---|---|---|"]
     for c in data["configs"]:
         cells = []

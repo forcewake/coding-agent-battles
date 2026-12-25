@@ -28,6 +28,18 @@ def receipt(**changes):
 
 
 class ExportTests(unittest.TestCase):
+    def test_coverage_separates_diagnostic_passes_absence_and_withheld_files(self):
+        success = receipt(verdict="pass", passed=2, failed=[], critical_failed=[])
+        runs = [record(results={"a": success, "b": None}),
+                record(status="protocol", results={"a": success, "b": receipt()}),
+                record(status="infrastructure", results={"a": None, "b": None}),
+                record(status="disqualified", results={"a": None, "b": None})]
+        self.assertEqual(report.coverage_table(runs)[2:], [
+            "| Eligible | 1 | 2 | 1 | 1 | 1 | 0 |",
+            "| Diagnostic only | 1 | 2 | 2 | 1 | 0 | 0 |",
+            "| Infrastructure | 1 | 2 | 0 | 0 | 0 | 2 |",
+            "| Disqualified | 1 | 2 | 0 | 0 | 0 | 2 |"])
+
     def test_primary_table_links_only_to_scored_submissions(self):
         left = record(results={KEY: receipt()})
         right = record(config="two", results={KEY: None})

@@ -21,4 +21,6 @@ Both passed editor reconciliation, cloud billing and offline synchronization. De
 
 ## What stays fixed
 
+A third session crossed 45 minutes. [DeepSeek V4 Pro Max, run 3](evidence/pro/r3/attempt.json) hit the OpenCode Go quota after 46 min 56 s. The launcher had recorded writes for all six tasks and smoke attempts for five. The provider interruption left the whole session ungraded in both views. The two marked ‡ in the table are the only **completed** sessions affected by the rule change.
+
 Each submitted program still gets **15 seconds per execution batch**, in the original and reversed input orders. A program timeout fails that task in both views. Infrastructure failures and disqualifications stay ungraded. Protocol flags still exclude a session from paired comparisons. The primary MAI Code 2 versus MAI Code 2 Flash comparison always uses the original first-run rule. Both sessions qualified. All other comparisons are exploratory.

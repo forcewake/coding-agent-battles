@@ -209,12 +209,12 @@ pro,2,complete,,2026-12-25T18:06Z,3355.125,BB-021,pass,26,26,,,c4a5e994cd47f52f8
 pro,2,complete,,2026-12-25T18:06Z,3355.125,BB-022,process timed out,,29,,,e22a4d001431f1ebae0c6cc8678c526643d0ce783b616136e6d692aa2570727f,timeout,timeout
 pro,2,complete,,2026-12-25T18:06Z,3355.125,BB-023,pass,28,28,,,d91694c404b789cf3e55eb3173a06ca526573ee4d2adc43cc5bc6f6abb14929e,timeout,timeout
 pro,2,complete,,2026-12-25T18:06Z,3355.125,BB-024,fail,16,24,directed-return dispatch-1 dispatch-2 dispatch-3 dispatch-4 masked-local-peak three-way-tie visit-limit,directed-return dispatch-1 dispatch-2 dispatch-3 dispatch-4 masked-local-peak three-way-tie visit-limit,dd301b4d5c17cf2213b20b4f17388e4b0ee7c5eb5cc12b61f8eedd3a8919efbf,timeout,timeout
-pro,3,missing,,,,BB-019,missing,,,,,,missing,missing
-pro,3,missing,,,,BB-020,missing,,,,,,missing,missing
-pro,3,missing,,,,BB-021,missing,,,,,,missing,missing
-pro,3,missing,,,,BB-022,missing,,,,,,missing,missing
-pro,3,missing,,,,BB-023,missing,,,,,,missing,missing
-pro,3,missing,,,,BB-024,missing,,,,,,missing,missing
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-019,infrastructure,,,,,,infrastructure,infrastructure
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-020,infrastructure,,,,,,infrastructure,infrastructure
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-021,infrastructure,,,,,,infrastructure,infrastructure
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-022,infrastructure,,,,,,infrastructure,infrastructure
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-023,infrastructure,,,,,,infrastructure,infrastructure
+pro,3,infrastructure,,2026-12-25T19:02Z,2815.503,BB-024,infrastructure,,,,,,infrastructure,infrastructure
 sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-019,pass,30,30,,,f5cda7fd692d8c5acc2c25ffe5b3e4fc115ce43a228f8ca4b15d959d826b0791,complete,pass
 sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-020,pass,28,28,,,08e9ff299271e8698c6f2a46790951ad97205358ec7a5dadcee62928e8840cc3,complete,pass
 sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-021,pass,26,26,,,dedd6cbf0ec6c95abd485bfecd8489982b0fd07273bedec591abaf1073a976a0,complete,pass

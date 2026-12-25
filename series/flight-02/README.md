@@ -8,6 +8,30 @@ The [public freeze](https://github.com/forcewake/coding-agent-battles/commit/fe1
 
 [Which graphs timed out?](resolver.md) compares six individual jobs from the dependency resolver.
 
+## What the 63 sessions show
+
+The [coverage table](../../docs/hard/README.md#coverage) separates the 42 eligible sessions from nine diagnostic sessions, 11 provider interruptions and one disqualification. Of the 42, 37 returned all six programs. The other five asked for confirmation and stopped. Those 30 unanswered tasks count as failures of the unattended workflow. They came from [GPT-6.2 Sol](evidence/sol/) in all three runs and [GPT-6.2 Astra](evidence/astra62/) in runs 2 and 3.
+
+Only five configurations returned six programs in all three runs without a recorded protocol flag. Of those five, **GPT-6.3 Astra on [Codex](evidence/astra/) and [GitHub Copilot](evidence/cop-astra/)** passed all six tasks in every run. Copilot supplied no model ID, so all Copilot labels describe the requested configuration. [Opus](evidence/opus/) and [Fable](evidence/fable/) also passed every task, with two diagnostic runs each. The flags describe how the clients used tools. They do not change the behavior of the submitted programs.
+
+The hardest task was dependency resolution. Among **37 eligible programs**, 15 passed, 21 hit the 15-second batch limit and one returned incorrect answers. Across the six completed DeepSeek V4.1 Flash sessions, [low](evidence/ds-low/) and [max](evidence/ds-max/) each solved the resolver once. [High](evidence/ds-high/) timed out twice. All six sessions passed the other five tasks. OpenCode Go interrupted all ten first runs. These are exploratory observations from runs 2 and 3, with no first-run comparison or comparable billing data.
+
+## What decided the first pair
+
+[MAI Code 2 passed three tasks and Flash passed two](../../docs/hard/README.md#first-attempt--mai-code-2-and-mai-code-2-flash). Both solved the editor and billing tasks. Only MAI Code 2 solved the offline outbox. Its [program](evidence/mai/r1/BB-023/solve.mjs#L99-L106) passed [28 of 28](evidence/mai/r1/BB-023/receipt.json). The [Flash program](evidence/mai-fast/r1/BB-023/solve.mjs#L177-L187) passed [22 of 28](evidence/mai-fast/r1/BB-023/receipt.json).
+
+One failure is easy to reproduce. In [`flush-window`](../../tasks/BB-023-sync/cases.json#L42), five offline edits wait to sync. Once connected, the client can have two unacknowledged edits in flight. A second flush arrives before a reply. The [contract](../../tasks/BB-023-sync/task.md) still allows only two outstanding edits.
+
+| Online event | Reference and MAI Code 2 send | Flash sends |
+|---|---|---|
+| Flush with limit 2 | o1, o2 | o1, o2 |
+| Flush again with limit 2 | Nothing | o3, o4 |
+| Raise the limit to 3 and flush | o3 | o5 |
+| Acknowledge o1, then flush with limit 3 | o4 | Nothing |
+| Flush with limit 10 | o5 | Nothing |
+
+Flash counted only edits in the new batch. MAI Code 2 subtracted outstanding edits before selecting more. Both eventually sent all five edits, so a test that checked only the final list would have missed the error. This example uses a scored case and adds no new points.
+
 ## When a one-letter edit hangs
 
 The [second Luna editor](evidence/luna/r2/BB-020/solve.mjs#L15) passed the supplied smoke test. Its [batch receipt](evidence/luna/r2/BB-020/receipt.json) records a timeout. We isolated this input after grading.
@@ -41,7 +65,7 @@ Follow a run link from the [results table](../../docs/hard/README.md#all-runs). 
 - **Complete** includes clients that asked the operator to confirm and stopped. Each unanswered task gets a failure in the unattended workflow. No program was evaluated for that task.
 - **Protocol** keeps any grades for diagnosis. One flag excludes that whole session from paired comparisons.
 - **Disqualified** means the [frozen plan](plan.md#counting-outcomes) requires withholding the whole session. Only the attempt record and reason are public. All six task rows are unscored and excluded from replay. For [Hy4 Flash None, run 3](evidence/hy-none/r3/attempt.json), the client overwrote the supplied shell launcher, then rebuilt it without its clean environment and fixed interpreter path. The Python launcher itself was unchanged. No replacement run was issued.
-- **Infrastructure** covers interruptions such as OpenCode Go exhausting its shared five-hour allowance. The session has no grades. Partial edits from interrupted sessions are withheld. Later scheduled repetitions use their own order.
+- **Infrastructure** covers interruptions such as OpenCode Go exhausting its shared five-hour allowance. All six files are withheld. For example, [DeepSeek V4 Pro, run 3](evidence/pro/r3/attempt.json) recorded six writes and five smoke attempts before the provider stopped it. In an ungraded record, `unsubmitted` lists the tasks with no admitted file. The reason can also document tool use, as in [GLM, run 1](evidence/go-glm/r1/attempt.json). Only scored diagnostic sessions carry the `protocol` status.
 - **Session timeout** appears only under the original 45-minute rule. The default view now grades final submissions regardless of session length. A program exceeding its 15-second batch limit fails that task in either view.
 - **Missing** reserves a slot without a final report at the snapshot time. Refresh the data before drawing conclusions about coverage.
 
@@ -70,6 +94,8 @@ python3 -B scripts/check_public_data.py
 Open [the viewer](../../docs/hard/index.html) locally in a browser. The embedded data file supports offline use. The [JSON export](../../docs/hard/results.json) carries the same records. The CSV has 378 task slots including ungraded ones.
 
 ## Reproduce a grade
+
+On 25 December 2026 a fresh local replay of all 276 public programs matched all 276 receipts, including failures. We used three parallel workers on macOS, each running the same isolated verifier as the individual replay command. No models were called during replay. Programs from interrupted or disqualified sessions are excluded.
 
 Review the source first. Use a disposable host with [OS isolation](../../docs/isolation.md). The collected grades use macOS. One replay checks the complete receipt, including any failure. A zero exit from replay means the grade matched.
 

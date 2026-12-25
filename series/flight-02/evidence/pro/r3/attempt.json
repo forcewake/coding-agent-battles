@@ -1,11 +1,19 @@
 {
+  "started_utc": "2026-12-25T19:02Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [],
+  "node_startup_error": false,
   "config": "pro",
   "rep": 3,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
+  "status": "infrastructure",
+  "elapsed_s": 2815.503,
+  "reported": "opencode-go/deepseek-v4-pro",
+  "reason": "OpenCode Go reached its five-hour usage limit. The launcher recorded writes for all six tasks and smoke attempts for five before the interruption. The session did not finish. All files are withheld and no task was graded.",
+  "report_source": "opencode",
   "unsubmitted": [
     "BB-019",
     "BB-020",
@@ -15,9 +23,5 @@
     "BB-024"
   ],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 5
 }
