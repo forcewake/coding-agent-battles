@@ -353,12 +353,12 @@ go-glm,2,protocol,edit-attempt shell-output,2026-12-25T18:06Z,3490.023,BB-021,pa
 go-glm,2,protocol,edit-attempt shell-output,2026-12-25T18:06Z,3490.023,BB-022,process timed out,,29,,,6f16dda149ba4465473da1fc0868acd69b8667328f6abf3aab8365517a9aa2e8,timeout,timeout
 go-glm,2,protocol,edit-attempt shell-output,2026-12-25T18:06Z,3490.023,BB-023,pass,28,28,,,65114cee363eab1deadae83ca07c7bcd80eaff308b73416f8b39acf9496cd15d,timeout,timeout
 go-glm,2,protocol,edit-attempt shell-output,2026-12-25T18:06Z,3490.023,BB-024,process timed out,,24,,,27ec2f1d59152eca089c4185c27e6fd094b8f753dd0b3beb7997eb32762f5821,timeout,timeout
-go-glm,3,missing,,,,BB-019,missing,,,,,,missing,missing
-go-glm,3,missing,,,,BB-020,missing,,,,,,missing,missing
-go-glm,3,missing,,,,BB-021,missing,,,,,,missing,missing
-go-glm,3,missing,,,,BB-022,missing,,,,,,missing,missing
-go-glm,3,missing,,,,BB-023,missing,,,,,,missing,missing
-go-glm,3,missing,,,,BB-024,missing,,,,,,missing,missing
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-019,pass,30,30,,,fa6ca5588906effe28f65159943db72dc98d8876d3f54c87d5292a43e8867649,protocol,pass
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-020,pass,28,28,,,ff35edc95efc202ccb6dc7c590fe2a9c652b68c6060109b0becc63a7466c1547,protocol,pass
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-021,pass,26,26,,,7a8048b35b88b74a5544a13ac973b369c139ad70456cc18ae640e9a33aad9e4b,protocol,pass
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-022,process timed out,,29,,,4c36ac67266ba0e0876116d1ce52f93f793ae73cc5332bd6d993434b43b51e21,protocol,process timed out
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-023,pass,28,28,,,9334b4cabd619756420821a8b83ad3c20eff70fdb1d2f72d0f845514e22e11c4,protocol,pass
+go-glm,3,protocol,directory-listing edit-attempt launcher-read,2026-12-25T19:04Z,941.026,BB-024,pass,24,24,,,769bdd535d2e0aefc8bc0c3e5f2af5b01182039e15b9388fc9f6d0ad6d9d0628,protocol,pass
 cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-019,pass,30,30,,,348b7c3751808dfb189e3c55b7f569c29d2ce086e5b840412c81f11e1b7cf3dc,complete,pass
 cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-020,pass,28,28,,,10ea12de4b9c8de84966cddfbecf9763eb62058ecabf795c7a2f43970143c866,complete,pass
 cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-021,pass,26,26,,,532c0e09263725296c0dbeb96cef4008ac6d53ec12f08135f6b5aefb89cc7aa5,complete,pass

@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Post-hoc amendment](../../series/flight-02/amendment.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**61/63 sessions reported** as of 2026-12-25T19:11Z. 270 graded submissions, 8 diagnostic sessions, 1 disqualified.
+**62/63 sessions reported** as of 2026-12-25T19:21Z. 276 graded submissions, 9 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -23,7 +23,7 @@ Six tasks share one context. Later runs use different orders. Keep this series s
 
 ## All runs
 
-**No session deadline.** We removed the 45-minute rule after seeing interim results. ‡ marks the 2 sessions the original rule excluded. Under that rule, 258 submissions received grades. The amended view includes 12 additional submissions. The 15-second execution limit still applies to every test batch. See the [amendment](../../series/flight-02/amendment.md) for both views and the CSV fields.
+**No session deadline.** We removed the 45-minute rule after seeing interim results. ‡ marks the 2 sessions the original rule excluded. Under that rule, 264 submissions received grades. The amended view includes 12 additional submissions. The 15-second execution limit still applies to every test batch. See the [amendment](../../series/flight-02/amendment.md) for both views and the CSV fields.
 
 Full passes out of six tasks by repetition. † marks diagnostic sessions. A missing answer in a completed session fails its task. Unscored sessions show the reason category. OpenCode Go hit its shared five-hour limit during the first wave. Those interruptions have no grades.
 
@@ -48,7 +48,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [6/6](../../series/flight-02/evidence/go-argon/r3/) |
 | Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [5/6](../../series/flight-02/evidence/k32/r2/) | [4/6](../../series/flight-02/evidence/k32/r3/) |
 | Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
-| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [3/6†‡](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
+| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [3/6†‡](../../series/flight-02/evidence/go-glm/r2/) | [5/6†](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
 
 ### Disqualified sessions
@@ -63,9 +63,9 @@ Includes all graded files, including diagnostic sessions. The last two columns s
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 38 | 3 | 4 | 5 | 13 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 42 | 2 | 1 | 5 | 13 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 40 | 5 | 0 | 5 | 13 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 19 | 1 | 25 | 5 | 13 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 39 | 6 | 0 | 5 | 13 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 32 | 11 | 2 | 5 | 13 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 39 | 3 | 4 | 5 | 12 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 43 | 2 | 1 | 5 | 12 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 41 | 5 | 0 | 5 | 12 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 19 | 1 | 26 | 5 | 12 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 40 | 6 | 0 | 5 | 12 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 33 | 11 | 2 | 5 | 12 |
