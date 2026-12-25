@@ -202,28 +202,34 @@ def write_scenario_pages(scenarios):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Scenario {sid} — Coding Agent Battles</title>
-  <meta name="description" content="Scenario {sid} results for Coding Agent Battles." />
-  <link rel="stylesheet" href="../styles.css?v=20260622-cleanreview-fixes" />
+  <title>Scenario {sid}, June 2026 archive — Coding Agent Battles</title>
+  <meta name="description" content="Archived June 2026 results for scenario {sid}, with later audit corrections." />
+  <link rel="stylesheet" href="../styles.css?v=20261225-archive" />
   <script src="../vendor/d3.v7.min.js"></script>
 </head>
-<body data-page="scenario" data-scenario-id="{slug}">
+<body class="archive-page" data-page="scenario" data-scenario-id="{slug}">
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="../" aria-label="Coding Agent Battles home"><span class="brand-badge">CAB</span><span class="brand-name">Coding Agent Battles</span></a>
-      <ul class="nav-links" role="list"><li><a href="../">Home</a></li><li><a href="../agents.html">Agents</a></li><li><a href="../#method">Method</a></li><li><a href="https://github.com/forcewake/coding-agent-battles" class="nav-gh" target="_blank" rel="noopener">GitHub ↗</a></li></ul>
+      <ul class="nav-links" role="list"><li><a href="../">New logbook</a></li><li><a href="../archive.html">June 2026 archive</a></li><li><a href="../agents.html">Agents</a></li><li><a href="../archive.html#method">Method</a></li><li><a href="https://github.com/forcewake/coding-agent-battles" class="nav-gh" target="_blank" rel="noopener">GitHub ↗</a></li></ul>
     </nav>
   </header>
+  <aside class="archive-banner" aria-label="Archive notice">
+    <div class="archive-banner-inner">
+      <p><strong>June 2026 archive.</strong> Results from 22 June 2026, kept as published. One published result per pairing. BB-001 and BB-003 show reruns.</p>
+      <p class="archive-banner-links"><a href="../archive.html#audit">What the audit found</a><a href="../">← Back to the new logbook</a></p>
+    </div>
+  </aside>
   <main>
     <section class="content-section" id="scenario-detail">
       <div class="section-header"><div><p class="label-overline">Scenario detail</p><h2 class="section-title" id="detail-title">Loading...</h2></div><p class="section-desc" id="detail-summary">—</p></div>
       <div id="scenario-panel" class="scenario-panel" style="margin-bottom:40px"></div>
-      <div class="detail-grid"><div class="detail-chart-card wide"><p class="chart-label">Latency vs token burn</p><div id="frontierChart" role="img" aria-label="Scatter plot of wall-clock seconds versus token count"></div></div><div class="detail-bars-group"><div class="detail-chart-card"><p class="chart-label">Wall-clock <span class="chart-unit">seconds</span></p><div id="timeBars" class="bar-list"></div></div><div class="detail-chart-card"><p class="chart-label">Execution quality <span class="chart-unit">0–100 composite</span></p><div id="qualityBars" class="bar-list"></div></div><div class="detail-chart-card"><p class="chart-label">Normalized public cost <span class="chart-unit">USD estimate</span></p><div id="costBars" class="bar-list"></div></div></div></div>
-      <details class="evidence-details" id="score-table-details" open><summary class="evidence-summary">Full metrics table</summary><div class="table-wrap"><table id="scoreTable" aria-label="Full metrics for scenario"><thead><tr><th>Agent</th><th>Wall (s)</th><th>Tokens</th><th>Cost</th><th>Patch %</th><th>Execution</th><th>Evidence</th></tr></thead><tbody></tbody></table></div></details>
+      <div class="detail-grid"><div class="detail-chart-card wide"><p class="chart-label">Latency vs token burn</p><div id="frontierChart" role="img" aria-label="Scatter plot of wall-clock seconds versus token count"></div></div><div class="detail-bars-group"><div class="detail-chart-card"><p class="chart-label">Wall-clock <span class="chart-unit">seconds</span></p><div id="timeBars" class="bar-list"></div></div><div class="detail-chart-card"><p class="chart-label">Execution quality <span class="chart-unit">historic score · speed index</span></p><div id="qualityBars" class="bar-list"></div></div><div class="detail-chart-card"><p class="chart-label">Published cost <span class="chart-unit">USD estimate</span></p><div id="costBars" class="bar-list"></div></div></div></div>
+      <details class="evidence-details" id="score-table-details" open><summary class="evidence-summary">Full metrics table</summary><div class="table-wrap"><table id="scoreTable" aria-label="Full metrics for scenario"><thead><tr><th>Agent</th><th>Wall (s)</th><th>Tokens</th><th>Cost</th><th>Patch (pass = 100)</th><th>Speed index</th><th>Evidence</th></tr></thead><tbody></tbody></table></div></details>
     </section>
   </main>
   <footer class="site-footer"><span>Built from committed benchmark artifacts.</span><a href="https://github.com/forcewake/coding-agent-battles" target="_blank" rel="noopener">forcewake/coding-agent-battles ↗</a></footer>
-  <script src="../app.js?v=20260622-cleanreview-fixes" type="module"></script>
+  <script src="../app.js?v=20261225-archive" type="module"></script>
 </body>
 </html>
 '''
@@ -232,8 +238,9 @@ def write_scenario_pages(scenarios):
     for s in scenarios:
         (out/f"{s['slug']}.html").write_text(tpl.format(sid=s["id"], slug=s["slug"]), encoding="utf-8")
 
-def patch_home_copy():
-    idx=ROOT/"docs/index.html"
+def patch_archive_copy():
+    # docs/index.html is the new logbook; this June 2026 suite only owns the archive.
+    idx=ROOT/"docs/archive.html"
     txt=idx.read_text()
     txt=txt.replace("Six agents.<br>Two scenarios.<br>All claims verified.", "Six agents.<br>Twelve scenarios.<br>Verified runs.")
     txt=txt.replace("Two scenarios are not a final leaderboard. BB-001 proves the harness (argparse bugfix), BB-003 adds a real feature task (JSON export). Together they establish the matrix shape and telemetry pipeline for future scenarios.", "The corpus now spans calibration bugs, text processing, backend/API fixes, UI logic, migrations, monorepo upgrades, observability, document extraction, greenfield product work, and external-helper leverage.")
@@ -249,7 +256,7 @@ assert set(grouped)==set(META), sorted(set(META)-set(grouped))
 new=write_run_reports(grouped)
 update_site_data(new)
 write_scenario_pages(new)
-patch_home_copy()
+patch_archive_copy()
 print('wrote reports and dashboard for', len(new), 'new scenarios')
 telemetry_script = ROOT / "scripts" / "extract_bulk_telemetry.py"
 if telemetry_script.exists():

@@ -686,7 +686,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   border-radius: 999px;
   border: 1px solid rgba(245, 158, 11, .38);
   background: rgba(245, 158, 11, .10);
-  color: #b45309;
+  color: var(--warn);
   font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
@@ -1479,7 +1479,7 @@ details[open] > .evidence-summary::before { transform: rotate(90deg); }
 /* ── Scenario Cards Grid ── */
 .scenario-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
 }
 
@@ -1523,4 +1523,53 @@ details[open] > .evidence-summary::before { transform: rotate(90deg); }
   color: var(--accent);
   display: flex;
   justify-content: flex-end;
+}
+
+/* ── June 2026 archive ── */
+.archive-banner {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(245, 166, 35, .35);
+  background: var(--warn-soft);
+}
+.archive-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 28px;
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.archive-banner strong { color: var(--warn); }
+.archive-banner-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.archive-banner-links a { text-decoration: underline; text-underline-offset: 3px; }
+.archive-page [id] { scroll-margin-top: 80px; }
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.audit-table { width: 100%; min-width: 0; margin: 12px 0; border-collapse: collapse; font-size: 13px; }
+.audit-table th, .audit-table td {
+  padding: 6px 0;
+  background: none;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.audit-table th:first-child { text-align: left; }
+.audit-more { margin-top: 20px; font-size: 14px; }
+
+/* Archive pages have no menu button, so their links stay visible on phones. */
+@media (max-width: 760px) {
+  .archive-page .site-header { position: static; }
+  .archive-page .nav-shell { height: auto; flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+  .archive-page .nav-links { display: flex; flex-wrap: wrap; }
+  .archive-page .nav-links a { display: block; padding: 6px 10px; }
+  .archive-page [id] { scroll-margin-top: 16px; }
 }

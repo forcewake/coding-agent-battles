@@ -1,0 +1,178 @@
+{
+  "id": "browser-3",
+  "title": "Browser lab",
+  "description": "Three fresh tasks on one day. Two targeted Playwright repairs are recorded separately.",
+  "lanes": {
+    "hy-none": {
+      "label": "Hy4 Flash · none",
+      "model": "hy4-flash",
+      "provider": "OpenCode Go",
+      "variant": "none",
+      "version": "2.6.7",
+      "date": "2026-12-25",
+      "rates": [
+        "0.070",
+        "0.003",
+        "0.281"
+      ]
+    },
+    "hy-high": {
+      "label": "Hy4 Flash · high",
+      "model": "hy4-flash",
+      "provider": "OpenCode Go",
+      "variant": "high",
+      "version": "2.6.7",
+      "date": "2026-12-25",
+      "rates": [
+        "0.070",
+        "0.003",
+        "0.281"
+      ]
+    },
+    "ds-high": {
+      "label": "DeepSeek V4.1 Flash · high",
+      "model": "deepseek-v4.1-flash",
+      "provider": "OpenCode Go",
+      "variant": "high",
+      "version": "2.6.7",
+      "date": "2026-12-25",
+      "rates": [
+        "0.15",
+        "0.003",
+        "0.60"
+      ]
+    }
+  },
+  "tasks": {
+    "ui": {
+      "title": "Interactive estimate",
+      "area": "Frontend",
+      "description": "Build an offline editable estimate with a gap filter, live SVG, keyboard navigation and a narrow-screen layout.",
+      "grader": "Automated checks",
+      "freeze_sha256": "a31e4246bd88856789b05579d261cff770aabab87a19852b57293b743afd0a8b",
+      "critical": [
+        "edit",
+        "filter",
+        "invalid",
+        "keyboard",
+        "line_values",
+        "matched_totals",
+        "missing_vs_zero",
+        "mobile",
+        "offline",
+        "reset",
+        "substitution",
+        "svg_updates"
+      ],
+      "checks": [
+        "desktop",
+        "edit",
+        "empty_filter",
+        "filter",
+        "filtering_edits",
+        "invalid",
+        "keyboard",
+        "labels",
+        "line_values",
+        "matched_totals",
+        "missing_vs_zero",
+        "mobile",
+        "no_matches",
+        "offline",
+        "recovery",
+        "reset",
+        "responsive_svg",
+        "substitution",
+        "svg_name",
+        "svg_updates",
+        "touch",
+        "zero_totals"
+      ]
+    },
+    "vision": {
+      "title": "Screenshot review",
+      "area": "Visual QA",
+      "description": "Compare desktop and mobile captures. Locate visual regressions, assess severity and avoid false positives.",
+      "grader": "Automated checks",
+      "freeze_sha256": "c3e8f1b25dffedc6af3364710889679d4008c7f1877d90a3645d7ad775a9c0b1",
+      "critical": [
+        "decision",
+        "desktop_current",
+        "desktop_model",
+        "desktop_model_rating",
+        "desktop_precision",
+        "mobile_covers",
+        "mobile_next_rating",
+        "mobile_precision",
+        "mobile_prompt",
+        "mobile_prompt_rating",
+        "mobile_signal",
+        "mobile_signal_rating"
+      ],
+      "checks": [
+        "decision",
+        "desktop_counter",
+        "desktop_counter_rating",
+        "desktop_current",
+        "desktop_current_rating",
+        "desktop_fill",
+        "desktop_learner",
+        "desktop_model",
+        "desktop_model_rating",
+        "desktop_precision",
+        "desktop_retry",
+        "desktop_shape_rating",
+        "desktop_timer",
+        "mobile_book",
+        "mobile_covers",
+        "mobile_level_rating",
+        "mobile_next_rating",
+        "mobile_precision",
+        "mobile_prompt",
+        "mobile_prompt_rating",
+        "mobile_signal",
+        "mobile_signal_rating",
+        "mobile_verdict",
+        "schema"
+      ]
+    },
+    "play": {
+      "title": "Playwright from a demo",
+      "area": "Automation",
+      "description": "Write a test from a short demo script. It must run on three healthy variants before it can earn credit for catching twelve seeded defects.",
+      "grader": "Automated checks",
+      "freeze_sha256": "142edc7181ca9814506f98e92d733fdf76452430dc0affb4fd1924cc64f2f015",
+      "critical": [
+        "accessible_reviewer",
+        "alternate",
+        "compact",
+        "engine_context",
+        "failed_gate",
+        "public",
+        "scope_restore",
+        "stale_gate"
+      ],
+      "checks": [
+        "accessible_reviewer",
+        "alternate",
+        "blank_evidence",
+        "compact",
+        "engine_context",
+        "failed_gate",
+        "history_append",
+        "history_evidence",
+        "invalid_focus",
+        "latest_run",
+        "live_result",
+        "public",
+        "scope_restore",
+        "stale_gate",
+        "unrelated_change"
+      ]
+    }
+  },
+  "repairs": [
+    "browser-3.play.hy-none.2",
+    "browser-3.play.hy-high.2"
+  ]
+}

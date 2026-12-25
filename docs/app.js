@@ -31,11 +31,39 @@ const AGENT_DISPLAY = {
 };
 const agentDisplay = (id) => AGENT_DISPLAY[id] || id;
 
-function vendorCostNote(a) {
-  if (!knownNumber(a?.vendorCost) || !knownNumber(a?.cost)) return '';
-  if (Math.abs(Number(a.vendorCost) - Number(a.cost)) < 0.000001) return '';
-  return `<span class="spa-metric-sub">native ${moneyFull(a.vendorCost)}</span>`;
+/* Published Codex costs charge reasoning tokens twice: they are already part of
+   the output tokens. site-data.json keeps the published values, so the correction
+   is derived here. See audit/legacy-reconciliation.md. */
+function correctedCost(a, data) {
+  if (!knownNumber(a?.cost)) return null;
+  const price = data.pricingBasis?.models?.['gpt-5.5']?.output_per_mtok;
+  const reasoning = a.token_breakdown?.reasoning;
+  if (a.id !== 'codex-cli' || !knownNumber(price) || !knownNumber(reasoning)) return a.cost;
+  return a.cost - reasoning * price / 1e6;
 }
+
+function correctedTotals(data, agentId) {
+  const costs = (data.scenarios || [])
+    .flatMap(s => s.agents || [])
+    .filter(a => !agentId || a.id === agentId)
+    .map(a => correctedCost(a, data))
+    .filter(knownNumber);
+  const total = costs.reduce((sum, c) => sum + c, 0);
+  return { total, average: costs.length ? total / costs.length : null };
+}
+
+function costNote(a, data) {
+  if (!knownNumber(a?.cost)) return '';
+  const note = (text) => `<span class="spa-metric-sub">${text}</span>`;
+  if (a.id === 'codex-cli') return note(`corrected ${moneyFull(correctedCost(a, data))}`);
+  if (a.vendorCost === 0) return note('tool gave no price');
+  if (!knownNumber(a.vendorCost) || Math.abs(a.vendorCost - a.cost) < 0.000001) return '';
+  return note(`tool’s own estimate ${moneyFull(a.vendorCost)}`);
+}
+
+/* Audit facts that site-data.json does not record. */
+const SMOKE_SCENARIOS = new Set(['BB-001', 'BB-003', 'BB-005']);
+const EMPTY_DIFF_FAILURES = new Set(['BB-005', 'BB-009']);
 
 const AGENT_COLORS = {
   'pi':         '#34d17a',
@@ -70,13 +98,6 @@ function bestProcessLabel(agents, fallbackId) {
   const tied = known.filter(a => a.process === max);
   if (tied.length > 1) return `${tied.length} tied (${max})`;
   return safe(tied[0].short, agentDisplay(tied[0].id));
-}
-
-function bestProcessAgents(agents) {
-  const known = (agents || []).filter(a => knownNumber(a.process));
-  if (!known.length) return [];
-  const max = Math.max(...known.map(a => a.process));
-  return known.filter(a => a.process === max);
 }
 
 function missingCostNote(agentOrAgents) {
@@ -152,12 +173,13 @@ function renderKPIs(data) {
   setText('kpi-runs',      safe(k.agentRuns));
   setText('kpi-pass',      pct(k.passRate));
   setText('kpi-cost',      money(k.normalizedPublicCost));
+  setText('kpi-cost-sub',  `Corrected: ${money(correctedTotals(data).total)} · excludes agy`);
 }
 
 /* ── Above-the-fold verdict card ────────────────────────────────────────── */
 function renderVerdict(data) {
   const k = data.kpis || {};
-  setText('atf-dateline', `Generated ${data.generated || '—'} · ${data.repo || ''}`);
+  setText('atf-dateline', `June 2026 archive · generated ${data.generated || '—'} · ${data.repo || ''}`);
   setText('verdict-score', `${safe(k.passes, '?')}/${safe(k.agentRuns, '?')} PASS`);
   setText('verdict-sub',
     `${safe(k.scenarios, '?')} scenarios · ${safe(k.agentRuns, '?')} agent runs · ` +
@@ -171,8 +193,8 @@ function renderVerdict(data) {
 
   const stats = [
     { label: 'Fastest avg',   value: fastest  ? fastest.short  : 'n/a' },
-    { label: 'Cheapest avg',  value: cheapest ? cheapest.short : 'n/a' },
-    { label: 'Best execution',  value: bestProc ? bestProc.short : 'n/a' },
+    { label: 'Cheapest avg, excl. agy', value: cheapest ? cheapest.short : 'n/a' },
+    { label: 'Top speed index', value: bestProc ? bestProc.short : 'n/a' },
     { label: 'Cost coverage', value: pct(k.costCoverage) },
   ];
 
@@ -261,7 +283,7 @@ function renderAgentTable(data) {
             <div class="bar-mini-track">
               <div class="bar-mini-fill bar-fill-cost" style="width:${costW.toFixed(1)}%"></div>
             </div>
-            <span class="bar-mini-value">${money(a.avgCost)}</span>
+            <span class="bar-mini-value">${money(a.avgCost)}${a.id === 'codex-cli' ? `<span class="spa-metric-sub">corrected ${money(correctedTotals(data, a.id).average)}</span>` : ''}</span>
           </div>
         </td>
         <td>
@@ -284,8 +306,8 @@ function renderAgentTable(data) {
           <th>Agent</th>
           <th>Pass rate</th>
           <th>Avg wall</th>
-          <th>Avg execution</th>
-          <th>Avg cost (est.)</th>
+          <th>Speed index</th>
+          <th>Avg cost (published)</th>
           <th>Total tokens</th>
           <th>Telemetry</th>
         </tr>
@@ -411,7 +433,7 @@ function drawD3Scatter(svgId, points, xKey, yKey, opts = {}) {
       const missing = !knownNumber(d[xKey]) || !knownNumber(d[yKey]);
       const missIndex = missingPoints.findIndex(p => p.id === d.id);
       const cx = missing ? pad.left + innerW + 15 : xScale(d[xKey]);
-      const cy = missing ? pad.top + innerH - 20 - Math.max(0, missIndex) * 24 : yScale(d[yKey]);
+      const cy = !knownNumber(d[yKey]) ? pad.top + innerH - 20 - Math.max(0, missIndex) * 24 : yScale(d[yKey]);
       return `translate(${cx},${cy})`;
     });
 
@@ -446,8 +468,8 @@ function drawPareto(data) {
     process: a.avgProcess || 0,
   }));
   drawD3Scatter('paretoChart', points, 'cost', 'process', {
-    xLabel: 'Avg Normalized Public Cost (USD)',
-    yLabel: 'Avg Execution Score (0–100)',
+    xLabel: 'Avg published cost (USD)',
+    yLabel: 'Avg execution score (speed index)',
     missingXLabel: 'cost n/a',
   });
 }
@@ -461,7 +483,7 @@ function drawLatencyProcessChart(data) {
   }));
   drawD3Scatter('latencyProcessChart', points, 'wall', 'process', {
     xLabel: 'Avg Wall-Clock Time (s)',
-    yLabel: 'Avg Execution Score (0–100)',
+    yLabel: 'Avg execution score (speed index)',
     missingXLabel: 'wall n/a',
   });
 }
@@ -528,13 +550,12 @@ function renderScenarioDetail(data, scenarioId) {
 
   const agents = s.agents || [];
   const byId = Object.fromEntries(agents.map(a => [a.id, a]));
-  const bestAgents = bestProcessAgents(agents);
 
   // Winners
   const winnersHtml = [
     { label: 'Fastest passing', value: agentDisplay(s.fastest), note: missingCostNote(byId[s.fastest]) },
-    { label: 'Cheapest passing', value: s.cheapest ? agentDisplay(s.cheapest) : 'n/a — no cost telemetry', note: '' },
-    { label: 'Best execution', value: bestProcessLabel(agents, s.processBest), note: missingCostNote(bestAgents) },
+    { label: 'Cheapest passing', value: s.cheapest ? agentDisplay(s.cheapest) : 'n/a — no cost telemetry', note: 'agy has no cost data' },
+    { label: 'Top speed index', value: bestProcessLabel(agents, s.processBest), note: 'speed index, not quality' },
   ].map(w => `
     <div class="winner-badge">
       <span class="winner-badge-label">${w.label}</span>
@@ -561,12 +582,12 @@ function renderScenarioDetail(data, scenarioId) {
             <span class="spa-metric-value">${sec(a.wall)}</span>
           </div>
           <div class="spa-metric">
-            <span class="spa-metric-label">Execution</span>
+            <span class="spa-metric-label">Speed index</span>
             <span class="spa-metric-value">${safe(a.process, 'n/a')}</span>
           </div>
           <div class="spa-metric">
             <span class="spa-metric-label">Cost</span>
-            <span class="spa-metric-value">${moneyFull(a.cost)}${vendorCostNote(a)}</span>
+            <span class="spa-metric-value">${moneyFull(a.cost)}${costNote(a, data)}</span>
           </div>
           <div class="spa-metric">
             <span class="spa-metric-label">Tokens</span>
@@ -589,8 +610,16 @@ function renderScenarioDetail(data, scenarioId) {
     <button class="sp-link sp-link-button" type="button" data-artifact-kind="${b.kind}" data-artifact-href="${b.href}" aria-pressed="${i === 0 ? 'true' : 'false'}">${b.label}</button>
   `).join('');
 
-  const warningsHtml = (s.provenanceWarnings || []).length
-    ? `<div class="scenario-warnings">${s.provenanceWarnings.map(w => `<div class="scenario-warning"><strong>${safe(w.label || 'Provenance note')}</strong><span>${safe(w.detail || w)}</span></div>`).join('')}</div>`
+  const failed = agents.filter(a => a.verdict === 'FAIL').map(a => safe(a.short, a.id));
+  const warnings = [
+    ...(s.provenanceWarnings || []),
+    ...(failed.length && EMPTY_DIFF_FAILURES.has(s.id) ? [{
+      label: 'About the failed run',
+      detail: `${failed.join(', ')} ended with an empty diff while waiting for the verifier. This is not evidence of a wrong patch.`,
+    }] : []),
+  ];
+  const warningsHtml = warnings.length
+    ? `<div class="scenario-warnings">${warnings.map(w => `<div class="scenario-warning"><strong>${safe(w.label || 'Provenance note')}</strong><span>${safe(w.detail || w)}</span></div>`).join('')}</div>`
     : '';
 
   setHTML('scenario-panel', `
@@ -601,14 +630,14 @@ function renderScenarioDetail(data, scenarioId) {
         <div class="sp-id">${s.id} · ${safe(s.type)} · ${safe(s.difficulty)}</div>
         <div class="sp-name">${safe(s.name)}</div>
         <div class="sp-summary">${safe(s.summary)}</div>
-        <div class="sp-method-note">Cost winners use each agent’s configured model price; this is scaffold+model economics, not a pure scaffold-only price comparison.</div>
+        <div class="sp-method-note">One outcome per agent is shown. BB-001 and BB-003 show reruns. Costs are published estimates at each model’s price. The execution score is 90 for a pass or 20 for a fail, plus up to 10 points for speed.</div>
       </div>
       <div class="sp-winners">${winnersHtml}</div>
     </div>
     <div class="sp-agents">${agentCardsHtml}</div>
     <div class="badge-legend" aria-label="Scenario badge legend">
-      <span><b class="pill pill-red">red✓</b> agent captured failing baseline</span>
-      <span><b class="pill pill-smoke">smoke✓</b> agent ran user-visible smoke</span>
+      <span><b class="pill pill-red">red✓</b> the harness, not the agent, recorded the failing baseline</span>
+      <span><b class="pill pill-smoke">smoke✓</b> ${SMOKE_SCENARIOS.has(s.id) ? 'copied from the verdict; this verifier includes a smoke step' : 'copied from the verdict; this verifier has no smoke step'}</span>
     </div>
     <div class="sp-links" role="tablist" aria-label="Scenario evidence artifacts">${linksHtml}</div>
     <section class="artifact-viewer" id="artifactViewer" aria-live="polite" hidden>
@@ -637,8 +666,8 @@ function renderScenarioDetail(data, scenarioId) {
       emptyTitle: 'Execution scores unavailable',
       emptyBody: 'No execution composite values were recorded for this scenario.',
       note: processValues.length === 1
-        ? `All ${knownProcess.length} agents share the same execution score (${processValues[0]}). Compare wall-clock, tokens, and evidence links instead.`
-        : ''
+        ? `All ${knownProcess.length} agents share the same score (${processValues[0]}).`
+        : 'Reflects verdict and speed only. No patch was reviewed for quality.'
     }
   );
 
@@ -648,7 +677,11 @@ function renderScenarioDetail(data, scenarioId) {
     {
       emptyTitle: 'Cost telemetry not attributed yet',
       emptyBody: 'No reliable token/cost attribution exists for this scenario. Verified pass/fail and wall-clock evidence are still shown above.',
-      emptyMeta: 'Next step: ccusage-first telemetry extraction, then normalized public cost calculation.'
+      emptyMeta: 'Next step: ccusage-first telemetry extraction, then normalized public cost calculation.',
+      note: [
+        byId['codex-cli'] && `Codex corrected: ${moneyFull(correctedCost(byId['codex-cli'], data))}. Its published cost counts reasoning tokens twice.`,
+        'agy has no cost data.',
+      ].filter(Boolean).join(' ')
     }
   );
 
@@ -666,7 +699,7 @@ function renderScenarioDetail(data, scenarioId) {
   });
 
   // Score table
-  renderScoreTable(agents, s.links || {});
+  renderScoreTable(agents, data);
 }
 
 async function loadArtifactIntoViewer(button) {
@@ -739,7 +772,7 @@ function renderBarList(containerId, agents, mapper, opts = {}) {
   }).join('') + (opts.note ? `<div class="bar-note">${safe(opts.note)}</div>` : '');
 }
 
-function renderScoreTable(agents, links) {
+function renderScoreTable(agents, data) {
   const tbody = document.querySelector('#scoreTable tbody');
   if (!tbody) return;
   tbody.innerHTML = agents.map(a => {
@@ -757,7 +790,7 @@ function renderScoreTable(agents, links) {
         </td>
         <td>${sec(a.wall)}</td>
         <td>${toks(a.tokens)}</td>
-        <td>${moneyFull(a.cost)}</td>
+        <td>${moneyFull(a.cost)}${costNote(a, data)}</td>
         <td>${safe(a.patch, 'n/a')}</td>
         <td>${safe(a.process, 'n/a')}</td>
         <td>${pills}</td>
@@ -801,6 +834,7 @@ function renderMethodBody(data) {
     </p>
     <p style="font-size:13px;color:var(--ink-dim);margin-bottom:6px">Cost estimate formula:</p>
     <div class="method-formula">${formula}</div>
+    <p style="font-size:13px;color:var(--warn);margin:8px 0 12px">Correction: for Codex, output tokens already include reasoning tokens. This formula charges them twice.</p>
     <div class="pricing-grid">${pricingCards}</div>
     <div style="margin-top:16px">
       <p style="font-size:13px;color:var(--ink-dim);margin-bottom:8px">ccusage commands used:</p>

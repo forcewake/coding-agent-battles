@@ -1,0 +1,104 @@
+name: Result correction or dispute
+description: Report a published number, verdict, label or claim that the evidence does not support.
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to dispute anything published in this logbook. One claim per issue.
+
+        - Check [`docs/audit/legacy-reconciliation.md`](https://github.com/forcewake/coding-agent-battles/blob/main/docs/audit/legacy-reconciliation.md) first. Defects listed there are already known.
+        - **Do not paste credentials, email addresses, account identifiers or local paths.** For a privacy leak, name the file and the kind of data only.
+        - Published outcomes are not rewritten. An accepted correction is published beside the original value with a date and a reason ([`METHODOLOGY.md`](https://github.com/forcewake/coding-agent-battles/blob/main/METHODOLOGY.md) B9).
+  - type: dropdown
+    id: round
+    attributes:
+      label: Round
+      description: Which published material the claim belongs to.
+      options:
+        - Legacy series (BB-001 to BB-012, June 2026)
+        - field-14 (retrospective extract, December 2026)
+        - browser-3 (retrospective extract, December 2026)
+        - A later preregistered report
+        - Methodology or documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Published number does not match the evidence
+        - Arithmetic or aggregation error
+        - Attempt misclassified (first attempt, repair, invalid, pass or fail)
+        - Verifier or machine check is wrong
+        - Rubric assessment disputed
+        - Task statement is ambiguous
+        - Wording claims more than the evidence supports
+        - Configuration, model or version label is wrong
+        - Private data in a published file
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where the claim appears
+      description: File path or page URL, with a line, table row, task ID and configuration if they apply.
+      placeholder: docs/site-data.json, BB-007, Codex CLI, cost
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Published claim
+      description: Quote it exactly. For private data, describe the kind of data instead of quoting it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Contradicting evidence
+      description: Paths in this repository, or the commands you ran and their output. State the commit you checked.
+      placeholder: |
+        Commit: abc1234
+        $ python3 scripts/verify_legacy.py
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: The value or wording you believe is right, and which other published numbers would move.
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: What your evidence rests on
+      description: For field-14 and browser-3, raw submissions and sessions are not public, so only the published extract can be checked here.
+      options:
+        - Files committed in this repository
+        - Recomputation from published data
+        - An independent re-run (describe the setup above)
+        - Material outside this repository (link it above)
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: Conflict of interest
+      description: For example, employment by or sponsorship from a vendor whose product is compared. Write "none" if there is none.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: This issue contains no credentials, email addresses, account identifiers or local paths.
+          required: true
+        - label: I checked that this is not already listed in the legacy reconciliation or an open issue.
+          required: true
