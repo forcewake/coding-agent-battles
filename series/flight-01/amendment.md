@@ -1,0 +1,5 @@
+# Flight 01 · roster amendment, 25 December 2026
+
+The requested scope changed after the first wave started. The [active roster](roster.json) limits the comparison to direct Codex, Claude, GitHub Copilot and OpenCode Go. The [initial design](design.json) stays available. Nine routes outside the revised scope had startup failures before producing submissions. They have no scores in this report. Their initial infrastructure failures are recorded separately. No scored sessions were excluded by this change.
+
+Slots 23–30 were added after some original participants had returned, before the first dispatch to any of these eight configurations. These are exploratory additions only. Each gets the same three rotations, starter and verification protocol at commit `92f8aa5b777a7ed29c5d9a9b1f3660dea5739580`. Nothing changes for the original primary pair. No failed slot is replaced. Equivalent display names through different clients are separate configurations. No missing provider is credited with another provider's result.
