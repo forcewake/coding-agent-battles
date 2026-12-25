@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**60/63 sessions reported** as of 2026-12-25T19:03Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
+**61/63 sessions reported** as of 2026-12-25T19:05Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -46,7 +46,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [6/6](../../series/flight-02/evidence/go-argon/r3/) |
 | Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [5/6](../../series/flight-02/evidence/k32/r2/) | [4/6](../../series/flight-02/evidence/k32/r3/) |
 | Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
-| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [missing](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
+| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [timeout](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
 
 ### Disqualified sessions

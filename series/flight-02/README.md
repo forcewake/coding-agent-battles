@@ -42,10 +42,21 @@ Follow a run link from the [results table](../../docs/hard/README.md#all-runs). 
 - **Protocol** keeps any grades for diagnosis. One flag excludes that whole session from paired comparisons.
 - **Disqualified** means the [frozen plan](plan.md#counting-outcomes) requires withholding the whole session. Only the attempt record and reason are public. All six task rows are unscored and excluded from replay. For [Hy4 Flash None, run 3](evidence/hy-none/r3/attempt.json), the client overwrote the supplied shell launcher, then rebuilt it without its clean environment and fixed interpreter path. The Python launcher itself was unchanged. No replacement run was issued.
 - **Infrastructure** covers interruptions such as OpenCode Go exhausting its shared five-hour allowance. The session has no grades. Partial edits from interrupted sessions are withheld. Later scheduled repetitions use their own order.
-- **Session timeout** means the agent went over 45 minutes for the six tasks. [DeepSeek V4 Pro Max, run 2](evidence/pro/r2/attempt.json) finished in 55 minutes 55 seconds. The launcher had recorded writes for four tasks at the deadline. The whole session is ungraded. A submitted program exceeding its separate 15-second batch limit fails only that task.
+- **Session timeout** means the agent went over 45 minutes for the six tasks. The whole session is ungraded. A submitted program exceeding its separate 15-second batch limit fails only that task.
 - **Missing** reserves a slot without a final report at the snapshot time. Refresh the data before drawing conclusions about coverage.
 
 The [planned pair](design.json) is MAI Code 2 and MAI Code 2 Flash. Both first sessions must be eligible. The remaining comparisons are exploratory. Each environment carries its own client behavior, and agents in separate contexts helped author and review these exercises. See the [limitations](plan.md#evidence-boundary).
+
+### What happened at the 45-minute deadline?
+
+The client could continue working past the admission deadline. The launcher recorded writes for the following number of distinct tasks by minute 45. A write alone says nothing about whether a solution would have passed.
+
+| Second attempt | Tasks with a write by 45 min | Session duration |
+|---|---:|---:|
+| [DeepSeek V4 Pro Max](evidence/pro/r2/attempt.json) | 4 of 6 | 55 min 55 s |
+| [GLM-5.3 High](evidence/go-glm/r2/attempt.json) | 3 of 6 | 58 min 10 s |
+
+Both clients eventually wrote all six files. Neither session received any grades. The GLM attempt record also documents commands outside the launcher and an unsuccessful direct edit. Its protected files remained unchanged.
 
 ## Check the data
 
