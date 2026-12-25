@@ -1,0 +1,28 @@
+{
+  "verdict": "fail",
+  "passed": 7,
+  "total": 16,
+  "failed": [
+    "case-insensitive-collision",
+    "collision-inside-suffixed-family",
+    "fill-gap-before-later-literal",
+    "generated-then-literal",
+    "interleaved-families",
+    "literal-before-its-base",
+    "literal-then-generated",
+    "reset-releases-every-anchor",
+    "skip-several-taken-suffixes"
+  ],
+  "critical_failed": [
+    "case-insensitive-collision",
+    "collision-inside-suffixed-family",
+    "fill-gap-before-later-literal",
+    "generated-then-literal",
+    "interleaved-families",
+    "literal-before-its-base",
+    "literal-then-generated",
+    "reset-releases-every-anchor",
+    "skip-several-taken-suffixes"
+  ],
+  "smoke": false
+}

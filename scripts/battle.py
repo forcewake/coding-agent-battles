@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "docs" / "pack"
-MANIFEST = PACK / "pack-01.json"
+ISOLATED = False
 MAX_BYTES = 1_000_000
 
 
@@ -29,6 +29,10 @@ class Task:
     entry: str
     editable: str
     brief: str
+
+    @property
+    def pack(self):
+        return "pack-02" if self.slug[:6] in ("BB-017", "BB-018") else "pack-01"
 
     @property
     def path(self):
@@ -48,6 +52,10 @@ TASKS = {t.slug[:6]: t for t in (
          "Count impacted time exactly once across overlapping outages and maintenance windows."),
     Task("BB-016-test-design", "Booking test suite", "Python", "judge.py", "tests.py",
          "Test a room calendar. Accept three valid implementations and catch defects in booking, cancellation and rescheduling."),
+    Task("BB-017-upstream-js", "Unique heading anchors", "Node.js", "solve.mjs", "solve.mjs",
+         "Resolve collisions between generated anchors and literal headings across pages."),
+    Task("BB-018-upstream-py", "Slicing numeric ranges", "Python", "solve.py", "solve.py",
+         "Sample exact numeric ranges after chained slices, including reverse traversal and enormous index spaces."),
 )}
 
 
@@ -116,6 +124,8 @@ def cases(task):
 def identity(task):
     files = starter(task)
     extra = ["cases.json", "reference/" + task.editable, "near-miss/" + task.editable]
+    if task.pack == "pack-02":
+        extra.append("PROVENANCE.md")
     if task.entry not in files:
         extra.append(task.entry)
     return {
@@ -127,7 +137,7 @@ def identity(task):
 
 
 def frozen(task):
-    released = decode(file_bytes(MANIFEST))["tasks"][task.slug[:6]]
+    released = decode(file_bytes(PACK / (task.pack + ".json")))["tasks"][task.slug[:6]]
     require(identity(task) == released["sha256"], "pack drift, restore the pinned files before grading")
 
 
@@ -169,6 +179,12 @@ def run(task, code, payload, *, smoke=False):
             (root / script).write_bytes(file_bytes(task.path / script))
         # This is process hygiene, not a sandbox. No inherited tokens or provider settings.
         env = {"HOME": temp, "TMPDIR": temp, "LANG": "C", "TZ": "UTC", "PATH": os.defpath}
+        if ISOLATED:
+            if __package__:
+                from . import isolate
+            else:
+                import isolate
+            cmd = isolate.command(cmd, root.resolve())
         with subprocess.Popen(cmd, cwd=root, env=env, stdin=subprocess.PIPE, stdout=output,
                               stderr=subprocess.DEVNULL, start_new_session=True) as proc:
             try:
@@ -215,7 +231,7 @@ def receipt(task, path):
     task_digest = sha(encode(identity(task)))
     code = submission(task, path)
     result = grade(task, code)
-    return {"pack": "pack-01", "task": key, "solution_sha256": sha(code),
+    return {"pack": task.pack, "task": key, "solution_sha256": sha(code),
             "task_sha256": task_digest, **result}
 
 
@@ -254,17 +270,21 @@ def controls(task):
 
 
 def self_test(record):
-    pack = {"id": "pack-01", "tasks": {}}
+    packs = {}
     outputs = {}
     for key, task in TASKS.items():
         item = controls(task)
+        pack = packs.setdefault(task.pack, {"id": task.pack, "tasks": {}})
         pack["tasks"][key] = item
         baseline = item["controls"]["fixture"]
         outputs[task.path / "baseline-failure.log"] = json.dumps(baseline, indent=2) + "\n"
         print(key, " ".join(f"{k} {v['passed']}/{v['total']}" for k,v in item["controls"].items()))
-    raw = json.dumps(pack, indent=2, ensure_ascii=True) + "\n"
-    outputs[MANIFEST] = raw
-    outputs[PACK / "data.js"] = "window.PACK = " + raw.rstrip().replace("<", "\\u003c") + ";\n"
+    for name, pack in packs.items():
+        raw = json.dumps(pack, indent=2, ensure_ascii=True) + "\n"
+        outputs[PACK / (name + ".json")] = raw
+        label = "PACK" if name == "pack-01" else "UPSTREAM"
+        script = "data.js" if name == "pack-01" else "upstream.js"
+        outputs[PACK / script] = f"window.{label} = " + raw.rstrip().replace("<", "\\u003c") + ";\n"
     for path, content in outputs.items():
         if record:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -274,9 +294,11 @@ def self_test(record):
 
 
 def main():
+    global ISOLATED
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--isolate", action="store_true", help="require the offline OS sandbox for execution")
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("list", help="show the four public exercises")
+    commands.add_parser("list", help="show public exercises")
     audit = commands.add_parser("self-test", help="replay the controls offline")
     audit.add_argument("--record", action="store_true", help="replace local evidence after a reviewed revision")
     for action in ("prepare", "grade", "replay"):
@@ -286,6 +308,7 @@ def main():
         if action == "replay":
             sub.add_argument("receipt", type=Path)
     args = parser.parse_args()
+    ISOLATED = args.isolate
     try:
         if args.action == "list":
             for key, task in TASKS.items():
@@ -307,7 +330,7 @@ def main():
                 else:
                     print(json.dumps(result, indent=2))
                     return int(bool(result["failed"]))
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print(f"Cannot {args.action}: {exc}", file=sys.stderr)
         return 2
     return 0

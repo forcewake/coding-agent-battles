@@ -1,0 +1,26 @@
+{
+  "verdict": "fail",
+  "passed": 8,
+  "total": 16,
+  "failed": [
+    "clipped-both-descending",
+    "full-reverse-descending",
+    "full-reverse-fraction",
+    "huge-range-tiny-tail",
+    "large-index-range",
+    "reverse-clamp-start",
+    "reverse-clamp-stop",
+    "reverse-stride-then-slice"
+  ],
+  "critical_failed": [
+    "clipped-both-descending",
+    "full-reverse-descending",
+    "full-reverse-fraction",
+    "huge-range-tiny-tail",
+    "large-index-range",
+    "reverse-clamp-start",
+    "reverse-clamp-stop",
+    "reverse-stride-then-slice"
+  ],
+  "smoke": false
+}

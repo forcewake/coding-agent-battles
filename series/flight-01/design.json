@@ -1,0 +1,244 @@
+{
+  "id": "flight-01",
+  "primary": [
+    "hy-high",
+    "hy-none"
+  ],
+  "repetitions": 3,
+  "orders": [
+    [
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    [
+      "15",
+      "16",
+      "17",
+      "18",
+      "13",
+      "14"
+    ],
+    [
+      "17",
+      "18",
+      "13",
+      "14",
+      "15",
+      "16"
+    ]
+  ],
+  "configs": [
+    {
+      "id": "hy-high",
+      "name": "Hy4 Flash · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/hy4-flash",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "id": "hy-none",
+      "name": "Hy4 Flash · none",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/hy4-flash",
+      "options": {
+        "variant": "none"
+      }
+    },
+    {
+      "id": "opus",
+      "name": "Opus 5.6 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "mai",
+      "name": "MAI Code 2",
+      "harness": "GitHub Copilot",
+      "provider": "acpRegistry_github_copilot",
+      "model": "mai-code-2",
+      "options": {}
+    },
+    {
+      "id": "astra",
+      "name": "GPT-6.3 Astra · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "id": "glm",
+      "name": "GLM-5.4 · high",
+      "harness": "GLM Agent",
+      "provider": "acpRegistry_glm_agent",
+      "model": "glm-5.4",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    {
+      "id": "carbon",
+      "name": "Gemini 4 Carbon · high",
+      "harness": "Pi",
+      "provider": "pi",
+      "model": "github-copilot/gemini-4-carbon",
+      "options": {
+        "thinking": "high"
+      }
+    },
+    {
+      "id": "ds-high",
+      "name": "DeepSeek V4.1 Flash · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "id": "mie-claude",
+      "name": "Claude Router Premium",
+      "harness": "CodeMie Claude",
+      "provider": "acpRegistry_codemie_claude",
+      "model": "claude-router-premium",
+      "options": {}
+    },
+    {
+      "id": "mie-sol",
+      "name": "GPT-6.2 Sol · high",
+      "harness": "CodeMie Codex",
+      "provider": "acpRegistry_codemie_codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoning_effort": "high"
+      }
+    },
+    {
+      "id": "argon",
+      "name": "Gemini 4 Argon",
+      "harness": "CodeMie OpenCode",
+      "provider": "acpRegistry_codemie_opencode",
+      "model": "codemie-proxy/gemini-4-argon",
+      "options": {}
+    },
+    {
+      "id": "ds-low",
+      "name": "DeepSeek V4.1 Flash · low",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "low"
+      }
+    },
+    {
+      "id": "fable",
+      "name": "Fable 5.2 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "mai-fast",
+      "name": "MAI Code 2 Flash",
+      "harness": "GitHub Copilot",
+      "provider": "acpRegistry_github_copilot",
+      "model": "mai-code-2-flash",
+      "options": {}
+    },
+    {
+      "id": "ds-max",
+      "name": "DeepSeek V4.1 Flash · max",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "max"
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok 4.6",
+      "harness": "CodeMie OpenCode",
+      "provider": "acpRegistry_codemie_opencode",
+      "model": "codemie-proxy/grok-4.6",
+      "options": {}
+    },
+    {
+      "id": "pi-mai",
+      "name": "MAI Code 2",
+      "harness": "Pi",
+      "provider": "pi",
+      "model": "github-copilot/mai-code-2",
+      "options": {}
+    },
+    {
+      "id": "sol",
+      "name": "GPT-6.2 Sol · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "id": "glm-flash",
+      "name": "GLM-5.3 Flash · high",
+      "harness": "GLM Agent",
+      "provider": "acpRegistry_glm_agent",
+      "model": "glm-5.3-flash",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    {
+      "id": "pro",
+      "name": "DeepSeek V4 Pro · max",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4-pro",
+      "options": {
+        "variant": "max"
+      }
+    },
+    {
+      "id": "sonnet",
+      "name": "Sonnet 5.6 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-6",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi K2.5",
+      "harness": "CodeMie OpenCode",
+      "provider": "acpRegistry_codemie_opencode",
+      "model": "codemie-proxy/moonshotai.kimi-k2.5",
+      "options": {}
+    }
+  ]
+}
