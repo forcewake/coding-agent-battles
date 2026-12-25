@@ -1,0 +1,217 @@
+"""Static Flight 02 validation and exports. Only --replay executes submitted code."""
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+import re
+import sys
+
+if __package__:
+    from . import battle, build_pilot as pilot, community, hard
+else:
+    import battle
+    import build_pilot as pilot
+    import community
+    import hard
+
+ROOT = Path(__file__).resolve().parents[1]
+SERIES = ROOT / "series" / "flight-02"
+PUBLIC = ROOT / "docs" / "hard"
+require = battle.require
+REPS = (1, 2, 3)
+
+
+def validate(result, key, task, code):
+    require(code.strip() and result["solution_sha256"] == battle.sha(code), "submission digest mismatch")
+    if "error" not in result:
+        community.check_receipt(result, key, "pack-03", task, result.get("verdict"))
+        return
+    msg = result["error"]
+    require(msg in hard.ERRORS or re.fullmatch(r"process exited -?[0-9]{1,3}", msg), "bad batch error")
+    expected = dict(pack="pack-03", task=key, task_sha256=task["task_sha256"],
+                    solution_sha256=battle.sha(code), verdict="fail", passed=None,
+                    total=len(task["checks"]), failed=[], critical_failed=[], error=msg)
+    require(battle.encode(result) == battle.encode(expected), "bad batch failure receipt")
+
+
+def attempt(folder, config, rep, catalog):
+    pilot.directory(folder)
+    a = pilot.load(folder / "attempt.json")
+    missing = pilot.check_attempt(a, config["id"], rep, hard.TASKS, ("smoke-skipped",))
+    status = a["status"]
+    require(status != "partial" and a["reported"] in (None, config["model"]), "unverified slot")
+    if status in ("complete", "protocol"):
+        require(a["elapsed_s"] is not None and 0 <= a["elapsed_s"] <= 2700, "time limit exceeded")
+    else:
+        require(a["reason"] and len(missing) == len(catalog), "ungraded session requires a reason")
+    pilot.directory(folder, (set(catalog) - missing) | {"attempt.json"})
+    results = {}
+    for key, t in hard.TASKS.items():
+        results[key] = None
+        if key in missing:
+            continue
+        d = folder / key
+        pilot.directory(d, [t.editable, "receipt.json"])
+        code = battle.file_bytes(d / t.editable)
+        result = pilot.load(d / "receipt.json")
+        validate(result, key, catalog[key], code)
+        results[key] = result
+    return dict(a, results=results)
+
+
+def build():
+    design = pilot.load(SERIES / "design.json")
+    configs = design["configs"]
+    require(configs == pilot.load(SERIES.parent / "flight-01" / "roster.json")["configs"], "roster drift")
+    catalog = pilot.load(hard.PACK)["tasks"]
+    require(set(catalog) == set(hard.TASKS), "task coverage mismatch")
+    tasks = []
+    for key, t in hard.TASKS.items():
+        hard.battle.frozen(t)
+        info = catalog[key]
+        require(info["task_sha256"] == battle.sha(battle.encode(battle.identity(t))) and
+                info["checks"] == [dict(id=c["id"], critical=c["critical"]) for c in battle.cases(t)],
+                "pack mismatch")
+        tasks.append(dict(id=key, **{k: info[k] for k in ("title", "runtime", "slug", "edit", "brief", "checks")}))
+    evidence = SERIES / "evidence"
+    pilot.directory(evidence, [c["id"] for c in configs])
+    attempts = []
+    for config in configs:
+        parent = evidence / config["id"]
+        pilot.directory(parent, ("r1", "r2", "r3"))
+        attempts.extend(attempt(parent / f"r{rep}", config, rep, catalog) for rep in REPS)
+    snapshot = pilot.load(SERIES / "snapshot.json")
+    community.fields(snapshot, ("reported", "as_of_utc"))
+    pilot.utc_minute(snapshot["as_of_utc"])
+    require(snapshot["reported"] == sum(a["status"] != "missing" for a in attempts), "stale snapshot")
+    require(all((a["started_utc"] or "") <= snapshot["as_of_utc"] for a in attempts), "future result")
+    return dict(id=design["id"], as_of_utc=snapshot["as_of_utc"], primary=design["primary"],
+                configs=configs, tasks=tasks, attempts=attempts)
+
+
+def replay(data):
+    battle.ISOLATED = True
+    matched = 0
+    for a in data["attempts"]:
+        for key, result in a["results"].items():
+            if result is None:
+                continue
+            t = hard.TASKS[key]
+            folder = SERIES / "evidence" / a["config"] / f"r{a['rep']}" / key
+            try:
+                hard.reproduce(t, battle.file_bytes(folder / t.editable), result)
+            except ValueError as exc:
+                raise ValueError(f"{folder.relative_to(ROOT)}: {exc}") from exc
+            matched += 1
+            print("MATCH", folder.relative_to(ROOT), flush=True)
+    require(matched, "no receipts to replay")
+    print(f"Matched {matched} receipts.")
+
+
+def outcome(a, r):
+    if a["status"] not in ("complete", "protocol"):
+        return a["status"]
+    if r is None:
+        return "no submission"
+    return r.get("error", r["verdict"])
+
+
+def export_csv(data):
+    out = io.StringIO(newline="")
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["config", "run", "status", "flags", "started_utc", "session_seconds", "task",
+                     "outcome", "passed", "total", "misses", "critical_misses", "submission_sha256"])
+    for a in data["attempts"]:
+        for key, result in a["results"].items():
+            r = result or {}
+            writer.writerow([a["config"], a["rep"], a["status"], " ".join(a["flags"]),
+                             a["started_utc"], a["elapsed_s"], key, outcome(a, result), r.get("passed"),
+                             r.get("total"), " ".join(r.get("failed", [])), " ".join(r.get("critical_failed", [])),
+                             r.get("solution_sha256")])
+    return out.getvalue()
+
+
+def passes(a):
+    return sum(bool(r and r["verdict"] == "pass") for r in a["results"].values())
+
+
+def contrast(data):
+    pair = [next(a for a in data["attempts"] if a["config"] == k and a["rep"] == 1) for k in data["primary"]]
+    if any(a["status"] != "complete" for a in pair):
+        return "No eligible first-run pairs. At least one first session has a flag or an unavailable grade."
+    counts = [0] * 4
+    for left, right in zip(*(a["results"].values() for a in pair), strict=True):
+        counts[bool(left and left["verdict"] == "pass") + 2 * bool(right and right["verdict"] == "pass")] += 1
+    neither, a, b, both = counts
+    return (f"Six eligible first-run pairs. Both passed {both}. Only MAI Code 2 passed {a}. "
+            f"Only Flash passed {b}. Neither passed {neither}.")
+
+
+def markdown(data):
+    runs = data["attempts"]
+    seen = sum(a["status"] != "missing" for a in runs)
+    flagged = sum(a["status"] == "protocol" for a in runs)
+    submissions = sum(bool(r) for a in runs for r in a["results"].values())
+    rows = ["# Flight 02 · Harder maintenance tasks", "",
+            "[Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · "
+            "[CSV](attempts.csv) · [JSON](results.json)", "",
+            f"**{seen}/{len(runs)} sessions reported** as of {data['as_of_utc']}. "
+            f"{submissions} submissions, {flagged} diagnostic sessions.", "",
+            "## First attempt · MAI Code 2 and MAI Code 2 Flash", "", contrast(data), "",
+            "Six tasks share one time budget. Later runs use different orders. Keep this series separate "
+            "from Flight 01. The results describe these configurations on these tasks only.", "",
+            "## All runs", "",
+            "Full passes out of six tasks by repetition. † marks diagnostic sessions. "
+            "A missing answer in a completed session fails its task. Unscored sessions show the reason category.", "",
+            "| Configuration | Client | First | Second | Third |", "|---|---|---|---|---|"]
+    for c in data["configs"]:
+        cells = []
+        for a in runs:
+            if a["config"] == c["id"]:
+                flag = "†" if a["flags"] else ""
+                label = f"{passes(a)}/6{flag}" if a["status"] in ("complete", "protocol") else a["status"]
+                cells.append(f"[{label}](../../series/flight-02/evidence/{a['config']}/r{a['rep']}/)")
+        rows.append(f"| {c['name']} | {c['harness']} | " + " | ".join(cells) + " |")
+    rows.extend(["", "## Task outcomes", "", "Includes all submitted files, including diagnostic sessions. "
+                 "The last two columns separate missing answers in completed sessions from unscored slots.", "",
+                 "| Task | Passed | Check misses | Batch errors | No answer | Unscored |",
+                 "|---|---:|---:|---:|---:|---:|"])
+    for t in data["tasks"]:
+        outcomes = [outcome(a, a["results"][t["id"]]) for a in runs]
+        values = [outcomes.count(k) for k in ("pass", "fail")]
+        gaps = sum(outcomes.count(k) for k in ("missing", "infrastructure", "timeout"))
+        absent = outcomes.count("no submission")
+        values += [len(runs) - sum(values) - gaps - absent, absent, gaps]
+        rows.append(f"| [{t['title']}](../../tasks/{t['slug']}/task.md) | " + " | ".join(map(str, values)) + " |")
+    return "\n".join(rows) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--replay", action="store_true", help="execute all submissions in OS isolation")
+    args = parser.parse_args()
+    try:
+        data = build()
+        raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        outputs = {"results.json": raw + "\n", "data.js": "window.HARD = " + raw.replace("<", "\\u003c") + ";\n",
+                   "attempts.csv": export_csv(data), "README.md": markdown(data)}
+        for name, value in outputs.items():
+            dest = PUBLIC / name
+            if args.check or args.replay:
+                require(dest.read_bytes() == value.encode(), f"stale {name}")
+            else:
+                PUBLIC.mkdir(exist_ok=True)
+                dest.write_bytes(value.encode())
+        print(outputs["README.md"].splitlines()[4])
+        if args.replay:
+            replay(data)
+        return 0
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Flight 02 verification stopped: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

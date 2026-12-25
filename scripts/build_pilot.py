@@ -102,7 +102,7 @@ def withdrawals(series, design, roster):
     return routes
 
 
-def check_attempt(a, config, rep):
+def check_attempt(a, config, rep, tasks=TASKS, extra_flags=()):
     community.fields(a, ATTEMPT_FIELDS)
     require(a["config"] == config and type(a["rep"]) is int and a["rep"] == rep, "wrong attempt ID")
     require(a["status"] in STATUSES and community.integer(a["smoke_attempts"]), "bad status or smoke count")
@@ -114,7 +114,7 @@ def check_attempt(a, config, rep):
     require((a["reported"] is None) == (a["report_source"] is None), "missing model provenance")
     for field, allowed in (("activity", ("t3", "launcher", "opencode")),
                            ("flags", ("directory-listing", "launcher-read", "edit-attempt", "direct-edit",
-                                      "shell-output", "output-filter", "outside-access", "order", "direct-read"))):
+                                      "shell-output", "output-filter", "outside-access", "order", "direct-read", *extra_flags))):
         values = a[field]
         require(isinstance(values, list) and all(v in allowed for v in values)
                 and len(values) == len(set(values)), "bad activity classification")
@@ -127,11 +127,11 @@ def check_attempt(a, config, rep):
             and a["report_source"] in (None, "opencode", "t3"), "bad session details")
     for field in ("unsubmitted", "unreached"):
         items = a[field]
-        require(isinstance(items, list) and all(t in TASKS for t in items)
+        require(isinstance(items, list) and all(t in tasks for t in items)
                 and len(set(items)) == len(items), "invalid task list")
     missing = set(a["unsubmitted"])
     require(set(a["unreached"]) <= missing, "unreached task has submission")
-    require(a["status"] != "missing" or len(missing) == len(TASKS), "missing session has submissions")
+    require(a["status"] != "missing" or len(missing) == len(tasks), "missing session has submissions")
     return missing
 
 

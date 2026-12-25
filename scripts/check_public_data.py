@@ -7,9 +7,9 @@ credentials, or provider session identifiers.
 
 Default targets, relative to the repository root:
 
-- every file under ``docs/rounds/``, ``docs/pack/`` and ``docs/pilot/``
-- Flight 01 solutions, receipts and attempt records
-- Pack 01 and 02 briefs, fixtures, verifiers and controls under ``tasks/``
+- every file under ``docs/rounds/``, ``docs/pack/`` ``docs/pilot/`` and ``docs/hard/``
+- Flight 01 and Flight 02 solutions, receipts and attempt records
+- Pack 01, 02 and 03 briefs, fixtures, verifiers and controls under ``tasks/``
 - the legacy scaffold logs ``runs/*/agents/agy/agy-cli.log``
 
 Paths given on the command line replace the default targets.
@@ -32,8 +32,9 @@ from pathlib import Path
 from typing import Callable, Iterable, Optional, Sequence
 
 ROUNDS_DIR = "docs/rounds"
-EXPORTS = (ROUNDS_DIR, "docs/pack", "docs/pilot")
+EXPORTS = (ROUNDS_DIR, "docs/pack", "docs/pilot", "docs/hard")
 EVIDENCE = "series/flight-01/evidence"
+HARD_EVIDENCE = "series/flight-02/evidence"
 LEGACY_LOG_GLOB = "runs/*/agents/agy/agy-cli.log"
 
 # Text formats that can be scanned line by line. Anything else under
@@ -226,7 +227,7 @@ def scan_file(path: Path, root: Path) -> list[Finding]:
     for _, rule in scan_text(shown):
         add(0, rule.rule_id + "-in-name", rule.category)
 
-    if _is_under(path.parent, root / EVIDENCE) and path.suffix not in {".json", ".sql", ".py", ".mjs"}:
+    if any(_is_under(path.parent, root / d) for d in (EVIDENCE, HARD_EVIDENCE)) and path.suffix not in {".json", ".sql", ".py", ".mjs"}:
         add(0, "unscannable-file-type", "file-policy")
         return findings
 
@@ -265,13 +266,16 @@ def _walk(path: Path) -> Iterable[Path]:
 
 def default_targets(root: Path) -> list[Path]:
     targets: list[Path] = []
-    for folder in (*EXPORTS, EVIDENCE):
+    for folder in (*EXPORTS, EVIDENCE, HARD_EVIDENCE):
         if (root / folder).is_dir() or (root / folder).is_symlink():
             targets.extend(_walk(root / folder))
     targets.extend(sorted((root / EVIDENCE).parent.glob("*.json")))
-    for item in sorted((root / "tasks").glob("BB-01[3-8]-*")):
+    targets.extend(sorted((root / HARD_EVIDENCE).parent.glob("*.json")))
+    for item in sorted((root / "tasks").glob("BB-0*")):
+        if not re.fullmatch(r"BB-0(?:1[3-9]|2[0-4])-.+", item.name):
+            continue
         targets.extend(f for f in _walk(item) if "__pycache__" not in f.parts)
-    targets.extend(sorted((root / "tasks").glob("pack-0[12].md")))
+    targets.extend(sorted((root / "tasks").glob("pack-0[123].md")))
     targets.extend(sorted((root / "tasks").glob("booking-*.md")))
     targets.extend(sorted(root.glob(LEGACY_LOG_GLOB)))
     return targets
