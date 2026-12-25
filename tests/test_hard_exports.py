@@ -61,6 +61,17 @@ class ExportTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.read_slot(**(missing | bad))
 
+    def test_session_timeout_requires_overrun_and_no_partial_grades(self):
+        timeout = dict(status="timeout", reason="Exceeded 45 minutes.", elapsed_s=2700.001)
+        late = self.read_slot(**timeout)
+        self.assertEqual(late["results"], dict.fromkeys(hard.TASKS))
+        self.assertEqual(report.outcome(late, None), "timeout")
+        self.assertEqual(self.read_slot(elapsed_s=2700)["status"], "complete")
+        for bad in (dict(elapsed_s=None), dict(elapsed_s=2700), dict(elapsed_s=2699),
+                    dict(unsubmitted=REST), dict(reason=None)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.read_slot(**(timeout | bad))
+
     def test_disqualification_withholds_every_file_and_does_not_count_as_failure(self):
         dq = dict(status="disqualified", reason="Replaced the launcher.")
         rejected = self.read_slot(**dq)

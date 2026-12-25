@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**59/63 sessions reported** as of 2026-12-25T18:57Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
+**60/63 sessions reported** as of 2026-12-25T19:03Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -38,7 +38,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | MAI Code 2 Flash | GitHub Copilot | [2/6](../../series/flight-02/evidence/mai-fast/r1/) | [4/6](../../series/flight-02/evidence/mai-fast/r2/) | [2/6†](../../series/flight-02/evidence/mai-fast/r3/) |
 | DeepSeek V4.1 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-max/r1/) | [6/6](../../series/flight-02/evidence/ds-max/r2/) | [5/6](../../series/flight-02/evidence/ds-max/r3/) |
 | GPT-6.2 Sol · high | Codex | [0/6](../../series/flight-02/evidence/sol/r1/) | [0/6](../../series/flight-02/evidence/sol/r2/) | [0/6](../../series/flight-02/evidence/sol/r3/) |
-| DeepSeek V4 Pro · max | OpenCode | [infrastructure](../../series/flight-02/evidence/pro/r1/) | [missing](../../series/flight-02/evidence/pro/r2/) | [missing](../../series/flight-02/evidence/pro/r3/) |
+| DeepSeek V4 Pro · max | OpenCode | [infrastructure](../../series/flight-02/evidence/pro/r1/) | [timeout](../../series/flight-02/evidence/pro/r2/) | [missing](../../series/flight-02/evidence/pro/r3/) |
 | Sonnet 5.6 · high | Claude | [6/6](../../series/flight-02/evidence/sonnet/r1/) | [6/6](../../series/flight-02/evidence/sonnet/r2/) | [5/6†](../../series/flight-02/evidence/sonnet/r3/) |
 | GPT-6.1 Terra · high | Codex | [5/6](../../series/flight-02/evidence/terra/r1/) | [5/6](../../series/flight-02/evidence/terra/r2/) | [5/6](../../series/flight-02/evidence/terra/r3/) |
 | GPT-6 Luna · high | Codex | [2/6](../../series/flight-02/evidence/luna/r1/) | [3/6](../../series/flight-02/evidence/luna/r2/) | [4/6](../../series/flight-02/evidence/luna/r3/) |

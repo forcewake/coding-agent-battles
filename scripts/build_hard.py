@@ -20,6 +20,7 @@ SERIES = ROOT / "series" / "flight-02"
 PUBLIC = ROOT / "docs" / "hard"
 require = battle.require
 REPS = (1, 2, 3)
+SESSION_LIMIT_S = 45 * 60
 
 
 def validate(result, key, task, code):
@@ -45,9 +46,12 @@ def attempt(folder, config, rep, catalog):
     status = a["status"]
     require(status != "partial" and a["reported"] in (None, config["model"]), "unverified slot")
     if status in ("complete", "protocol"):
-        require(a["elapsed_s"] is not None and 0 <= a["elapsed_s"] <= 2700, "time limit exceeded")
+        require(a["elapsed_s"] is not None and 0 <= a["elapsed_s"] <= SESSION_LIMIT_S, "time limit exceeded")
     else:
         require(a["reason"] and len(missing) == len(catalog), "ungraded session requires a reason")
+    if status == "timeout":
+        require(a["elapsed_s"] is not None and a["elapsed_s"] > SESSION_LIMIT_S,
+                "session timeout requires elapsed time over 45 minutes")
     if status == "missing":
         require(a["started_utc"] is None and a["elapsed_s"] is None and a["reported"] is None
                 and not (a["activity"] or a["smoke_attempts"] or a["node_startup_error"]),

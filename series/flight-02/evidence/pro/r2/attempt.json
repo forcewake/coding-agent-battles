@@ -1,11 +1,19 @@
 {
+  "started_utc": "2026-12-25T18:06Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [],
+  "node_startup_error": false,
   "config": "pro",
   "rep": 2,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
+  "status": "timeout",
+  "elapsed_s": 3355.125,
+  "reported": "opencode-go/deepseek-v4-pro",
+  "reason": "Session exceeded the 45-minute admission limit. The launcher recorded writes for 4 of 6 tasks by the deadline. No partial grades.",
+  "report_source": "opencode",
   "unsubmitted": [
     "BB-019",
     "BB-020",
@@ -15,9 +23,5 @@
     "BB-024"
   ],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 13
 }
