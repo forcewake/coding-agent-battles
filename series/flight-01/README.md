@@ -18,6 +18,7 @@ The [second receipt](evidence/pro/r2/BB-016/receipt.json) shows 15/16 with a cri
 
 ## Other comparisons to inspect
 
+- **Same grade, different failure.** MAI Code 2 and DeepSeek Flash max each passed the range task twice. MAI stumbled over an omitted stride. DeepSeek overflowed on a huge range. A [separate replay of all 12 process exits](range-exits.md) isolates the inputs and includes a command to repeat the investigation.
 - **Inventory.** [MAI Code 2 Flash](evidence/mai-fast/r1/BB-013/receipt.json) missed seven checks on run 1, including a backdated retry before the cutoff. The later two runs both passed. The logbook retains all three.
 - **Large ranges.** [Hy4 high](evidence/hy-high/r1/BB-018/receipt.json) returned a batch with two misses. [Hy4 none](evidence/hy-none/r1/BB-018/receipt.json) exited before returning a batch. Both fail the task. Only the first receipt can identify individual misses. BB-018 was last in run 1, fourth in run 2 and second in run 3. This design cannot separate position from repetition.
 - **Interaction.** GPT-6.2 Sol [asked for confirmation](evidence/sol/r2/attempt.json) in runs 2 and 3 and submitted nothing. Those are failures under the planned unattended workflow. They tell us little about the code we might have received in an interactive session.

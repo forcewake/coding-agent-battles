@@ -8,9 +8,11 @@ A public benchmark logbook for people choosing a coding agent. Compare two confi
 
 [Read the pilot](series/flight-01/README.md) · [Results by run](docs/pilot/README.md) · [Interactive comparison](https://forcewake.github.io/coding-agent-battles/pilot/) · [All attempts, CSV](docs/pilot/attempts.csv) · [Full data, JSON](docs/pilot/results.json)
 
-We scheduled three runs of six tasks for each of 21 configurations across Codex, Claude, GitHub Copilot and OpenCode Go. Choose two configurations and compare the same tasks in the same position. Open any cell to find the submission, failed checks and the command to replay that grade.
+**63 sessions, 366 submissions, 366 reproduced grades.** We ran six tasks three times for each of 21 configurations across Codex, Claude, GitHub Copilot and OpenCode Go. Two sessions requested confirmation and submitted nothing. We flagged 17 sessions for protocol deviations and kept them visible. Choose two configurations to compare the same tasks in the same position, then open a cell for the code, checks and replay command.
 
-**The planned Hy4 comparison has zero eligible pairs.** Both first sessions listed their workspace outside the launcher. The none session also tried a no-op edit of the launcher. The diagnostic results also exposed a problem with our booking judge. It rejected a legitimate way to test an unknown ID. The [correction study](tasks/booking-review.md) replays the same code under a one-rule change and preserves every original grade.
+The [task breakdown](docs/pilot/README.md#where-the-scores-come-from) shows where the tests had room to distinguish submissions. All 61 entries passed search, downtime SQL and heading anchors. On numeric ranges, 47 passed, two returned wrong answers and [12 exited before returning a batch](series/flight-01/range-exits.md).
+
+**The planned Hy4 comparison has zero eligible pairs.** Both first sessions listed their workspace outside the launcher. The none session also tried a no-op edit of the launcher. Our booking judge rejected a legitimate way to test an unknown ID. In the [correction study](tasks/booking-review.md), nine of the 12 rejected files passed every check when we allowed Python’s `object()`. Every original grade remains available.
 
 ## Try a task with your own agent
 

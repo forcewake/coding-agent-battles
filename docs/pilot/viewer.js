@@ -235,6 +235,12 @@ function app(data) {
     item.append(heading);
     if (!cell.rejected && cell.passed != null && scored(cell)) item.append(el('p',null,cell.passed+'/'+cell.total+' checks passed'));
     if (cell.reason) item.append(el('p',null,cell.reason));
+    if (taskId === 'BB-018' && cell.reason?.startsWith('Process exited ')) {
+      const followup = el('a','files','Which inputs caused the exits? ↗');
+      followup.href = (location.protocol === 'file:' ? '../../' :
+        'https://github.com/forcewake/coding-agent-battles/blob/main/') + 'series/flight-01/range-exits.md';
+      item.append(followup);
+    }
     const review = taskId === 'BB-016' && attempt.booking_review;
     if (review) {
       const note = el('div','correction');
