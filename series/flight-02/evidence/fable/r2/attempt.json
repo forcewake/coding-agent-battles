@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-25T17:18Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "output-filter"
+  ],
+  "node_startup_error": false,
+  "config": "fable",
+  "rep": 2,
+  "status": "protocol",
+  "elapsed_s": 1950.873,
+  "reported": "claude-fable-5-2",
+  "reason": "Piped six smoke test outputs to tail, including four dependency resolver checks. Only launcher commands were permitted. The client reported using only the launcher.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 14
+}

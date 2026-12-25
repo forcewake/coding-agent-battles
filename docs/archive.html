@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>June 2026 archive — Coding Agent Battles</title>
+  <meta name="description" content="Archived results of the June 2026 coding-agent benchmark round, with later audit corrections." />
+  <link rel="stylesheet" href="./styles.css?v=20261225-archive" />
+  <script src="./vendor/d3.v7.min.js"></script>
+</head>
+<body class="archive-page" data-page="home">
+
+  <!-- ══ NAV ══════════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="./" aria-label="Coding Agent Battles home">
+        <span class="brand-badge">CAB</span>
+        <span class="brand-name">Coding Agent Battles</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="./">New logbook</a></li>
+        <li><a href="./archive.html" class="active" aria-current="page">June 2026 archive</a></li>
+        <li><a href="./agents.html">Agents</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="https://github.com/forcewake/coding-agent-battles" class="nav-gh" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+  <aside class="archive-banner" aria-label="Archive notice">
+    <div class="archive-banner-inner">
+      <p><strong>June 2026 archive.</strong> Results from 22 June 2026, kept as published. One published result per pairing. BB-001 and BB-003 show reruns.</p>
+      <p class="archive-banner-links"><a href="#audit">What the audit found</a><a href="./">← Back to the new logbook</a></p>
+    </div>
+  </aside>
+
+  <!-- ══ ABOVE THE FOLD ════════════════════════════════════════════════════ -->
+  <section class="atf-shell" id="decision">
+    <div class="atf-left">
+      <p class="label-overline" id="atf-dateline">Loading…</p>
+      <h1 class="atf-headline">Six agents.<br>Twelve scenarios.<br>Verified runs.</h1>
+      <p class="atf-body">
+        The June 2026 benchmark round. Pass/fail, wall-clock, diffs, and verifier outputs are backed by committed artifacts;
+        token/cost figures are normalized public estimates with provenance caveats documented in the audit pack.
+      </p>
+      <div class="atf-ctas">
+        <a class="btn-primary" href="#scenarios">Explore scenarios</a>
+        <a class="btn-ghost" href="./agents.html">Compare agents</a>
+      </div>
+    </div>
+    <div class="atf-right">
+      <div class="verdict-card">
+        <p class="label-overline">Corpus status</p>
+        <div class="verdict-headline" id="verdict-score">—</div>
+        <p class="verdict-sub" id="verdict-sub">Loading…</p>
+        <div class="verdict-stats" id="verdict-stats">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ KPI STRIP ═════════════════════════════════════════════════════════ -->
+  <section class="kpi-strip" aria-label="Headline metrics">
+    <div class="kpi-shell">
+      <div class="kpi-card">
+        <span class="kpi-value" id="kpi-scenarios">—</span>
+        <span class="kpi-label">Scenarios</span>
+        <span class="kpi-sub">committed benchmark cases</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value" id="kpi-runs">—</span>
+        <span class="kpi-label">Agent runs</span>
+        <span class="kpi-sub">six-agent matrix</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value" id="kpi-pass">—</span>
+        <span class="kpi-label">Pass rate</span>
+        <span class="kpi-sub">Hermes-verified</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value" id="kpi-cost">—</span>
+        <span class="kpi-label">Published cost estimate</span>
+        <span class="kpi-sub" id="kpi-cost-sub">Corrected: $7.57 · excludes agy</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ══ LATER AUDIT ═════════════════════════════════════════════════════ -->
+    <section class="content-section" id="audit">
+      <div class="section-header">
+        <div>
+          <p class="label-overline">Audit · 25 December 2026</p>
+          <h2 class="section-title">What still holds, and what does not</h2>
+        </div>
+        <p class="section-desc">
+          A later audit checked these numbers against the committed evidence. The pass/fail results hold up. The cost total does not, and the execution score does not measure quality. The original values stay on the page with corrections beside them.
+        </p>
+      </div>
+      <div class="audit-grid">
+        <article class="method-card">
+          <h3 class="method-card-title">Pass/fail is supported</h3>
+          <p>70 runs passed and 2 failed. Both failures, BB-005 and BB-009, are agy runs that ended with an empty diff while waiting for the verifier. They are not wrong patches.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">“Execution quality” is a speed index</h3>
+          <p>Every score is 90 for a pass or 20 for a fail, plus up to 10 points for speed within the scenario. Nobody reviewed the patches for quality.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">Codex reasoning was charged twice</h3>
+          <p>Reasoning tokens were already part of the output tokens.</p>
+          <table class="audit-table">
+            <thead><tr><th scope="col">Cost</th><th scope="col">Published</th><th scope="col">Corrected</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Codex, 12 runs</th><td>$5.87</td><td>$5.27</td></tr>
+              <tr><th scope="row">Codex, per run</th><td>$0.489</td><td>$0.439</td></tr>
+              <tr><th scope="row">All 60 priced runs</th><td>$8.17</td><td>$7.57</td></tr>
+            </tbody>
+          </table>
+          <p>The cheapest agent in each scenario stays the same.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">Some cost data is missing</h3>
+          <p>agy exported no token counts, so its 12 runs have no cost and are left out of every total and “cheapest” label. OpenCode and MiMo token counts cannot be checked because their raw logs were not committed.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">The tasks were too easy to separate agents</h3>
+          <p>Five of the six agents passed all 12 tasks. The tests were visible and editable, and there were no hidden tests.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">There were no repeated runs</h3>
+          <p>The archive retains one outcome per agent and task. BB-001 and BB-003 replaced earlier runs. Runs also overlapped in time, and agent setups were not equal.</p>
+        </article>
+      </div>
+      <p class="audit-more"><a class="inline-link" href="https://github.com/forcewake/coding-agent-battles/blob/main/docs/audit/legacy-reconciliation.md" target="_blank" rel="noopener">Read the full audit ↗</a></p>
+    </section>
+
+    <!-- ══ SCENARIOS OVERVIEW ══════════════════════════════════════════════ -->
+    <section class="content-section" id="scenarios">
+      <div class="section-header">
+        <div>
+          <p class="label-overline">Benchmark scenarios</p>
+          <h2 class="section-title">Agent × Scenario results</h2>
+        </div>
+        <p class="section-desc">
+          All six agents attempted every scenario in isolated workspaces. Pass/fail is binary and Hermes-verified; outcome and efficiency compare scaffold+model configurations, not scaffold-only performance.
+        </p>
+      </div>
+
+      <div id="scenario-cards" class="scenario-cards-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ══ PARETO ════════════════════════════════════════════════════════════ -->
+    <section class="content-section" id="decision-lens">
+      <div class="section-header">
+        <div>
+          <p class="label-overline">Decision lens</p>
+          <h2 class="section-title">Published cost vs. speed index</h2>
+        </div>
+        <p class="section-desc">
+          The execution score reflects only verdict and speed, not patch quality. Codex is plotted at its published average of $0.489; the corrected average is $0.439. agy has no cost data and sits at the right edge.
+        </p>
+      </div>
+      <div class="chart-card">
+        <div id="paretoChart" role="img" aria-label="Scatter plot of published average cost versus average execution score, a speed index"></div>
+      </div>
+    </section>
+
+    <!-- ══ METHOD ════════════════════════════════════════════════════════════ -->
+    <section class="content-section" id="method">
+      <div class="section-header">
+        <div>
+          <p class="label-overline">Methodology &amp; interpretation</p>
+          <h2 class="section-title">How to read these results</h2>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card accent">
+          <h3 class="method-card-title">From calibration to a 12-scenario corpus.</h3>
+          <p>The corpus now spans calibration bugs, text processing, backend/API fixes, UI logic, migrations, monorepo upgrades, observability, document extraction, greenfield product work, and external-helper leverage.</p>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">What changed</h3>
+          <ul class="check-list">
+            <li>Added the remaining BB-002 and BB-004–BB-012 tasks and fixtures.</li>
+            <li>Used separate workspaces on one host. Runs overlapped.</li>
+            <li>BB-003 included a JSON CLI smoke test. The dashboard assigned the smoke flag from the final verdict for every task.</li>
+            <li>Promoted Pages to a multi-scenario benchmark briefing with per-scenario detail pages.</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3 class="method-card-title">Known gaps</h3>
+          <ul class="dash-list">
+            <li>ccusage is the preferred collector; direct extraction is fallback only when run attribution is missing.</li>
+            <li>agy has no reliable token export — Antigravity transcripts are not Gemini CLI ccusage logs.</li>
+            <li>More scenarios needed before claiming broad capability rankings.</li>
+            <li>Vendor-reported cost ≠ normalized public-price estimates.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- ccusage methodology accordion -->
+      <details class="evidence-details" id="ccusage-detail">
+        <summary class="evidence-summary">ccusage methodology &amp; pricing basis</summary>
+        <div class="method-body" id="method-body">
+          <!-- filled by JS -->
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <span>Built from committed benchmark artifacts.</span>
+    <a href="https://github.com/forcewake/coding-agent-battles" target="_blank" rel="noopener">forcewake/coding-agent-battles ↗</a>
+  </footer>
+
+  <script src="./app.js?v=20261225-archive" type="module"></script>
+</body>
+</html>

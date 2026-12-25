@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Repeatability pilot · Coding Agent Battles</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../logbook.css">
+  <link rel="stylesheet" href="pilot.css">
+  <script defer src="data.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to all attempts</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../index.html"><img src="../mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Logbook</a>
+        <a href="../pack/index.html">Run a task</a>
+        <a id="protocol" href="https://github.com/forcewake/coding-agent-battles/blob/main/series/flight-01/plan.md">Protocol ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Flight 01 <span>/</span> Public tasks</div>
+        <h1>Repeatability pilot</h1>
+      </div>
+      <div class="downloads"><a class="download" href="attempts.csv" download>CSV ↓</a><a class="download" href="results.json" download>JSON ↓</a></div>
+    </div>
+    <p id="summary">Open the JSON file for the underlying records. The interactive view needs JavaScript and the data file.</p>
+    <nav class="jumps" aria-label="Pilot sections">
+      <a href="#explore" id="jump-pair">Compare a pair ↓</a>
+      <a href="#results">All configurations ↓</a>
+      <a href="#evidence">How to read the data ↓</a>
+    </nav>
+    <section id="primary" aria-labelledby="primary-title" hidden>
+      <h2 class="eyebrow" id="primary-title">Primary pair · run 1 · BB-013 to BB-016</h2>
+      <div id="basis">
+        <strong id="coverage"></strong>
+        <p id="qualification"></p>
+      </div>
+      <div id="pair"></div>
+      <div id="paired"></div>
+      <p class="note" id="test"></p>
+      <a class="files" href="#judge-note">Grading caveats ↓</a>
+      <details id="outcomes">
+        <summary>First-run outcomes by task</summary>
+        <table>
+          <thead><tr><th scope="col">Original task</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody id="first-tasks"></tbody>
+        </table>
+      </details>
+    </section>
+    <aside id="judge-note">
+      <strong>BB-016 · The judge rejected a valid Python idiom</strong>
+      <p>The booking judge blocked <code>object()</code> as an opaque identifier. The brief did not name that restriction. The only difference in the original Hy4 pair came from this rule. The matrix preserves the original verdicts.</p>
+      <p id="regrade"></p>
+      <details class="example">
+        <summary>What does a real test miss look like?</summary>
+        <p>Imagine a room reserved from 10 to 20. A new booking from 5 to 25 covers it completely. A broken calendar accepts the new booking because both endpoints lie outside the reservation.</p>
+        <p>DeepSeek V4 Pro tested the opposite case in run 2 and missed this bug. Run 3 included the 5-to-25 example. Allowing <code>object()</code> changed neither score. All three sessions were flagged for reading the launcher directly.</p>
+        <a id="example-link" href="#config=pro&amp;task=BB-016">Inspect the tests and receipts ↓</a>
+      </details>
+      <a class="files" href="booking-review.json">Inspect both sets of judge outputs ↓</a>
+    </aside>
+    <details id="explore" hidden>
+      <summary>Compare two configurations <span class="eyebrow">Exploratory</span></summary>
+      <div id="choices">
+        <label class="a"><span class="letter">A</span><span id="name-a"></span><select id="config-a" aria-label="Configuration A"></select></label>
+        <label class="b"><span class="letter">B</span><span id="name-b"></span><select id="config-b" aria-label="Configuration B"></select></label>
+      </div>
+      <div class="pair-tools">
+        <button id="swap-pair" type="button">Swap A and B</button>
+        <a id="pairlink" class="files">Link to this comparison</a>
+      </div>
+      <div id="rounds" aria-live="polite"></div>
+      <p class="note">Select either side to inspect its three submissions. The symbols follow run order. R means the original judge rejected the file.</p>
+      <div id="duel"></div>
+      <p class="note">Paired shows how many tasks have a pass or fail on both sides in that run. Each pass count uses only those tasks. “A only” and “B only” count disagreements in each direction. A protocol flag on either side makes the row diagnostic.</p>
+      <p class="note">If a session finishes without submitting a task, that task fails. Missing or invalid grades stay unpaired. A dash means no common grades. Each run stands on its own.</p>
+    </details>
+    <section id="results" aria-labelledby="breakdown" hidden>
+      <div class="sectionhead">
+        <h2 id="breakdown">Every attempt</h2>
+        <div class="controls">
+          <select id="focus" aria-label="Filter by outcome">
+            <option value="all">All outcomes</option>
+            <option value="mixed">Both pass and fail</option>
+            <option value="rejected">File rejected by judge</option>
+            <option value="critical">Critical misses</option>
+            <option value="unscored">Crash or no submission</option>
+            <option value="gap">Invalid or missing</option>
+            <option value="protocol">Protocol flags</option>
+          </select>
+          <select id="harness" aria-label="Filter by harness"><option value="">All harnesses</option></select>
+        </div>
+      </div>
+      <p id="hint">Read each cell left to right for runs 1–3. Select a task to inspect its checks. Run 1 shows passes out of scored tasks separately for the four original exercises and the two open-source regressions (OSS). A dash means no scores.</p>
+      <div class="scope">
+        <div id="legend"></div>
+        <span id="shown" aria-live="polite"></span>
+      </div>
+      <div id="matrix"></div>
+    </section>
+    <section id="evidence" aria-labelledby="limits">
+      <h2 id="limits">How to read this pilot</h2>
+      <div id="about">
+        <p id="scope-note"></p>
+        <p>Activity came from the launcher and the commands visible in T3, supplemented by OpenCode tool records where available. Coverage differs by client. An unflagged session means we observed no departure from the instructions. The host agent could still access other files. Only smoke and grading processes ran under OS isolation.</p>
+        <p>Node failed to start in some Claude smoke runs. The external grader ran separately. A completed session with no submission counts as a failure. A program that crashes before returning a batch has no individual check scores.</p>
+        <p>Each configuration has three planned sessions with fresh context. The six tasks rotate in order between sessions. Tasks in the same session share context and a time budget. Later outcomes may depend on earlier work.</p>
+        <p>Only explicit passes and failures enter the first score. Later runs never replace run 1. Missing and invalid outcomes stay visible. A protocol flag makes a session’s grades diagnostic only. The strict comparison requires grades for both configurations in run 1 with no recorded protocol flag on either side.</p>
+        <p>Each original task from BB-013 through BB-016 supplies at most one pair. Only strict pairs qualify for the planned test. Even a sweep of four tasks cannot distinguish configurations at the 5% level. BB-017 and BB-018 adapt upstream regressions and appear separately in the matrix.</p>
+        <p>The other comparisons are exploratory. The <a id="amendment" href="https://github.com/forcewake/coding-agent-battles/blob/main/series/flight-01/amendment.md">roster amendment</a> records which configurations changed after launch. These results cannot establish a general ranking. Tasks and checks are public, so prior exposure is possible.</p>
+        <p>Elapsed time covers the whole session under concurrent load. Costs are unavailable. Model names reflect the requested configuration or a harness report. We cannot independently verify the weights served. Each task links to its attempt record and any available solution and receipt. Raw sessions remain private.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../index.html">← Logbook</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/blob/main/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/issues/new?template=result-correction.yml">Dispute a result ↗</a>
+  </footer>
+</body>
+</html>

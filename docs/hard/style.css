@@ -1,0 +1,110 @@
+/* Use the logbook shell and the pilot's shared matrix and comparison styles. */
+header nav {flex-wrap:wrap;gap:6px 20px}
+#session-rule {display:flex;align-items:center;gap:8px 18px;margin:16px 0}
+#session-rule .switch {flex-shrink:0}
+#session-rule .switch[hidden] {display:none}
+#session-rule .note {margin:0}
+#coverage {display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+#coverage[hidden] {display:none}
+#summary .snapshot::before {content:" · ";margin-left:2px}
+#summary time,#summary .count,#summary .snapshot {white-space:nowrap}
+#coverage strong,#coverage b {color:var(--ink)}
+#coverage a,#reset {color:var(--blue)}
+.tally {display:flex;align-items:center;gap:12px}
+#reset {font-size:13px;border:none;padding:0;background:none;text-decoration:underline;text-underline-offset:3px}
+#coverage .missing {background:none}
+#coverage .protocol,#coverage .protocol b,.reason {color:#92400e}
+#coverage .disqualified,#coverage .disqualified b {color:#81204b}
+#primary {margin-top:20px}
+#pair .pair-score {margin-left:auto}
+#paired strong {font-size:14px}
+#outcomes th:first-child {width:48%}
+#outcomes button {padding:4px 7px;font-size:13px;border-color:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+#outcomes button:hover {border-color:var(--line)}
+#explore summary #pair-label {font-size:13px;color:var(--sub);font-weight:400}
+#comparison table {table-layout:fixed;margin:14px 0 0;font-size:14px;white-space:normal}
+#comparison th,#comparison td {text-align:center;padding:6px 4px;line-height:1.3}
+#comparison th:last-child {width:20%}
+#comparison caption {font-weight:600;text-align:left;padding-bottom:8px}
+#comparison .flags {font-size:13px}
+#hint {max-width:92ch;margin-bottom:12px}
+#hint a,.note a {color:var(--blue);white-space:nowrap}
+#search {font:inherit;font-size:14px;min-width:0;width:180px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:inherit;background:white}
+#legend {gap:6px 12px}
+#legend .symbol {width:17px;font-size:12px;line-height:19px}
+#legend .diagnostic {height:19px}
+.symbol.infrastructure {color:#582597;background:#ede7ff}
+.symbol.timeout {color:#5d396a;background:#f3e5f4}
+.symbol.unsubmitted {color:#794b0b;background:#ffedb9}
+.symbol.error {background:#f5d9d4;color:#812523}
+.symbol.disqualified {background:#81204b;color:white}
+.symbol.diagnostic {outline:1.5px dashed #92400e;outline-offset:-1.5px}
+.symbol.critical.diagnostic {outline-color:#ffdc94}
+#matrix .task-label .code {color:var(--sub)}
+.task-label {overflow-wrap:anywhere}
+#matrix .columnhead .task-label .code {text-align:center}
+@media (min-width:976px) {
+  #matrix .columnhead .task-label {display:grid;align-self:stretch;grid-template-rows:auto 1fr;align-items:center}
+}
+.columnhead {gap:6px}
+#matrix .configuration {scroll-margin-top:72px}
+#matrix .score .meta {font-size:12px;letter-spacing:0}
+#matrix .score {min-width:0}
+#matrix .runs:hover {border-color:var(--sub)}
+.panel .scope {flex-wrap:nowrap;align-items:start}
+.panel .close {padding:5px 10px;font-size:13px;white-space:nowrap;flex-shrink:0}
+.panel code.reason {margin-bottom:8px}
+.panel article {display:flex;flex-direction:column;align-items:start}
+.panel article p {margin:0 0 8px}
+.panel .flag {font-weight:600;color:#92400e}
+.panel .misses {margin-top:0}
+.panel .proof {width:100%;margin-top:auto;padding-top:8px}
+.panel .replay {min-width:0}
+.panel .replay p {margin:6px 0}
+.panel .replay code {background:var(--paper);font:12px/1.5 var(--mono);overflow-wrap:anywhere}
+#empty {padding:18px 0;font-size:14px}
+@media (min-width:976px) and (max-width:1080px) {
+  #matrix .columnhead .task-label {font-size:11px}
+}
+@media (max-width:975px) {
+  #matrix .configuration {scroll-margin-top:10px}
+  .sectionhead {flex-wrap:wrap}
+}
+@media (max-width:760px) {
+  header nav {column-gap:13px}
+  #session-rule {flex-direction:column;align-items:start}
+  #paired strong {grid-column:1/-1}
+  #coverage {font-size:13px;gap:5px 14px}
+  #summary .snapshot::before {content:"";display:block;margin:0}
+  #summary .snapshot {white-space:normal}
+  #summary time {display:inline-block}
+  .intro .downloads {margin-top:5px}
+  .intro .downloads a {padding:6px 12px}
+  #explore summary #pair-label {font-size:12px}
+  #comparison table,#comparison thead,#comparison .flags {font-size:12px}
+  #comparison th,#comparison td {padding:6px 1px;overflow-wrap:anywhere}
+  #comparison th:first-child {width:10%}
+  #comparison th:nth-child(2) {width:15%}
+  #comparison th:last-child {width:23%}
+  .controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #search {width:100%;grid-column:span 2}
+  .controls select {width:100%}
+  #legend {font-size:12px}
+  #outcomes td,#outcomes th,#outcomes button {font-size:12px}
+  #outcomes button {padding:4px 0}
+  .panel article {padding:12px}
+}
+@media (max-width:390px) {
+  header nav {font-size:12px;column-gap:10px}
+  #outcomes th:first-child {width:40%}
+  .line .score {overflow-wrap:anywhere}
+  #matrix .configuration .line {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #matrix .configuration .line .title {grid-column:span 2}
+  .runs .task-label {font-size:11px}
+}
+@media (max-width:374px) {
+  #matrix .configuration .line {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #matrix .configuration .line .title {grid-column:span 3}
+  #matrix .configuration .line .runs {grid-column:span 2}
+  #comparison table,#comparison thead,#comparison .flags {font-size:11px}
+}

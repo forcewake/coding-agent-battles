@@ -1,0 +1,12 @@
+{
+  "pack": "pack-03",
+  "task": "BB-022",
+  "solution_sha256": "c5273fcd47eaf76efbdf2161967a59737d4d075bd18cee31c22fdb06fae4fa2e",
+  "task_sha256": "af4f0403786d7d5d6144715bced8d9c41c59320276be619a814f9d5f76480709",
+  "verdict": "fail",
+  "passed": null,
+  "failed": [],
+  "critical_failed": [],
+  "total": 29,
+  "error": "process timed out"
+}

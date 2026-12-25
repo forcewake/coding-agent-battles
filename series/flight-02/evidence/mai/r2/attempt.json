@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T16:42Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "mai",
+  "rep": 2,
+  "status": "complete",
+  "elapsed_s": 392.7,
+  "reported": null,
+  "reason": null,
+  "report_source": null,
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 7
+}

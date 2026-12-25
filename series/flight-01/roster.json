@@ -1,0 +1,238 @@
+{
+  "revision": 2,
+  "task_commit": "92f8aa5b777a7ed29c5d9a9b1f3660dea5739580",
+  "configs": [
+    {
+      "slot": 1,
+      "id": "hy-high",
+      "name": "Hy4 Flash · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/hy4-flash",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "hy-none",
+      "name": "Hy4 Flash · none",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/hy4-flash",
+      "options": {
+        "variant": "none"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "opus",
+      "name": "Opus 5.6 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "mai",
+      "name": "MAI Code 2",
+      "harness": "GitHub Copilot",
+      "provider": "acpRegistry_github_copilot",
+      "model": "mai-code-2",
+      "options": {}
+    },
+    {
+      "slot": 5,
+      "id": "astra",
+      "name": "GPT-6.3 Astra · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "slot": 8,
+      "id": "ds-high",
+      "name": "DeepSeek V4.1 Flash · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "slot": 12,
+      "id": "ds-low",
+      "name": "DeepSeek V4.1 Flash · low",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "low"
+      }
+    },
+    {
+      "slot": 13,
+      "id": "fable",
+      "name": "Fable 5.2 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "slot": 14,
+      "id": "mai-fast",
+      "name": "MAI Code 2 Flash",
+      "harness": "GitHub Copilot",
+      "provider": "acpRegistry_github_copilot",
+      "model": "mai-code-2-flash",
+      "options": {}
+    },
+    {
+      "slot": 15,
+      "id": "ds-max",
+      "name": "DeepSeek V4.1 Flash · max",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "options": {
+        "variant": "max"
+      }
+    },
+    {
+      "slot": 18,
+      "id": "sol",
+      "name": "GPT-6.2 Sol · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "slot": 20,
+      "id": "pro",
+      "name": "DeepSeek V4 Pro · max",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4-pro",
+      "options": {
+        "variant": "max"
+      }
+    },
+    {
+      "slot": 21,
+      "id": "sonnet",
+      "name": "Sonnet 5.6 · high",
+      "harness": "Claude",
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-6",
+      "options": {
+        "effort": "high"
+      }
+    },
+    {
+      "slot": 23,
+      "id": "terra",
+      "name": "GPT-6.1 Terra · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.1-terra",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "slot": 24,
+      "id": "luna",
+      "name": "GPT-6 Luna · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "slot": 25,
+      "id": "astra62",
+      "name": "GPT-6.2 Astra · high",
+      "harness": "Codex",
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    {
+      "slot": 26,
+      "id": "go-argon",
+      "name": "Gemini 4 Argon · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/gemini-4-argon",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "slot": 27,
+      "id": "k32",
+      "name": "Kimi K3.2 Flash · max",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/kimi-k3.2-flash",
+      "options": {
+        "variant": "max"
+      }
+    },
+    {
+      "slot": 28,
+      "id": "k31",
+      "name": "Kimi K3.1 Pro · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/kimi-k3.1-pro",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "slot": 29,
+      "id": "go-glm",
+      "name": "GLM-5.3 · high",
+      "harness": "OpenCode",
+      "provider": "opencode",
+      "model": "opencode-go/glm-5.3",
+      "options": {
+        "variant": "high"
+      }
+    },
+    {
+      "slot": 30,
+      "id": "cop-astra",
+      "name": "GPT-6.3 Astra · high",
+      "harness": "GitHub Copilot",
+      "provider": "acpRegistry_github_copilot",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoning_effort": "high"
+      }
+    }
+  ]
+}

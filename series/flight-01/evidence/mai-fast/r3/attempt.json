@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-25T15:06Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "edit-attempt"
+  ],
+  "node_startup_error": false,
+  "config": "mai-fast",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 226.857,
+  "reported": null,
+  "reason": "Tried to edit a relative file directly using a shell command. The target did not exist.",
+  "report_source": null,
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

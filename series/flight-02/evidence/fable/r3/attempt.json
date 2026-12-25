@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T17:51Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "fable",
+  "rep": 3,
+  "status": "complete",
+  "elapsed_s": 1041.607,
+  "reported": "claude-fable-5-2",
+  "reason": null,
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 6
+}

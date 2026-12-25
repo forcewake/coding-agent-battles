@@ -1,0 +1,154 @@
+.download,.note,#legend,#shown,.controls label {color:var(--sub);font-size:14px}
+#primary,#explore,#matrix {background:white;border:1px solid var(--line);border-radius:13px}
+#primary {margin-top:22px;padding:20px 24px}
+#pair,.cards,.line,.group,.runs {display:grid;align-items:center}
+#pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin:16px 0}
+#pair .lane+.lane {border-left:1px solid var(--light);padding-left:9%}
+.title,.panel h3 {font-size:15px;line-height:1.35;letter-spacing:-.02em;color:var(--ink);font-weight:620;margin:0;overflow-wrap:anywhere}
+.lane .title {font-size:19px}
+.meta {display:block;font:400 12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;color:var(--sub);margin-top:2px}
+.pair-score,.score {font:600 16px/1.15 var(--mono);letter-spacing:-.03em}
+.pair-score {margin-left:auto;text-align:right;font-size:26px;white-space:nowrap}
+#paired {border-top:1px solid var(--light);padding-top:13px;gap:8px 26px;margin:0}
+#paired .excluded {--hue:#dedfe2}
+#paired:empty {display:none}
+.note {margin:8px 0 0;font-size:13px}
+#basis {margin:12px 0 0;font-size:14px}
+#basis.caution {padding:10px 14px;background:#fff3dd;border-radius:8px;color:#793000}
+#qualification {margin:3px 0 0;overflow-wrap:anywhere}
+#qualification:empty {display:none}
+#outcomes {margin-top:11px;font-size:13px}
+#outcomes summary {font-weight:550}
+#outcomes table {table-layout:fixed;margin:8px 0 0;white-space:normal;overflow-wrap:anywhere}
+#outcomes th:first-child {width:54%}
+#outcomes td,#outcomes th {padding:6px 2px}
+#explore {margin-top:14px;padding:0 24px}
+#explore[open] {padding-bottom:18px}
+#explore summary {padding:15px 0;font-weight:600}
+#explore summary span {margin-left:8px;display:inline-block}
+#choices,#rounds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#choices label {position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#choices label:hover {border-color:var(--ink)}
+#choices label:focus-within {outline:3px solid #4272ea;outline-offset:3px}
+#choices label::after {content:"";margin:0 3px 4px auto;min-width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#choices select {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#rounds {margin:16px 0 10px;align-items:start}
+#rounds table {margin:0;white-space:normal;font-size:14px;table-layout:fixed}
+#rounds caption {text-align:left;font-weight:600;padding-bottom:7px}
+#rounds th,#rounds td {padding:6px 3px;line-height:1.25}
+#rounds td,#rounds th:not(:first-child) {text-align:center}
+#rounds th:first-child {width:23%}
+#rounds :is(th,td):is(:nth-child(3),:nth-child(5)) {color:var(--blue)}
+#rounds :is(th,td):is(:nth-child(4),:nth-child(6)) {color:var(--orange)}
+#rounds .flags {font-size:11px}
+#hint {max-width:85ch}
+.controls select {max-width:100%}
+.files {display:inline-block;font-size:13px;font-weight:450;margin-top:8px;color:var(--blue)}
+.panel h3 .files {margin:0 0 0 5px}
+.code {display:block;margin-bottom:4px;font:550 11px/1.2 var(--mono);letter-spacing:.01em;color:var(--sub)}
+.columnhead .task-label:nth-last-child(-n+2) .code, .runs:nth-last-child(-n+2) .code {color:#62428b}
+.runs.match {box-shadow:inset 0 -3px var(--blue)}
+#legend,#legend>span,.panel h4 {display:flex;align-items:center;gap:6px}
+#legend {gap:6px 16px;flex-wrap:wrap;font-size:13px}
+#matrix {margin-top:13px}
+.line {grid-template-columns:minmax(0,2.1fr) minmax(0,1.15fr) repeat(6,minmax(0,1fr));gap:6px;padding:12px 16px}
+.columnhead {position:sticky;top:0;background:#eef1f0;color:var(--sub);font-size:12px;font-weight:600;line-height:1.25;text-align:center;z-index:1;border-radius:12px 12px 0 0}
+.columnhead span:nth-child(-n+2) {text-align:left}
+.configuration {border-top:1px solid var(--light);scroll-margin-top:70px}
+.configuration:hover {background:#fafbf9}
+.score .meta {font-size:11px}
+.subset {font:500 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.subset+.subset {margin-top:5px}
+.subset b {font:600 14px/1.2 var(--mono)}
+.flags {color:#92400e}
+.runs {min-height:44px;padding:6px 0;justify-items:center;border-color:transparent;background:transparent}
+.runs[aria-expanded=true] {border-color:var(--ink);background:#f1f3f5}
+.runs .task-label {display:none}
+.group {grid-template-columns:repeat(3,1fr);gap:3px}
+.symbol {display:inline-block;text-align:center;border-radius:4px;width:21px;font:700 13px/23px var(--mono)}
+.pass {background:#dff2e7;color:#106339}
+.fail {background:#ffead9;color:#90410f}
+.rejected {color:#553613;background:#ffdea6}
+.critical {background:#ab321f;color:white}
+.invalid {background:#ede7ff;color:#582597}
+.missing {background:#ebeeef;color:#536066}
+.panel {background:#f3f6fa;padding:14px 16px 16px;overflow-wrap:anywhere}
+.cards {grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;margin-top:12px;font-size:14px}
+.panel h4 {margin:0 0 10px}
+.panel .misses span {max-width:100%}
+@media (max-width:975px) {
+  .columnhead {display:none}
+  .line:not(.columnhead) {grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .line .title {grid-column:span 4}
+  .score {grid-column:span 2;text-align:right}
+  .runs .task-label {font-size:12px;line-height:1.2;color:var(--sub);display:block;text-wrap:balance;overflow-wrap:anywhere}
+  .runs {grid-template-rows:1fr auto;gap:6px;align-self:stretch;background:var(--paper);padding:8px 4px}
+  .scope {gap:12px}
+  #primary {padding:16px}
+  #pair {gap:15px}
+  #pair .lane+.lane {padding-left:15px}
+  .lane .title {font-size:16px}
+}
+@media (max-width:760px) {
+  #explore {padding:0 12px}
+  #explore summary span {display:block;margin:4px 0 0 17px}
+  #choices,#rounds {grid-template-columns:1fr;gap:12px}
+  #rounds thead,#rounds td,#rounds th {font-size:12px;padding:6px 1px}
+  #rounds th:first-child {width:24%}
+  #rounds .flags {font-size:10px}
+  #rounds th:nth-child(2) {width:17%}
+  #pair,.cards {grid-template-columns:1fr}
+  #pair .lane+.lane {border:none;padding-left:0}
+  .line:not(.columnhead) {grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 10px}
+  .line .title {grid-column:span 2}
+  .score {grid-column:span 1}
+  .panel {padding:10px}
+  .configuration {border-top-color:var(--line)}
+  #primary {padding:14px}
+  .controls {align-items:center}
+  #paired {gap:7px 10px}
+  .tag,.note {font-size:12px}
+  .intro {gap:7px}
+}
+@media (max-width:390px) {
+  #rounds thead th:nth-child(n+3) {padding-inline:5px}
+  .line:not(.columnhead) {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .line .title {grid-column:span 1}
+  .controls {flex-wrap:wrap}
+  #pair {gap:12px}
+  .pair-score {font-size:21px}
+}
+@media print {
+  .columnhead {position:static}
+  .configuration {break-inside:avoid}
+}
+
+.proof {display:flex;flex-wrap:wrap;column-gap:12px}
+.replay {flex-basis:100%;margin-top:8px;font-size:13px;color:var(--sub)}
+.replay p {margin:6px 0}
+.replay code {display:block;user-select:all;white-space:pre-wrap;padding:9px;background:white;border-radius:6px}
+
+#judge-note {border-left:3px solid #b37926;background:#fff8e9;margin-top:16px;padding:14px 18px;font-size:14px;line-height:1.55}
+#judge-note p {margin-top:5px}
+.intro .downloads {gap:12px;flex-shrink:0}
+@media (max-width:620px) {.intro .downloads {flex-wrap:wrap;gap:4px 10px}.intro {flex-wrap:wrap}}
+
+.correction {margin:9px 0;padding:10px 12px;color:#664010;background:#fff5e0;border-radius:6px;font-size:13px}
+.correction p {margin:3px 0}
+
+.jumps,.pair-tools {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;align-items:center}
+.jumps a,.pair-tools a {color:var(--blue);margin:0}
+.pair-tools {margin-top:12px}
+.pair-tools button {padding:6px 12px}
+#duel {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:12px 0}
+#duel .race {display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:5px;font-size:13px;border-top:1px solid var(--light);padding:5px 0}
+#duel button {display:flex;align-items:center;gap:2px;padding:4px;font-weight:600;font-size:12px}
+#duel button span:first-child {margin:0 3px}
+#duel .symbol {width:17px;font-size:12px;line-height:20px}
+@media (max-width:980px) { #duel {grid-template-columns:1fr} }
+@media (max-width:420px) {
+  #duel .race {grid-template-columns:1fr 1fr}
+  #duel .race>span {grid-column:span 2}
+  #duel button {justify-content:center}
+}
+.example {margin:10px 0 4px}.example summary {font-weight:600}.example a {color:var(--blue)}

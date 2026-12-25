@@ -1,0 +1,45 @@
+name: Verify public evidence
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/check_public_data.py
+      - run: python3 scripts/battle.py self-test
+      - run: python3 scripts/build_logbook.py --check
+      - run: python3 scripts/community.py validate
+      - run: python3 scripts/build_pilot.py --check
+      - run: python3 scripts/build_hard.py --check
+      - run: python3 scripts/verify_legacy.py
+      - run: python3 -m unittest discover -s tests
+      - run: |
+          node --check docs/app.js
+          node --check docs/rounds/data.js
+          node --check docs/logbook.js
+          node --check docs/pack/data.js
+          node --check docs/pack/upstream.js
+          node --check docs/pack/viewer.js
+          node --check docs/pilot/data.js
+          node --check docs/pilot/viewer.js
+          node --check docs/hard/data.js
+          node --check docs/hard/viewer.js
+          node --test tests/*.test.cjs

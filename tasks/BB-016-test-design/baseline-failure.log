@@ -1,0 +1,33 @@
+{
+  "verdict": "fail",
+  "passed": 0,
+  "total": 16,
+  "failed": [
+    "control-id-map",
+    "control-linear-scan",
+    "control-sorted-index",
+    "mutant-cancel-keeps-slot-blocked",
+    "mutant-empty-interval-accepted",
+    "mutant-enclosing-booking-accepted",
+    "mutant-id-reused-after-cancel",
+    "mutant-is-free-treats-touching-as-busy",
+    "mutant-listing-in-insertion-order",
+    "mutant-move-conflicts-with-itself",
+    "mutant-move-ignores-conflict",
+    "mutant-move-keeps-old-slot-blocked",
+    "mutant-refused-move-loses-booking",
+    "mutant-rooms-share-one-timeline",
+    "mutant-second-cancel-returns-true",
+    "mutant-touching-bookings-conflict"
+  ],
+  "critical_failed": [
+    "control-id-map",
+    "control-linear-scan",
+    "control-sorted-index",
+    "mutant-cancel-keeps-slot-blocked",
+    "mutant-enclosing-booking-accepted",
+    "mutant-refused-move-loses-booking",
+    "mutant-touching-bookings-conflict"
+  ],
+  "smoke": false
+}

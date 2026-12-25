@@ -1,0 +1,25 @@
+{
+  "pack": "pack-03",
+  "task": "BB-023",
+  "solution_sha256": "0b78f51354d335b259b8d6d86bcb59476a025fb27267c543297ad1cb72c5b912",
+  "task_sha256": "7e6c597fbc47cbcc0df6e09e6a2315d42671ef6426821dbd1d2d6d1843232924",
+  "verdict": "fail",
+  "passed": 20,
+  "total": 28,
+  "failed": [
+    "flush-window",
+    "fuzz-mixed",
+    "fuzz-reconnects",
+    "fuzz-tombstones",
+    "invalid-locals-ignored",
+    "reconnect-resends-in-order",
+    "recreate-over-tombstone",
+    "scale-limit"
+  ],
+  "critical_failed": [
+    "fuzz-reconnects",
+    "fuzz-tombstones",
+    "reconnect-resends-in-order",
+    "recreate-over-tombstone"
+  ]
+}

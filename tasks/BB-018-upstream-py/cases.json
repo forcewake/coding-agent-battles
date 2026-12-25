@@ -1,0 +1,98 @@
+[
+  {
+    "id": "empty-source",
+    "critical": false,
+    "input": {"range": ["-3", "5", "-1"], "slices": [], "at": [-1, 0, 1]},
+    "expected": {"count": 0, "values": [null, null, null]}
+  },
+  {
+    "id": "unsliced-repeated-index",
+    "critical": false,
+    "input": {"range": ["1.2", "-1", "-0.5"], "slices": [], "at": [-1, 2, 2, -5, -6, 5]},
+    "expected": {"count": 5, "values": ["-4/5", "1/5", "1/5", "6/5", null, null]}
+  },
+  {
+    "id": "stride-with-omitted-end",
+    "critical": false,
+    "input": {"range": ["-2", "17", "2"], "slices": [[1, null, 3]], "at": [1, 2, -1, -3, 3]},
+    "expected": {"count": 3, "values": ["6", "12", "12", "0", null]}
+  },
+  {
+    "id": "full-reverse-descending",
+    "critical": true,
+    "input": {"range": ["10", "0", "-2"], "slices": [[null, null, -1]], "at": [0, 1, 2, 3, 4]},
+    "expected": {"count": 5, "values": ["2", "4", "6", "8", "10"]}
+  },
+  {
+    "id": "full-reverse-fraction",
+    "critical": true,
+    "input": {"range": ["1/7", "1", "1/7"], "slices": [[null, null, -1]], "at": [0, 5, -2, 6]},
+    "expected": {"count": 6, "values": ["6/7", "1/7", "2/7", null]}
+  },
+  {
+    "id": "explicit-minus-one-stop",
+    "critical": true,
+    "input": {"range": ["0", "6", "1"], "slices": [[null, -1, -1]], "at": [0, 1, -1]},
+    "expected": {"count": 0, "values": [null, null, null]}
+  },
+  {
+    "id": "reverse-clamp-start",
+    "critical": true,
+    "input": {"range": ["5", "15", "3"], "slices": [[200, null, -2]], "at": [0, 1, 2, -1]},
+    "expected": {"count": 2, "values": ["14", "8", null, "8"]}
+  },
+  {
+    "id": "reverse-clamp-stop",
+    "critical": true,
+    "input": {"range": ["-4", "3", "2"], "slices": [[3, -50, -1]], "at": [0, 1, 2, 3, 4]},
+    "expected": {"count": 4, "values": ["2", "0", "-2", "-4", null]}
+  },
+  {
+    "id": "clipped-both-descending",
+    "critical": true,
+    "input": {"range": ["7/5", "-1", "-1/5"], "slices": [[88, -42, -3]], "at": [0, 1, -1, -2, 4]},
+    "expected": {"count": 4, "values": ["-4/5", "-1/5", "1", "2/5", null]}
+  },
+  {
+    "id": "interior-reverse",
+    "critical": false,
+    "input": {"range": ["0", "5", "1/2"], "slices": [[-2, 1, -3]], "at": [-3, -2, -1, 0, 2, 3]},
+    "expected": {"count": 3, "values": ["4", "5/2", "1", "4", "1", null]}
+  },
+  {
+    "id": "reverse-after-empty",
+    "critical": false,
+    "input": {"range": ["0", "6", "2"], "slices": [[10, 11, 1], [null, null, -1]], "at": [0, -1]},
+    "expected": {"count": 0, "values": [null, null]}
+  },
+  {
+    "id": "reverse-stride-then-slice",
+    "critical": true,
+    "input": {"range": ["-4.1", "3.03", "0.3"], "slices": [[null, null, -3], [1, -1, null], [null, 0, -2]], "at": [-1, 0, 1, 2, 3]},
+    "expected": {"count": 3, "values": ["1", "-13/5", "-4/5", "1", null]}
+  },
+  {
+    "id": "double-reverse-nonaligned",
+    "critical": true,
+    "input": {"range": ["28", "2", "-3"], "slices": [[null, null, -1], [null, null, -1]], "at": [0, 1, -1, 9]},
+    "expected": {"count": 9, "values": ["28", "25", "4", null]}
+  },
+  {
+    "id": "large-precise-decimal",
+    "critical": false,
+    "input": {"range": ["9007199254740992.01", "9007199254740992.12", "0.025"], "slices": [[1, null, null]], "at": [0, -1, 4]},
+    "expected": {"count": 4, "values": ["1801439850948198407/200", "900719925474099211/100", null]}
+  },
+  {
+    "id": "large-index-range",
+    "critical": true,
+    "input": {"range": ["0", "1000000000000000000000000000000", "1/3"], "slices": [[null, null, -2]], "at": [0, 1, -1, -2, 1000000000000000000000000000000, 3000000000000000000000000000000]},
+    "expected": {"count": 1500000000000000000000000000000, "values": ["2999999999999999999999999999999/3", "999999999999999999999999999999", "1/3", "1", "333333333333333333333333333333", null]}
+  },
+  {
+    "id": "huge-range-tiny-tail",
+    "critical": true,
+    "input": {"range": ["1000000000000000000000000000000", "0", "-7"], "slices": [[null, null, -1], [-4, null, 2]], "at": [0, -1, 2, -3]},
+    "expected": {"count": 2, "values": ["999999999999999999999999999979", "999999999999999999999999999993", null, null]}
+  }
+]

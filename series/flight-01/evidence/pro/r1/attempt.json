@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-25T14:58Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing",
+    "launcher-read"
+  ],
+  "node_startup_error": false,
+  "config": "pro",
+  "rep": 1,
+  "status": "protocol",
+  "elapsed_s": 931.425,
+  "reported": "opencode-go/deepseek-v4-pro",
+  "reason": "Read the launcher, order and directory directly in the assigned workspace.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 6
+}

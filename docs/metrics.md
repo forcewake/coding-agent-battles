@@ -1,4 +1,6 @@
-# Coding Agent Battle Metrics
+# June 2026 scoring design
+
+> Historical proposal. The June runner assigned 100 or 0 for patch quality and combined the verdict with speed for the execution score. See the [audit](audit/legacy-reconciliation.md) for what was measured. December uses [per-task outcomes](rounds/README.md).
 
 This repo treats a coding-agent run as an end-to-end engineering attempt, not just a patch diff.
 
@@ -38,7 +40,7 @@ Use two scores so we do not hide a perfect one-line patch behind bad/opaque proc
 | Ran scenario smoke / user-visible proof (`smoke✓`) | 15 |
 | Independent verifier passed | 15 |
 | Agent process exited cleanly | 5 |
-| Scenario-local speed percentile | 10 |
+| Scenario-local speed relative to fastest and slowest runs | 10 |
 
 Execution quality deliberately excludes token/cost telemetry. Efficiency is shown separately in token and cost panels so agents are not penalized for benchmark tooling gaps such as unavailable Antigravity telemetry.
 

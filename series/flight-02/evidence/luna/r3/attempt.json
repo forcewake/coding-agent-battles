@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T16:58Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "luna",
+  "rep": 3,
+  "status": "complete",
+  "elapsed_s": 416.841,
+  "reported": "gpt-6-luna",
+  "reason": null,
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 7
+}

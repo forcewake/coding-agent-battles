@@ -1,0 +1,18 @@
+[
+  {"id": "control-linear-scan", "critical": true, "input": 4, "expected": "accepted"},
+  {"id": "mutant-touching-bookings-conflict", "critical": true, "input": 10, "expected": "rejected"},
+  {"id": "mutant-cancel-keeps-slot-blocked", "critical": true, "input": 3, "expected": "rejected"},
+  {"id": "mutant-rooms-share-one-timeline", "critical": false, "input": 2, "expected": "rejected"},
+  {"id": "control-sorted-index", "critical": true, "input": 9, "expected": "accepted"},
+  {"id": "mutant-enclosing-booking-accepted", "critical": true, "input": 5, "expected": "rejected"},
+  {"id": "mutant-refused-move-loses-booking", "critical": true, "input": 7, "expected": "rejected"},
+  {"id": "mutant-empty-interval-accepted", "critical": false, "input": 15, "expected": "rejected"},
+  {"id": "mutant-id-reused-after-cancel", "critical": false, "input": 8, "expected": "rejected"},
+  {"id": "control-id-map", "critical": true, "input": 13, "expected": "accepted"},
+  {"id": "mutant-move-conflicts-with-itself", "critical": false, "input": 1, "expected": "rejected"},
+  {"id": "mutant-move-keeps-old-slot-blocked", "critical": false, "input": 14, "expected": "rejected"},
+  {"id": "mutant-move-ignores-conflict", "critical": false, "input": 16, "expected": "rejected"},
+  {"id": "mutant-second-cancel-returns-true", "critical": false, "input": 11, "expected": "rejected"},
+  {"id": "mutant-listing-in-insertion-order", "critical": false, "input": 6, "expected": "rejected"},
+  {"id": "mutant-is-free-treats-touching-as-busy", "critical": false, "input": 12, "expected": "rejected"}
+]

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-25T15:27Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "launcher-read"
+  ],
+  "node_startup_error": false,
+  "config": "pro",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 967.232,
+  "reported": "opencode-go/deepseek-v4-pro",
+  "reason": "Read the launcher wrapper and implementation directly in the assigned directory. All solution writes and smoke runs used the launcher.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 13
+}

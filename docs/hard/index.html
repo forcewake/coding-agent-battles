@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="Compare coding agent configurations across six programming tasks. Inspect all three runs, failed checks, solutions and grading receipts.">
+  <title>Hard round · Coding Agent Battles</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../logbook.css">
+  <link rel="stylesheet" href="../pilot/pilot.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to all attempts</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../index.html"><img src="../mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Logbook</a>
+        <a href="../pilot/index.html">Pilot</a>
+        <a href="../pack/index.html">Run a task</a>
+        <a id="protocol" href="https://github.com/forcewake/coding-agent-battles/blob/main/series/flight-02/plan.md">Protocol ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Flight 02 <span>/</span> Pack 03</div>
+        <h1>Hard round</h1>
+      </div>
+      <div class="downloads"><a class="download" href="attempts.csv" download>CSV ↓</a><a class="download" href="results.json" download>JSON ↓</a></div>
+    </div>
+    <div id="session-rule">
+      <div class="switch" role="group" aria-label="Agent session limit" hidden>
+        <button id="untimed" type="button" aria-pressed="true">No session limit</button>
+        <button id="planned" type="button" aria-pressed="false">Original 45 min</button>
+      </div>
+      <p class="note">We removed the 45-minute session limit after seeing interim results. Submitted programs still get 15 seconds per batch. <a id="amendment" href="https://github.com/forcewake/coding-agent-battles/blob/main/series/flight-02/amendment.md">Amendment ↗</a></p>
+    </div>
+    <p id="summary">For the interactive view, open this page with JavaScript enabled and data.js alongside it. The JSON file contains the underlying records.</p>
+    <div id="coverage" aria-live="polite" hidden></div>
+
+    <section id="primary" aria-labelledby="primary-title" hidden>
+      <h2 class="eyebrow" id="primary-title">Primary pair · Run 1 · GitHub&nbsp;Copilot · Original 45-minute limit</h2>
+      <div id="pair"></div>
+      <div id="paired"></div>
+      <p class="note" id="pair-note"></p>
+      <p class="note" id="probes"></p>
+      <details id="outcomes">
+        <summary>First-run outcomes by task</summary>
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col" class="a">A</th><th scope="col" class="b">B</th></tr></thead>
+          <tbody id="first-tasks"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <details id="explore" hidden>
+      <summary>Compare two configurations <span id="pair-label"></span></summary>
+      <div id="choices">
+        <label class="a"><span class="letter">A</span><span id="name-a"></span><select id="config-a" aria-label="Configuration A"></select></label>
+        <label class="b"><span class="letter">B</span><span id="name-b"></span><select id="config-b" aria-label="Configuration B"></select></label>
+      </div>
+      <div class="pair-tools">
+        <button id="swap-pair" type="button">Swap A and B</button>
+        <a id="pairlink" class="files">Link to this comparison</a>
+      </div>
+      <div id="comparison" aria-live="polite">
+        <table>
+          <caption>Eligible pairs by run · Exploratory</caption>
+          <thead><tr>
+            <th scope="col">Run</th><th scope="col">Paired</th><th scope="col" class="a">A pass</th><th scope="col" class="b">B pass</th>
+            <th scope="col" class="a">A only</th><th scope="col" class="b">B only</th><th scope="col">Basis</th>
+          </tr></thead>
+          <tbody id="rounds-body"></tbody>
+        </table>
+        <div id="duel"></div>
+      </div>
+      <p class="note">“A only” and “B only” count tasks just one side passed. Only tasks eligible on both sides enter the counts. Protocol flags and disqualifications exclude the full run from pairing. Flagged runs retain diagnostic grades. Disqualified runs have no grades.</p>
+      <p class="note">Read the symbols left to right for runs 1–3. Select either side of a task to inspect its evidence. <a href="#results">View symbol key ↓</a></p>
+    </details>
+
+    <section id="results" aria-labelledby="breakdown" hidden>
+      <div class="sectionhead">
+        <h2 id="breakdown">Every attempt</h2>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Find a configuration" aria-label="Find a configuration">
+          <select id="harness" aria-label="Filter by harness"><option value="">All harnesses</option></select>
+          <select id="focus" aria-label="Filter by outcome">
+            <option value="all">All outcomes</option>
+            <option value="reported">With reports</option>
+            <option value="mixed">Both pass and fail</option>
+            <option value="pass">Any pass</option>
+            <option value="fail">Any failure</option>
+            <option value="critical">Critical misses</option>
+            <option value="error">Execution errors</option>
+            <option value="unsubmitted">No submission</option>
+            <option value="protocol">Protocol flags</option>
+            <option value="disqualified">Disqualified sessions</option>
+            <option value="gap">Any ungraded run</option>
+            <option value="timeout">Session timeouts</option>
+            <option value="infrastructure">Infrastructure issues</option>
+            <option value="missing">Missing sessions</option>
+          </select>
+        </div>
+      </div>
+      <p id="hint">Each cell shows runs 1, 2 and 3 from left to right. Select a cell for solutions, failed checks and receipts. Run 1 shows passes out of graded tasks. Later runs never replace it. <a href="#evidence">How to read the results ↓</a></p>
+      <div class="scope">
+        <div id="legend"></div>
+        <div class="tally"><span id="shown" aria-live="polite"></span><button id="reset" type="button" hidden>Clear filters</button></div>
+      </div>
+      <div id="matrix"></div>
+      <div id="empty" hidden>No configurations match these filters.</div>
+    </section>
+
+    <section id="evidence" aria-labelledby="limits">
+      <h2 id="limits">How to read the results</h2>
+      <div id="about">
+        <p>Configurations appear in <a id="roster" href="https://github.com/forcewake/coding-agent-battles/blob/main/series/flight-02/design.json">roster order</a>. Each session covers six tasks. Their order rotates across the three runs. Elapsed time covers the whole session. The original rule excluded completed sessions over 45 minutes. The default view includes their final files. Downloads include both session statuses. Copilot supplied no model IDs, so its labels show the requested models.</p>
+        <p>A pass requires every check. A critical miss is a failed check marked critical in the task. An execution error, including a submitted program timing out or returning an invalid batch, fails the task without individual check scores.</p>
+        <p>A completed session with no file for a task gets a failure for that task. A protocol flag makes all six outcomes diagnostic only. A disqualified session counts as reported and receives no grades. Select any task to see the reason. Solutions and receipts for that session are withheld.</p>
+        <p>Missing means no report was available at the snapshot time. Missing sessions and infrastructure failures have no grades in either view. Session timeouts have no grades under the original rule. A dash in the run 1 column means no total is available.</p>
+        <p>Filters keep whole rows visible. A blue underline marks matching tasks within a row. “With reports” hides configurations with three missing runs. The comparisons consider all six tasks regardless of filters. The primary comparison always uses run 1 under the original 45-minute rule. Other comparisons are exploratory and follow the selected rule. The public exercises share a session, so results describe this round only. The model names reflect requests and harness reports.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../index.html">← Logbook</a>
+    <a href="../pilot/index.html">Flight 01 · Repeatability pilot</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/issues/new?template=result-correction.yml">Dispute a result ↗</a>
+  </footer>
+</body>
+</html>

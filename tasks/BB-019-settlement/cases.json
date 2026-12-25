@@ -1,0 +1,760 @@
+[
+  {
+    "id": "no-statements",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"A","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":1,"dst":"EUR","rate":[1,1],"weights":{"store":1}}
+      ],
+      "queries": []
+    },
+    "expected": []
+  },
+  {
+    "id": "empty-journal",
+    "critical": false,
+    "input": {
+      "events": [],
+      "queries": [[0,0],[0,5]]
+    },
+    "expected": [
+      {"net":{},"open":{},"rejected":[]},
+      {"net":{},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "out-of-order-cutoffs",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":0,"op":"capture","order":"B","src":"USD","amount":100,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":0,"at":5,"op":"refund","order":"B","src":"USD","amount":11},
+        {"id":"b","rev":0,"at":7,"op":"capture","order":"B","src":"USD","amount":31,"dst":"EUR","rate":[1,1],"weights":{"store":1}}
+      ],
+      "queries": [[3,5],[3,0],[3,7],[1,100],[0,100],[3,5]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":89}},"open":{"p":89},"rejected":[]},
+      {"net":{"EUR":{"store":100}},"open":{"p":100},"rejected":[]},
+      {"net":{"EUR":{"store":120}},"open":{"p":89,"b":31},"rejected":[]},
+      {"net":{"EUR":{"store":100}},"open":{"p":100},"rejected":[]},
+      {"net":{},"open":{},"rejected":[]},
+      {"net":{"EUR":{"store":89}},"open":{"p":89},"rejected":[]}
+    ]
+  },
+  {
+    "id": "currency-and-payee-rollup",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"B","src":"JPY","amount":7,"dst":"EUR","rate":[1,1],"weights":{"a":1,"b":6}},
+        {"id":"q","rev":0,"at":1,"op":"capture","order":"C","src":"USD","amount":3,"dst":"EUR","rate":[1,1],"weights":{"a":2,"c":1}},
+        {"id":"z","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":4,"dst":"GBP","rate":[1,1],"weights":{"a":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"JPY","amount":7}
+      ],
+      "queries": [[4,1],[4,2]]
+    },
+    "expected": [
+      {"net":{"EUR":{"a":3,"b":6,"c":1},"GBP":{"a":4}},"open":{"p":7,"q":3,"z":4},"rejected":[]},
+      {"net":{"EUR":{"a":2,"b":0,"c":1},"GBP":{"a":4}},"open":{"q":3,"z":4},"rejected":[]}
+    ]
+  },
+  {
+    "id": "fractional-ties-by-ascii",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":11,"dst":"EUR","rate":[1,1],"weights":{"x2":1,"x10":1,"X":1,"0":1,"Z":1}},
+        {"id":"q","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":6,"dst":"CHF","rate":[1,1],"weights":{"z":5,"a":1,"5":1,"c":1}}
+      ],
+      "queries": [[2,100]]
+    },
+    "expected": [
+      {"net":{"EUR":{"0":3,"X":2,"Z":2,"x10":2,"x2":2},"CHF":{"5":1,"a":1,"c":1,"z":3}},"open":{"p":11,"q":6},"rejected":[]}
+    ]
+  },
+  {
+    "id": "half-even-fx-and-zero-lots",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"c1","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":1,"dst":"EUR","rate":[1,2],"weights":{"A1":1}},
+        {"id":"c3","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":3,"dst":"EUR","rate":[1,2],"weights":{"A3":1}},
+        {"id":"c5","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":5,"dst":"EUR","rate":[1,2],"weights":{"A5":1}},
+        {"id":"c7","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":7,"dst":"EUR","rate":[1,2],"weights":{"A7":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":15}
+      ],
+      "queries": [[6,1],[6,2],[6,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"A1":0,"A3":2,"A5":2,"A7":4}},"open":{"c1":1,"c3":3,"c5":5,"c7":7},"rejected":[]},
+      {"net":{"EUR":{"A1":0,"A3":2,"A5":2,"A7":4}},"open":{"c3":3,"c5":5,"c7":7},"rejected":[]},
+      {"net":{"EUR":{"A1":0,"A3":0,"A5":0,"A7":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "credit-remainders-beyond-binary64",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"c","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":999999999999999999,"dst":"EUR","rate":[999999999999999999,999999999999999997],"weights":{"a":999999999999999998,"b":1000000000000000000,"c":999999999999999999,"Z":7}}
+      ],
+      "queries": [[1,100]]
+    },
+    "expected": [
+      {"net":{"EUR":{"c":333333333333333333,"a":333333333333333333,"Z":2,"b":333333333333333333}},"open":{"c":999999999999999999},"rejected":[]}
+    ]
+  },
+  {
+    "id": "cumulative-refund-not-per-event",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":8,"dst":"EUR","rate":[1,2],"weights":{"store":1}},
+        {"id":"r1","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r2","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r3","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r4","rev":0,"at":5,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r5","rev":0,"at":6,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r6","rev":0,"at":7,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r7","rev":0,"at":8,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r8","rev":0,"at":9,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[9,1],[9,2],[9,3],[9,4],[9,5],[9,6],[9,7],[9,8],[9,9]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":4}},"open":{"p":8},"rejected":[]},
+      {"net":{"EUR":{"store":4}},"open":{"p":7},"rejected":[]},
+      {"net":{"EUR":{"store":3}},"open":{"p":6},"rejected":[]},
+      {"net":{"EUR":{"store":2}},"open":{"p":5},"rejected":[]},
+      {"net":{"EUR":{"store":2}},"open":{"p":4},"rejected":[]},
+      {"net":{"EUR":{"store":2}},"open":{"p":3},"rejected":[]},
+      {"net":{"EUR":{"store":1}},"open":{"p":2},"rejected":[]},
+      {"net":{"EUR":{"store":0}},"open":{"p":1},"rejected":[]},
+      {"net":{"EUR":{"store":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "debit-of-already-rounded-credit",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"a","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":5,"dst":"EUR","rate":[1,2],"weights":{"store":1}},
+        {"id":"b","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":3},
+        {"id":"c","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[3,1],[3,2],[3,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":2}},"open":{"a":5},"rejected":[]},
+      {"net":{"EUR":{"store":1}},"open":{"a":2},"rejected":[]},
+      {"net":{"EUR":{"store":0}},"open":{"a":1},"rejected":[]}
+    ]
+  },
+  {
+    "id": "merged-midpoint-tie",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":5,"dst":"EUR","rate":[1,1],"weights":{"a":1,"b":1,"z":3}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":3},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[3,2],[3,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"a":0,"b":0,"z":2}},"open":{"x":2},"rejected":[]},
+      {"net":{"EUR":{"a":0,"b":0,"z":1}},"open":{"x":1},"rejected":[]}
+    ]
+  },
+  {
+    "id": "payee-cannot-regain-a-debit",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":9,"dst":"EUR","rate":[1,1],"weights":{"a":5,"b":3,"c":1}},
+        {"id":"r1","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r2","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r3","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r4","rev":0,"at":5,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r5","rev":0,"at":6,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r6","rev":0,"at":7,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r7","rev":0,"at":8,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r8","rev":0,"at":9,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"r9","rev":0,"at":10,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[10,1],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[10,9],[10,10]]
+    },
+    "expected": [
+      {"net":{"EUR":{"a":5,"b":3,"c":1}},"open":{"x":9},"rejected":[]},
+      {"net":{"EUR":{"a":4,"b":3,"c":1}},"open":{"x":8},"rejected":[]},
+      {"net":{"EUR":{"a":4,"b":2,"c":1}},"open":{"x":7},"rejected":[]},
+      {"net":{"EUR":{"a":3,"b":2,"c":1}},"open":{"x":6},"rejected":[]},
+      {"net":{"EUR":{"a":2,"b":2,"c":1}},"open":{"x":5},"rejected":[]},
+      {"net":{"EUR":{"a":2,"b":1,"c":1}},"open":{"x":4},"rejected":[]},
+      {"net":{"EUR":{"a":2,"b":1,"c":0}},"open":{"x":3},"rejected":[]},
+      {"net":{"EUR":{"a":1,"b":1,"c":0}},"open":{"x":2},"rejected":[]},
+      {"net":{"EUR":{"a":1,"b":0,"c":0}},"open":{"x":1},"rejected":[]},
+      {"net":{"EUR":{"a":0,"b":0,"c":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "sixteen-payee-boundary",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":116,"dst":"EUR","rate":[1,1],"weights":{"0":1,"1":1,"2":1,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1,"9":1,"10":1,"11":1,"12":1,"13":1,"14":1,"z":101}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":57},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"t","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[4,2],[4,3],[4,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"0":0,"1":0,"10":0,"11":0,"12":0,"13":0,"14":0,"2":1,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1,"9":1,"z":51}},"open":{"x":59},"rejected":[]},
+      {"net":{"EUR":{"0":0,"1":0,"10":0,"11":0,"12":0,"13":0,"14":0,"2":0,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1,"9":1,"z":51}},"open":{"x":58},"rejected":[]},
+      {"net":{"EUR":{"0":0,"1":0,"10":0,"11":0,"12":0,"13":0,"14":0,"2":0,"3":0,"4":1,"5":1,"6":1,"7":1,"8":1,"9":1,"z":51}},"open":{"x":57},"rejected":[]}
+    ]
+  },
+  {
+    "id": "zero-share-still-listed",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":2,"dst":"EUR","rate":[1,1],"weights":{"h":10,"a":1,"b":2,"C":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[3,1],[3,2],[3,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"h":2,"b":0,"C":0,"a":0}},"open":{"p":2},"rejected":[]},
+      {"net":{"EUR":{"h":1,"b":0,"C":0,"a":0}},"open":{"p":1},"rejected":[]},
+      {"net":{"EUR":{"h":0,"b":0,"C":0,"a":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "exact-neighboring-ranks",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":999999999999999998,"dst":"EUR","rate":[1,1],"weights":{"a":500000000000000000,"z":499999999999999998}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":499999999999999998},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"t","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[4,2],[4,3],[4,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"a":250000000000000001,"z":249999999999999999}},"open":{"x":500000000000000000},"rejected":[]},
+      {"net":{"EUR":{"a":250000000000000000,"z":249999999999999999}},"open":{"x":499999999999999999},"rejected":[]},
+      {"net":{"EUR":{"a":249999999999999999,"z":249999999999999999}},"open":{"x":499999999999999998},"rejected":[]}
+    ]
+  },
+  {
+    "id": "large-credit-and-prefix",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":1000000000000000000,"dst":"EUR","rate":[1000000000000000000,1],"weights":{"a":999999999999999993,"Z":999999999999999999,"d":1,"b":333333333333333333,"y":999999999999999987}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":333333333333333333},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":166666666666666667},
+        {"id":"t","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":499999999999999999}
+      ],
+      "queries": [[4,1],[4,2],[4,3],[4,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"d":300000000000000002,"y":299999999999999997929999999999999988,"a":299999999999999999729999999999999998,"Z":300000000000000001530000000000000009,"b":100000000000000000510000000000000003}},"open":{"x":1000000000000000000},"rejected":[]},
+      {"net":{"EUR":{"d":200000000000000001,"y":199999999999999998719999999999999991,"a":199999999999999999919999999999999999,"Z":200000000000000001120000000000000007,"b":66666666666666667040000000000000002}},"open":{"x":666666666666666667},"rejected":[]},
+      {"net":{"EUR":{"d":150000000000000001,"y":149999999999999998964999999999999994,"a":149999999999999999864999999999999999,"Z":150000000000000000765000000000000004,"b":50000000000000000255000000000000002}},"open":{"x":500000000000000000},"rejected":[]},
+      {"net":{"EUR":{"d":0,"y":299999999999999998,"a":300000000000000000,"Z":300000000000000001,"b":100000000000000001}},"open":{"x":1},"rejected":[]}
+    ]
+  },
+  {
+    "id": "locked-lots-across-destinations",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"q","rev":0,"at":2,"op":"capture","order":"B","src":"USD","amount":3,"dst":"JPY","rate":[3,2],"weights":{"store":1}},
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":7,"dst":"EUR","rate":[2,3],"weights":{"store":1}},
+        {"id":"z","rev":0,"at":2,"op":"capture","order":"B","src":"USD","amount":8,"dst":"CHF","rate":[1,1],"weights":{"a":4,"b":1}},
+        {"id":"r","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":8},
+        {"id":"s","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":7}
+      ],
+      "queries": [[5,3],[5,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":0},"JPY":{"store":3},"CHF":{"b":2,"a":6}},"open":{"q":2,"z":8},"rejected":[]},
+      {"net":{"EUR":{"store":0},"JPY":{"store":0},"CHF":{"b":1,"a":2}},"open":{"z":3},"rejected":[]}
+    ]
+  },
+  {
+    "id": "order-and-source-isolation",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"p","rev":0,"at":1,"op":"capture","order":"x","src":"CAD","amount":9,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"q","rev":0,"at":1,"op":"capture","order":"X","src":"cad","amount":9,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"X","src":"CAD","amount":1},
+        {"id":"s","rev":0,"at":2,"op":"refund","order":"x","src":"CAD","amount":3},
+        {"id":"t","rev":0,"at":2,"op":"refund","order":"x","src":"cad","amount":2}
+      ],
+      "queries": [[5,2]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":15}},"open":{"p":6,"q":9},"rejected":["r","t"]}
+    ]
+  },
+  {
+    "id": "atomic-rejection-across-lots",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":4,"dst":"GBP","rate":[1,1],"weights":{"store":1}},
+        {"id":"y","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":8,"dst":"EUR","rate":[3,4],"weights":{"store":1}},
+        {"id":"z","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"b","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":12},
+        {"id":"a","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":11},
+        {"id":"c","rev":0,"at":5,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[6,3],[6,4],[6,5]]
+    },
+    "expected": [
+      {"net":{"GBP":{"store":3},"EUR":{"store":6}},"open":{"x":3,"y":8},"rejected":["b"]},
+      {"net":{"GBP":{"store":0},"EUR":{"store":0}},"open":{},"rejected":["b"]},
+      {"net":{"GBP":{"store":0},"EUR":{"store":0}},"open":{},"rejected":["b","c"]}
+    ]
+  },
+  {
+    "id": "premature-refund-never-retried",
+    "critical": false,
+    "input": {
+      "events": [
+        {"id":"a","rev":0,"at":3,"op":"capture","order":"B","src":"USD","amount":10,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"z","rev":0,"at":0,"op":"refund","order":"B","src":"USD","amount":4},
+        {"id":"m","rev":0,"at":1,"op":"refund","order":"B","src":"USD","amount":7},
+        {"id":"d","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":3}
+      ],
+      "queries": [[4,1],[4,4]]
+    },
+    "expected": [
+      {"net":{},"open":{},"rejected":["z","m"]},
+      {"net":{"EUR":{"store":7}},"open":{"a":7},"rejected":["z","m"]}
+    ]
+  },
+  {
+    "id": "winner-moved-beyond-through",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"a","rev":0,"at":0,"op":"capture","order":"B","src":"USD","amount":8,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"b","rev":0,"at":1,"op":"refund","order":"B","src":"USD","amount":6},
+        {"id":"a","rev":1,"at":8,"op":"capture","order":"B","src":"USD","amount":5,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":2,"at":0,"op":"capture","order":"B","src":"USD","amount":9,"dst":"JPY","rate":[1,1],"weights":{"store":1}}
+      ],
+      "queries": [[2,1],[3,1],[3,8],[4,1],[2,1]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":2}},"open":{"a":2},"rejected":[]},
+      {"net":{},"open":{},"rejected":["b"]},
+      {"net":{"EUR":{"store":5}},"open":{"a":5},"rejected":["b"]},
+      {"net":{"JPY":{"store":3}},"open":{"a":3},"rejected":[]},
+      {"net":{"EUR":{"store":2}},"open":{"a":2},"rejected":[]}
+    ]
+  },
+  {
+    "id": "void-and-restore",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"a","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":9,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":5},
+        {"id":"a","rev":3,"at":99,"op":"void"},
+        {"id":"a","rev":2,"at":1,"op":"capture","order":"B","src":"USD","amount":12,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":4,"at":1,"op":"capture","order":"B","src":"USD","amount":8,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":2,"at":1,"op":"void"}
+      ],
+      "queries": [[2,3],[3,3],[4,3],[5,3],[6,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":4}},"open":{"a":4},"rejected":[]},
+      {"net":{},"open":{},"rejected":["r"]},
+      {"net":{},"open":{},"rejected":["r"]},
+      {"net":{"EUR":{"store":3}},"open":{"a":3},"rejected":[]},
+      {"net":{"EUR":{"store":8}},"open":{"a":8},"rejected":[]}
+    ]
+  },
+  {
+    "id": "earliest-winning-retry",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"a","rev":1,"at":1,"op":"capture","order":"B","src":"USD","amount":2,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":4,"at":1,"op":"capture","order":"B","src":"USD","amount":5,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":4},
+        {"id":"a","rev":4,"at":1,"op":"capture","order":"B","src":"USD","amount":11,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":4,"at":1,"op":"void"},
+        {"id":"a","rev":3,"at":1,"op":"capture","order":"B","src":"USD","amount":1,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"r","rev":0,"at":0,"op":"refund","order":"B","src":"USD","amount":2}
+      ],
+      "queries": [[3,2],[5,2],[7,2]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":1}},"open":{"a":1},"rejected":[]},
+      {"net":{"EUR":{"store":1}},"open":{"a":1},"rejected":[]},
+      {"net":{"EUR":{"store":1}},"open":{"a":1},"rejected":[]}
+    ]
+  },
+  {
+    "id": "winning-arrival-breaks-time-tie",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"a","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":8,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"z","rev":0,"at":1,"op":"refund","order":"B","src":"USD","amount":7},
+        {"id":"a","rev":1,"at":1,"op":"capture","order":"B","src":"USD","amount":9,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"m","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":4,"dst":"CAD","rate":[1,1],"weights":{"store":1}},
+        {"id":"b","rev":0,"at":1,"op":"refund","order":"B","src":"USD","amount":10}
+      ],
+      "queries": [[2,1],[5,1]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":1}},"open":{"a":1},"rejected":[]},
+      {"net":{"EUR":{"store":0},"CAD":{"store":3}},"open":{"m":3},"rejected":["z"]}
+    ]
+  },
+  {
+    "id": "reordered-rejections",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"z","rev":0,"at":8,"op":"refund","order":"B","src":"USD","amount":20},
+        {"id":"a","rev":0,"at":8,"op":"refund","order":"B","src":"USD","amount":5},
+        {"id":"p","rev":0,"at":1,"op":"refund","order":"B","src":"USD","amount":8},
+        {"id":"k","rev":0,"at":6,"op":"capture","order":"B","src":"USD","amount":3,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"b","rev":0,"at":8,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"a","rev":1,"at":1,"op":"refund","order":"B","src":"USD","amount":9}
+      ],
+      "queries": [[5,8],[6,8]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":2}},"open":{"k":2},"rejected":["p","z","a"]},
+      {"net":{"EUR":{"store":2}},"open":{"k":2},"rejected":["p","a","z"]}
+    ]
+  },
+  {
+    "id": "replacement-changes-op-and-scope",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":9,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"z","rev":0,"at":1,"op":"capture","order":"K","src":"USD","amount":3,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":8},
+        {"id":"x","rev":1,"at":2,"op":"refund","order":"K","src":"USD","amount":2},
+        {"id":"a","rev":1,"at":3,"op":"capture","order":"K","src":"USD","amount":1,"dst":"JPY","rate":[1,1],"weights":{"store":1}},
+        {"id":"b","rev":0,"at":4,"op":"refund","order":"K","src":"USD","amount":2}
+      ],
+      "queries": [[3,3],[4,3],[5,3],[6,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":4}},"open":{"x":1,"z":3},"rejected":[]},
+      {"net":{"EUR":{"store":1}},"open":{"z":1},"rejected":["a"]},
+      {"net":{"EUR":{"store":1},"JPY":{"store":1}},"open":{"z":1,"a":1},"rejected":[]},
+      {"net":{"EUR":{"store":0},"JPY":{"store":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "voided-refund-reflows-later-lots",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"c","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":7,"dst":"EUR","rate":[4,3],"weights":{"Z":3,"A":1}},
+        {"id":"d","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":8,"dst":"CHF","rate":[2,3],"weights":{"store":1}},
+        {"id":"x","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":6},
+        {"id":"y","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":5},
+        {"id":"z","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":6},
+        {"id":"x","rev":1,"at":1,"op":"void"},
+        {"id":"x","rev":2,"at":2,"op":"refund","order":"B","src":"USD","amount":2}
+      ],
+      "queries": [[5,4],[6,4],[7,4]]
+    },
+    "expected": [
+      {"net":{"EUR":{"Z":0,"A":0},"CHF":{"store":3}},"open":{"d":4},"rejected":["z"]},
+      {"net":{"EUR":{"Z":0,"A":0},"CHF":{"store":3}},"open":{"d":4},"rejected":[]},
+      {"net":{"EUR":{"Z":0,"A":0},"CHF":{"store":1}},"open":{"d":2},"rejected":[]}
+    ]
+  },
+  {
+    "id": "failed-revision-supersedes-success",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":7,"dst":"EUR","rate":[1,1],"weights":{"store":1}},
+        {"id":"a","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":6},
+        {"id":"b","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":4},
+        {"id":"a","rev":1,"at":2,"op":"refund","order":"B","src":"USD","amount":8},
+        {"id":"b","rev":1,"at":3,"op":"refund","order":"B","src":"USD","amount":6}
+      ],
+      "queries": [[3,3],[4,3],[5,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"store":1}},"open":{"x":1},"rejected":["b"]},
+      {"net":{"EUR":{"store":3}},"open":{"x":3},"rejected":["a"]},
+      {"net":{"EUR":{"store":1}},"open":{"x":1},"rejected":["a"]}
+    ]
+  },
+  {
+    "id": "odd-credit-half-debit",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":6,"dst":"EUR","rate":[1,2],"weights":{"a":1,"b":2}},
+        {"id":"r","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":3},
+        {"id":"s","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":3}
+      ],
+      "queries": [[3,2],[3,3]]
+    },
+    "expected": [
+      {"net":{"EUR":{"a":0,"b":1}},"open":{"x":3},"rejected":[]},
+      {"net":{"EUR":{"a":0,"b":0}},"open":{},"rejected":[]}
+    ]
+  },
+  {
+    "id": "noncentral-midpoint-tie",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"x","rev":0,"at":1,"op":"capture","order":"B","src":"USD","amount":16,"dst":"EUR","rate":[1,1],"weights":{"z":3,"A":9,"j":4}},
+        {"id":"p","rev":0,"at":2,"op":"refund","order":"B","src":"USD","amount":3},
+        {"id":"q","rev":0,"at":3,"op":"refund","order":"B","src":"USD","amount":1},
+        {"id":"t","rev":0,"at":4,"op":"refund","order":"B","src":"USD","amount":9},
+        {"id":"r","rev":0,"at":5,"op":"refund","order":"B","src":"USD","amount":1}
+      ],
+      "queries": [[5,2],[5,3],[5,4],[5,5]]
+    },
+    "expected": [
+      {"net":{"EUR":{"A":7,"j":3,"z":3}},"open":{"x":13},"rejected":[]},
+      {"net":{"EUR":{"A":7,"j":3,"z":2}},"open":{"x":12},"rejected":[]},
+      {"net":{"EUR":{"A":1,"j":1,"z":1}},"open":{"x":3},"rejected":[]},
+      {"net":{"EUR":{"A":1,"j":1,"z":0}},"open":{"x":2},"rejected":[]}
+    ]
+  },
+  {
+    "id": "revised-month-end-batch",
+    "critical": true,
+    "input": {
+      "events": [
+        {"id":"e0","rev":0,"at":7,"op":"capture","order":"A","src":"PLN","amount":13,"dst":"EUR","rate":[5,5],"weights":{"A":15,"b":7,"Z":2}},
+        {"id":"e1","rev":0,"at":28,"op":"refund","order":"C","src":"GBP","amount":51},
+        {"id":"e2","rev":0,"at":13,"op":"refund","order":"B","src":"PLN","amount":19},
+        {"id":"e3","rev":0,"at":9,"op":"capture","order":"B","src":"GBP","amount":14,"dst":"JPY","rate":[1,2],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e4","rev":0,"at":26,"op":"refund","order":"B","src":"PLN","amount":31},
+        {"id":"e5","rev":0,"at":2,"op":"refund","order":"C","src":"PLN","amount":8},
+        {"id":"e6","rev":0,"at":20,"op":"capture","order":"B","src":"GBP","amount":25,"dst":"JPY","rate":[4,2],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e7","rev":0,"at":4,"op":"refund","order":"B","src":"GBP","amount":42},
+        {"id":"e8","rev":0,"at":15,"op":"refund","order":"B","src":"GBP","amount":25},
+        {"id":"e9","rev":0,"at":23,"op":"capture","order":"C","src":"GBP","amount":96,"dst":"JPY","rate":[4,2],"weights":{"A":6,"b":7,"Z":2}},
+        {"id":"e10","rev":0,"at":7,"op":"refund","order":"B","src":"PLN","amount":29},
+        {"id":"e11","rev":0,"at":28,"op":"refund","order":"A","src":"GBP","amount":15},
+        {"id":"e12","rev":0,"at":19,"op":"capture","order":"C","src":"GBP","amount":45,"dst":"EUR","rate":[1,4],"weights":{"A":5,"b":7,"Z":2}},
+        {"id":"e13","rev":0,"at":3,"op":"refund","order":"C","src":"GBP","amount":33},
+        {"id":"e14","rev":0,"at":2,"op":"refund","order":"C","src":"PLN","amount":3},
+        {"id":"e15","rev":0,"at":28,"op":"capture","order":"B","src":"PLN","amount":34,"dst":"JPY","rate":[5,4],"weights":{"A":10,"b":7,"Z":2}},
+        {"id":"e16","rev":0,"at":16,"op":"refund","order":"C","src":"GBP","amount":41},
+        {"id":"e17","rev":0,"at":14,"op":"refund","order":"A","src":"PLN","amount":30},
+        {"id":"e18","rev":0,"at":11,"op":"capture","order":"A","src":"PLN","amount":98,"dst":"JPY","rate":[5,5],"weights":{"A":1,"b":7,"Z":2}},
+        {"id":"e19","rev":0,"at":8,"op":"refund","order":"A","src":"PLN","amount":31},
+        {"id":"e20","rev":0,"at":21,"op":"refund","order":"B","src":"PLN","amount":18},
+        {"id":"e21","rev":0,"at":2,"op":"capture","order":"A","src":"PLN","amount":64,"dst":"EUR","rate":[1,3],"weights":{"A":4,"b":7,"Z":2}},
+        {"id":"e22","rev":0,"at":2,"op":"refund","order":"A","src":"PLN","amount":24},
+        {"id":"e23","rev":0,"at":5,"op":"refund","order":"C","src":"GBP","amount":23},
+        {"id":"e24","rev":0,"at":10,"op":"capture","order":"B","src":"PLN","amount":31,"dst":"JPY","rate":[1,4],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e25","rev":0,"at":14,"op":"refund","order":"B","src":"GBP","amount":10},
+        {"id":"e26","rev":0,"at":29,"op":"refund","order":"B","src":"PLN","amount":36},
+        {"id":"e27","rev":0,"at":17,"op":"capture","order":"B","src":"GBP","amount":96,"dst":"JPY","rate":[5,3],"weights":{"A":13,"b":7,"Z":2}},
+        {"id":"e28","rev":0,"at":18,"op":"refund","order":"A","src":"PLN","amount":48},
+        {"id":"e29","rev":0,"at":15,"op":"refund","order":"A","src":"GBP","amount":28},
+        {"id":"e30","rev":0,"at":8,"op":"capture","order":"A","src":"PLN","amount":53,"dst":"JPY","rate":[2,3],"weights":{"A":22,"b":7,"Z":2}},
+        {"id":"e31","rev":0,"at":12,"op":"refund","order":"C","src":"PLN","amount":30},
+        {"id":"e32","rev":0,"at":24,"op":"refund","order":"A","src":"PLN","amount":44},
+        {"id":"e33","rev":0,"at":11,"op":"capture","order":"C","src":"GBP","amount":18,"dst":"JPY","rate":[2,5],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e34","rev":0,"at":20,"op":"refund","order":"A","src":"PLN","amount":25},
+        {"id":"e35","rev":0,"at":30,"op":"refund","order":"C","src":"PLN","amount":10},
+        {"id":"e36","rev":0,"at":1,"op":"capture","order":"B","src":"GBP","amount":21,"dst":"EUR","rate":[2,1],"weights":{"A":1,"b":7,"Z":2}},
+        {"id":"e37","rev":0,"at":20,"op":"refund","order":"B","src":"GBP","amount":15},
+        {"id":"e38","rev":0,"at":28,"op":"refund","order":"A","src":"PLN","amount":11},
+        {"id":"e39","rev":0,"at":26,"op":"capture","order":"A","src":"PLN","amount":7,"dst":"JPY","rate":[4,2],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e40","rev":0,"at":4,"op":"refund","order":"B","src":"GBP","amount":30},
+        {"id":"e41","rev":0,"at":7,"op":"refund","order":"C","src":"PLN","amount":40},
+        {"id":"e42","rev":0,"at":6,"op":"capture","order":"C","src":"GBP","amount":92,"dst":"EUR","rate":[2,2],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e43","rev":0,"at":10,"op":"refund","order":"A","src":"GBP","amount":24},
+        {"id":"e44","rev":0,"at":2,"op":"refund","order":"A","src":"PLN","amount":51},
+        {"id":"e45","rev":0,"at":30,"op":"capture","order":"A","src":"PLN","amount":93,"dst":"EUR","rate":[3,1],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e46","rev":0,"at":25,"op":"refund","order":"C","src":"PLN","amount":53},
+        {"id":"e47","rev":0,"at":28,"op":"refund","order":"C","src":"PLN","amount":42},
+        {"id":"e48","rev":0,"at":29,"op":"capture","order":"C","src":"PLN","amount":11,"dst":"EUR","rate":[2,1],"weights":{"A":7,"b":7,"Z":2}},
+        {"id":"e49","rev":0,"at":22,"op":"refund","order":"C","src":"GBP","amount":37},
+        {"id":"e50","rev":0,"at":11,"op":"refund","order":"C","src":"PLN","amount":18},
+        {"id":"e51","rev":0,"at":18,"op":"capture","order":"A","src":"PLN","amount":82,"dst":"JPY","rate":[2,2],"weights":{"A":4,"b":7,"Z":2}},
+        {"id":"e52","rev":0,"at":16,"op":"refund","order":"A","src":"PLN","amount":36},
+        {"id":"e53","rev":0,"at":26,"op":"refund","order":"A","src":"PLN","amount":26},
+        {"id":"e54","rev":0,"at":26,"op":"capture","order":"B","src":"GBP","amount":60,"dst":"JPY","rate":[4,1],"weights":{"A":4,"b":7,"Z":2}},
+        {"id":"e55","rev":0,"at":29,"op":"refund","order":"B","src":"GBP","amount":26},
+        {"id":"e56","rev":0,"at":5,"op":"refund","order":"B","src":"PLN","amount":32},
+        {"id":"e57","rev":0,"at":28,"op":"capture","order":"B","src":"GBP","amount":43,"dst":"JPY","rate":[2,2],"weights":{"A":6,"b":7,"Z":2}},
+        {"id":"e58","rev":0,"at":15,"op":"refund","order":"A","src":"GBP","amount":29},
+        {"id":"e59","rev":0,"at":27,"op":"refund","order":"B","src":"GBP","amount":50},
+        {"id":"e60","rev":0,"at":22,"op":"capture","order":"B","src":"GBP","amount":39,"dst":"EUR","rate":[4,4],"weights":{"A":4,"b":7,"Z":2}},
+        {"id":"e61","rev":0,"at":5,"op":"refund","order":"A","src":"PLN","amount":9},
+        {"id":"e62","rev":0,"at":30,"op":"refund","order":"C","src":"GBP","amount":46},
+        {"id":"e63","rev":0,"at":15,"op":"capture","order":"C","src":"GBP","amount":42,"dst":"JPY","rate":[1,2],"weights":{"A":22,"b":7,"Z":2}},
+        {"id":"e64","rev":0,"at":29,"op":"refund","order":"C","src":"GBP","amount":24},
+        {"id":"e65","rev":0,"at":23,"op":"refund","order":"C","src":"GBP","amount":26},
+        {"id":"e66","rev":0,"at":12,"op":"capture","order":"C","src":"GBP","amount":94,"dst":"EUR","rate":[3,1],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e67","rev":0,"at":27,"op":"refund","order":"C","src":"PLN","amount":6},
+        {"id":"e68","rev":0,"at":29,"op":"refund","order":"A","src":"PLN","amount":40},
+        {"id":"e69","rev":0,"at":4,"op":"capture","order":"A","src":"PLN","amount":86,"dst":"EUR","rate":[4,5],"weights":{"A":24,"b":7,"Z":2}},
+        {"id":"e70","rev":0,"at":30,"op":"refund","order":"C","src":"PLN","amount":9},
+        {"id":"e71","rev":0,"at":14,"op":"refund","order":"A","src":"GBP","amount":18},
+        {"id":"e72","rev":0,"at":4,"op":"capture","order":"A","src":"PLN","amount":21,"dst":"JPY","rate":[1,1],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e73","rev":0,"at":28,"op":"refund","order":"C","src":"GBP","amount":50},
+        {"id":"e74","rev":0,"at":14,"op":"refund","order":"C","src":"GBP","amount":24},
+        {"id":"e75","rev":0,"at":20,"op":"capture","order":"C","src":"GBP","amount":11,"dst":"EUR","rate":[1,2],"weights":{"A":18,"b":7,"Z":2}},
+        {"id":"e76","rev":0,"at":7,"op":"refund","order":"A","src":"GBP","amount":41},
+        {"id":"e77","rev":0,"at":3,"op":"refund","order":"B","src":"PLN","amount":51},
+        {"id":"e78","rev":0,"at":5,"op":"capture","order":"A","src":"GBP","amount":74,"dst":"EUR","rate":[2,2],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e79","rev":0,"at":1,"op":"refund","order":"A","src":"GBP","amount":2},
+        {"id":"e80","rev":0,"at":28,"op":"refund","order":"A","src":"PLN","amount":36},
+        {"id":"e81","rev":0,"at":18,"op":"capture","order":"C","src":"PLN","amount":95,"dst":"JPY","rate":[4,3],"weights":{"A":10,"b":7,"Z":2}},
+        {"id":"e82","rev":0,"at":18,"op":"refund","order":"B","src":"GBP","amount":50},
+        {"id":"e83","rev":0,"at":15,"op":"refund","order":"C","src":"PLN","amount":20},
+        {"id":"e84","rev":0,"at":23,"op":"capture","order":"C","src":"PLN","amount":54,"dst":"EUR","rate":[5,5],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e85","rev":0,"at":25,"op":"refund","order":"A","src":"PLN","amount":48},
+        {"id":"e86","rev":0,"at":13,"op":"refund","order":"A","src":"GBP","amount":21},
+        {"id":"e87","rev":0,"at":24,"op":"capture","order":"A","src":"GBP","amount":17,"dst":"EUR","rate":[4,1],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e88","rev":0,"at":3,"op":"refund","order":"B","src":"PLN","amount":16},
+        {"id":"e89","rev":0,"at":30,"op":"refund","order":"C","src":"PLN","amount":7},
+        {"id":"e90","rev":0,"at":27,"op":"capture","order":"B","src":"PLN","amount":8,"dst":"EUR","rate":[3,1],"weights":{"A":12,"b":7,"Z":2}},
+        {"id":"e91","rev":0,"at":29,"op":"refund","order":"C","src":"GBP","amount":53},
+        {"id":"e92","rev":0,"at":8,"op":"refund","order":"C","src":"PLN","amount":39},
+        {"id":"e93","rev":0,"at":15,"op":"capture","order":"B","src":"GBP","amount":28,"dst":"JPY","rate":[4,2],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e94","rev":0,"at":22,"op":"refund","order":"A","src":"PLN","amount":50},
+        {"id":"e95","rev":0,"at":3,"op":"refund","order":"A","src":"PLN","amount":30},
+        {"id":"e96","rev":0,"at":14,"op":"capture","order":"C","src":"GBP","amount":54,"dst":"EUR","rate":[1,4],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e97","rev":0,"at":10,"op":"refund","order":"B","src":"PLN","amount":24},
+        {"id":"e98","rev":0,"at":12,"op":"refund","order":"A","src":"GBP","amount":25},
+        {"id":"e99","rev":0,"at":6,"op":"capture","order":"C","src":"GBP","amount":78,"dst":"JPY","rate":[2,1],"weights":{"A":6,"b":7,"Z":2}},
+        {"id":"e100","rev":0,"at":19,"op":"refund","order":"B","src":"PLN","amount":44},
+        {"id":"e101","rev":0,"at":17,"op":"refund","order":"A","src":"PLN","amount":52},
+        {"id":"e102","rev":0,"at":8,"op":"capture","order":"A","src":"GBP","amount":3,"dst":"EUR","rate":[1,1],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e103","rev":0,"at":26,"op":"refund","order":"B","src":"PLN","amount":5},
+        {"id":"e104","rev":0,"at":2,"op":"refund","order":"B","src":"PLN","amount":5},
+        {"id":"e105","rev":0,"at":26,"op":"capture","order":"B","src":"GBP","amount":58,"dst":"JPY","rate":[4,5],"weights":{"A":18,"b":7,"Z":2}},
+        {"id":"e106","rev":0,"at":5,"op":"refund","order":"A","src":"GBP","amount":53},
+        {"id":"e107","rev":0,"at":5,"op":"refund","order":"C","src":"PLN","amount":27},
+        {"id":"e108","rev":0,"at":26,"op":"capture","order":"A","src":"PLN","amount":97,"dst":"JPY","rate":[3,3],"weights":{"A":4,"b":7,"Z":2}},
+        {"id":"e109","rev":0,"at":14,"op":"refund","order":"A","src":"PLN","amount":37},
+        {"id":"e110","rev":0,"at":23,"op":"refund","order":"B","src":"PLN","amount":28},
+        {"id":"e111","rev":0,"at":16,"op":"capture","order":"A","src":"PLN","amount":50,"dst":"JPY","rate":[2,3],"weights":{"A":13,"b":7,"Z":2}},
+        {"id":"e112","rev":0,"at":21,"op":"refund","order":"B","src":"GBP","amount":6},
+        {"id":"e113","rev":0,"at":4,"op":"refund","order":"B","src":"GBP","amount":21},
+        {"id":"e114","rev":0,"at":11,"op":"capture","order":"C","src":"GBP","amount":43,"dst":"JPY","rate":[4,5],"weights":{"A":24,"b":7,"Z":2}},
+        {"id":"e115","rev":0,"at":21,"op":"refund","order":"B","src":"PLN","amount":17},
+        {"id":"e116","rev":0,"at":27,"op":"refund","order":"B","src":"GBP","amount":22},
+        {"id":"e117","rev":0,"at":30,"op":"capture","order":"B","src":"GBP","amount":84,"dst":"EUR","rate":[4,4],"weights":{"A":17,"b":7,"Z":2}},
+        {"id":"e118","rev":0,"at":2,"op":"refund","order":"C","src":"GBP","amount":49},
+        {"id":"e119","rev":0,"at":10,"op":"refund","order":"A","src":"GBP","amount":28},
+        {"id":"e120","rev":0,"at":6,"op":"capture","order":"A","src":"PLN","amount":34,"dst":"EUR","rate":[3,2],"weights":{"A":22,"b":7,"Z":2}},
+        {"id":"e121","rev":0,"at":9,"op":"refund","order":"A","src":"GBP","amount":39},
+        {"id":"e122","rev":0,"at":6,"op":"refund","order":"A","src":"PLN","amount":7},
+        {"id":"e123","rev":0,"at":26,"op":"capture","order":"B","src":"PLN","amount":47,"dst":"EUR","rate":[3,2],"weights":{"A":16,"b":7,"Z":2}},
+        {"id":"e124","rev":0,"at":22,"op":"refund","order":"A","src":"GBP","amount":18},
+        {"id":"e125","rev":0,"at":15,"op":"refund","order":"A","src":"GBP","amount":30},
+        {"id":"e126","rev":0,"at":6,"op":"capture","order":"B","src":"PLN","amount":12,"dst":"EUR","rate":[5,4],"weights":{"A":11,"b":7,"Z":2}},
+        {"id":"e127","rev":0,"at":14,"op":"refund","order":"B","src":"PLN","amount":12},
+        {"id":"e128","rev":0,"at":27,"op":"refund","order":"B","src":"PLN","amount":29},
+        {"id":"e129","rev":0,"at":5,"op":"capture","order":"C","src":"GBP","amount":84,"dst":"EUR","rate":[5,1],"weights":{"A":15,"b":7,"Z":2}},
+        {"id":"e130","rev":0,"at":18,"op":"refund","order":"B","src":"PLN","amount":21},
+        {"id":"e131","rev":0,"at":15,"op":"refund","order":"C","src":"PLN","amount":35},
+        {"id":"e132","rev":0,"at":17,"op":"capture","order":"B","src":"PLN","amount":72,"dst":"EUR","rate":[3,1],"weights":{"A":13,"b":7,"Z":2}},
+        {"id":"e133","rev":0,"at":16,"op":"refund","order":"C","src":"PLN","amount":12},
+        {"id":"e134","rev":0,"at":18,"op":"refund","order":"A","src":"GBP","amount":36},
+        {"id":"e135","rev":0,"at":9,"op":"capture","order":"A","src":"GBP","amount":82,"dst":"JPY","rate":[4,3],"weights":{"A":15,"b":7,"Z":2}},
+        {"id":"e136","rev":0,"at":5,"op":"refund","order":"C","src":"PLN","amount":13},
+        {"id":"e137","rev":0,"at":5,"op":"refund","order":"A","src":"GBP","amount":47},
+        {"id":"e138","rev":0,"at":15,"op":"capture","order":"A","src":"PLN","amount":10,"dst":"JPY","rate":[2,4],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e139","rev":0,"at":26,"op":"refund","order":"C","src":"GBP","amount":51},
+        {"id":"e140","rev":0,"at":20,"op":"refund","order":"C","src":"GBP","amount":48},
+        {"id":"e141","rev":0,"at":11,"op":"capture","order":"A","src":"GBP","amount":86,"dst":"JPY","rate":[2,2],"weights":{"A":8,"b":7,"Z":2}},
+        {"id":"e142","rev":0,"at":15,"op":"refund","order":"C","src":"GBP","amount":26},
+        {"id":"e143","rev":0,"at":27,"op":"refund","order":"B","src":"PLN","amount":40},
+        {"id":"e144","rev":0,"at":5,"op":"capture","order":"C","src":"PLN","amount":69,"dst":"JPY","rate":[4,2],"weights":{"A":12,"b":7,"Z":2}},
+        {"id":"e145","rev":0,"at":18,"op":"refund","order":"C","src":"GBP","amount":15},
+        {"id":"e146","rev":0,"at":4,"op":"refund","order":"A","src":"PLN","amount":26},
+        {"id":"e147","rev":0,"at":23,"op":"capture","order":"B","src":"GBP","amount":40,"dst":"JPY","rate":[1,2],"weights":{"A":24,"b":7,"Z":2}},
+        {"id":"e148","rev":0,"at":1,"op":"refund","order":"A","src":"PLN","amount":53},
+        {"id":"e149","rev":0,"at":8,"op":"refund","order":"B","src":"PLN","amount":30},
+        {"id":"e26","rev":2,"at":1,"op":"void"},
+        {"id":"e115","rev":2,"at":30,"op":"refund","order":"B","src":"PLN","amount":25},
+        {"id":"e83","rev":3,"at":18,"op":"refund","order":"C","src":"PLN","amount":6},
+        {"id":"e43","rev":2,"at":1,"op":"void"},
+        {"id":"e120","rev":0,"at":22,"op":"capture","order":"A","src":"PLN","amount":31,"dst":"EUR","rate":[3,2],"weights":{"A":22,"b":7,"Z":2}},
+        {"id":"e131","rev":1,"at":13,"op":"refund","order":"C","src":"PLN","amount":54},
+        {"id":"e109","rev":1,"at":1,"op":"void"},
+        {"id":"e38","rev":3,"at":5,"op":"refund","order":"A","src":"PLN","amount":59},
+        {"id":"e4","rev":2,"at":13,"op":"refund","order":"B","src":"PLN","amount":43},
+        {"id":"e85","rev":3,"at":1,"op":"void"},
+        {"id":"e90","rev":2,"at":13,"op":"capture","order":"B","src":"PLN","amount":55,"dst":"EUR","rate":[3,1],"weights":{"A":12,"b":7,"Z":2}},
+        {"id":"e72","rev":1,"at":17,"op":"capture","order":"A","src":"PLN","amount":46,"dst":"JPY","rate":[1,1],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e86","rev":0,"at":1,"op":"void"},
+        {"id":"e3","rev":1,"at":17,"op":"capture","order":"B","src":"GBP","amount":20,"dst":"JPY","rate":[1,2],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e33","rev":2,"at":23,"op":"capture","order":"C","src":"GBP","amount":53,"dst":"JPY","rate":[2,5],"weights":{"A":14,"b":7,"Z":2}},
+        {"id":"e14","rev":3,"at":1,"op":"void"},
+        {"id":"e137","rev":0,"at":0,"op":"refund","order":"A","src":"GBP","amount":43},
+        {"id":"e78","rev":2,"at":0,"op":"capture","order":"A","src":"GBP","amount":27,"dst":"EUR","rate":[2,2],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e82","rev":2,"at":1,"op":"void"},
+        {"id":"e38","rev":2,"at":27,"op":"refund","order":"A","src":"PLN","amount":47},
+        {"id":"e118","rev":3,"at":4,"op":"refund","order":"C","src":"GBP","amount":40},
+        {"id":"e6","rev":0,"at":1,"op":"void"},
+        {"id":"e18","rev":3,"at":4,"op":"capture","order":"A","src":"PLN","amount":55,"dst":"JPY","rate":[5,5],"weights":{"A":1,"b":7,"Z":2}},
+        {"id":"e73","rev":1,"at":7,"op":"refund","order":"C","src":"GBP","amount":44},
+        {"id":"e75","rev":3,"at":1,"op":"void"},
+        {"id":"e8","rev":1,"at":16,"op":"refund","order":"B","src":"GBP","amount":9},
+        {"id":"e87","rev":1,"at":15,"op":"capture","order":"A","src":"GBP","amount":12,"dst":"EUR","rate":[4,1],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e98","rev":0,"at":1,"op":"void"},
+        {"id":"e45","rev":0,"at":27,"op":"capture","order":"A","src":"PLN","amount":18,"dst":"EUR","rate":[3,1],"weights":{"A":3,"b":7,"Z":2}},
+        {"id":"e104","rev":2,"at":29,"op":"refund","order":"B","src":"PLN","amount":50},
+        {"id":"e17","rev":0,"at":1,"op":"void"},
+        {"id":"e128","rev":0,"at":21,"op":"refund","order":"B","src":"PLN","amount":26},
+        {"id":"e64","rev":0,"at":12,"op":"refund","order":"C","src":"GBP","amount":28},
+        {"id":"e53","rev":1,"at":1,"op":"void"},
+        {"id":"e40","rev":0,"at":19,"op":"refund","order":"B","src":"GBP","amount":39},
+        {"id":"e41","rev":2,"at":2,"op":"refund","order":"C","src":"PLN","amount":19},
+        {"id":"e47","rev":0,"at":1,"op":"void"},
+        {"id":"e44","rev":3,"at":20,"op":"refund","order":"A","src":"PLN","amount":41},
+        {"id":"e134","rev":0,"at":9,"op":"refund","order":"A","src":"GBP","amount":51},
+        {"id":"e8","rev":0,"at":1,"op":"void"},
+        {"id":"e120","rev":0,"at":19,"op":"capture","order":"A","src":"PLN","amount":29,"dst":"EUR","rate":[3,2],"weights":{"A":22,"b":7,"Z":2}},
+        {"id":"e77","rev":3,"at":2,"op":"refund","order":"B","src":"PLN","amount":28},
+        {"id":"e143","rev":3,"at":1,"op":"void"},
+        {"id":"e69","rev":1,"at":12,"op":"capture","order":"A","src":"PLN","amount":5,"dst":"EUR","rate":[4,5],"weights":{"A":24,"b":7,"Z":2}},
+        {"id":"e87","rev":0,"at":21,"op":"capture","order":"A","src":"GBP","amount":36,"dst":"EUR","rate":[4,1],"weights":{"A":2,"b":7,"Z":2}},
+        {"id":"e9","rev":3,"at":1,"op":"void"},
+        {"id":"e8","rev":3,"at":0,"op":"refund","order":"B","src":"GBP","amount":55},
+        {"id":"e1","rev":0,"at":13,"op":"refund","order":"C","src":"GBP","amount":27},
+        {"id":"e39","rev":2,"at":1,"op":"void"},
+        {"id":"e99","rev":2,"at":29,"op":"capture","order":"C","src":"GBP","amount":53,"dst":"JPY","rate":[2,1],"weights":{"A":6,"b":7,"Z":2}}
+      ],
+      "queries": [[150,30],[159,25],[171,22],[189,29],[200,30],[200,11]]
+    },
+    "expected": [
+      {"net":{"EUR":{"Z":69,"b":243,"A":158},"JPY":{"Z":81,"A":246,"b":284}},"open":{"e63":13,"e12":45,"e75":11,"e60":23,"e9":96,"e84":33,"e147":40,"e87":3,"e54":60,"e105":58,"e108":31,"e15":26,"e57":43,"e48":11,"e45":93,"e117":84},"rejected":["e79","e148","e5","e14","e44","e104","e118","e13","e77","e88","e7","e40","e23","e56","e107","e136","e137","e10","e76","e92","e149","e121","e31","e127","e8","e83","e125","e131","e133","e134","e20","e115","e110","e4","e53","e143"]},
+      {"net":{"EUR":{"Z":57,"b":202,"A":236},"JPY":{"Z":67,"A":304,"b":238}},"open":{"e99":37,"e33":18,"e114":43,"e141":13,"e66":94,"e96":54,"e63":42,"e27":57,"e132":7,"e51":40,"e81":47,"e12":45,"e6":25,"e75":11,"e60":39,"e9":96,"e84":54,"e147":40,"e87":17},"rejected":["e79","e148","e5","e14","e44","e104","e118","e13","e77","e88","e7","e40","e23","e56","e107","e136","e137","e10","e76","e92","e149","e121","e31","e131","e4","e127","e8","e133","e134","e20","e124","e110","e85"]},
+      {"net":{"EUR":{"A":258,"b":149,"Z":41},"JPY":{"A":336,"Z":76,"b":266}},"open":{"e144":5,"e99":63,"e114":43,"e141":17,"e66":94,"e96":54,"e63":42,"e93":7,"e27":96,"e132":32,"e72":27,"e3":20,"e51":82,"e81":95,"e12":45,"e6":25,"e75":11,"e60":39},"rejected":["e148","e5","e44","e104","e13","e77","e88","e7","e40","e118","e23","e56","e106","e107","e136","e137","e10","e76","e92","e149","e121","e31","e131","e4","e25","e8","e133","e134","e124"]},
+      {"net":{"EUR":{"A":43,"b":89,"Z":27},"JPY":{"A":297,"b":314,"Z":90}},"open":{"e96":5,"e63":42,"e87":11,"e3":16,"e12":45,"e6":25,"e60":39,"e9":96,"e84":42,"e147":40,"e33":53,"e54":60,"e105":58,"e108":53,"e15":6,"e57":43,"e48":11},"rejected":["e148","e5","e41","e13","e77","e88","e7","e40","e118","e23","e56","e106","e107","e136","e137","e10","e76","e149","e121","e31","e131","e4","e25","e134","e32","e103","e143","e11"]},
+      {"net":{"EUR":{"A":158,"b":254,"Z":72},"JPY":{"A":244,"b":267,"Z":77}},"open":{"e87":11,"e27":5,"e3":20,"e6":25,"e60":39,"e84":16,"e147":40,"e33":21,"e54":60,"e105":58,"e108":50,"e15":6,"e57":43,"e48":11,"e99":53,"e45":93,"e117":84},"rejected":["e8","e148","e5","e41","e77","e13","e88","e7","e40","e146","e118","e23","e56","e106","e107","e136","e137","e38","e10","e76","e149","e121","e31","e131","e4","e25","e134","e32","e103","e11","e115"]},
+      {"net":{"EUR":{"A":225,"b":102,"Z":29},"JPY":{"A":176,"b":105,"Z":30}},"open":{"e18":18,"e129":40,"e144":12,"e42":92,"e120":34,"e0":13,"e30":53,"e135":82,"e24":19,"e114":43,"e141":86},"rejected":["e8","e148","e5","e41","e77","e13","e88","e7","e40","e146","e118","e23","e56","e106","e107","e136","e137","e38","e10","e76","e149","e121"]}
+    ]
+  }
+]

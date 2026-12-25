@@ -1,0 +1,67 @@
+.lead, p, .proof {color:var(--sub);font-size:15px}
+header nav {flex-wrap:wrap;row-gap:6px}
+#picker {display:grid;align-items:stretch;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:26px 0 16px}
+#picker a {display:flex;flex-direction:column;align-items:start;gap:5px;text-decoration:none;font-weight:600;line-height:1.28;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:11px;padding:13px;font-size:16px;letter-spacing:-.02em}
+#picker span {display:block;font:12px var(--mono);letter-spacing:.01em;color:var(--sub)}
+#picker small {margin-top:auto;padding-top:5px;color:var(--sub);opacity:1;letter-spacing:0;font-size:12px}
+#picker .adapted {color:#62428b}
+#picker [aria-current] small {color:#dbe5e7}
+#picker [aria-current] {background:var(--ink);color:white;border-color:var(--ink)}
+#picker [aria-current] span {color:#91ebae}
+#picker a:hover,.upload:hover {border-color:var(--ink)}
+.work {display:grid;grid-template-columns:4fr 6fr;background:white;border:1px solid var(--line);
+       gap:30px;border-radius:14px;padding:24px;margin-bottom:34px}
+.work>div {min-width:0}
+.work h2 {margin-top:9px}
+.work p {margin:8px 0}
+#description {max-width:38ch;line-height:1.55}
+h3 {font-size:17px;margin:0}
+.run p,.run a {font-size:13px}
+pre {font:13px/1.5 var(--mono);color:#e4faeb;background:var(--ink);border-radius:7px;
+     padding:10px 12px;overflow-x:auto;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .config {overflow-wrap:anywhere;margin-bottom:12px}
+.card .stats {margin-bottom:20px;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.card .stats b {font-size:23px}
+.card .stats .status {font-size:18px;line-height:30px}
+.upload {position:relative;display:inline-block;border:1px solid var(--line);border-radius:7px;padding:8px 13px;font-size:14px;cursor:pointer;color:var(--ink)}
+.upload:focus-within {outline:3px solid var(--blue);outline-offset:3px}
+.upload input {position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.error {color:#a12716;font-size:14px}
+.error:empty {display:none}
+.sectionhead label {font-size:14px;white-space:nowrap}
+.sectionhead {margin:16px 0 6px}
+#diff {accent-color:var(--ink)}
+table {table-layout:fixed;background:white;white-space:normal;font-size:14px}
+table th:first-child {width:64%;overflow-wrap:anywhere}
+table td,table th {text-align:center;padding:11px 16px}
+tbody th {font-weight:500}
+table .miss {margin-right:6px}
+.fail {background:#fff1e9;color:#92370e;font-weight:600}
+.pass {color:var(--good)}
+.limits {max-width:78ch;margin-top:34px}
+@media (max-width:1020px) {
+  #picker {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:840px) {
+  #picker a {font-size:14px;padding:10px}
+  .work {grid-template-columns:1fr;gap:13px;padding:15px}
+  #description {max-width:none}
+  .work .run {border-top:1px solid var(--line);padding-top:14px}
+  table th:first-child {width:58%}
+  table td,table th {padding:9px 7px}
+  .sectionhead {gap:0}
+  .sectionhead label {margin-bottom:8px}
+  .card .stats {margin-bottom:12px}
+}
+@media (max-width:560px) {
+  #picker {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+  #picker span,#picker small {font-size:11px}
+  header nav {column-gap:13px}
+}
+@media (max-width:420px) {
+  .card .stats b {font-size:20px}
+  table {font-size:13px}
+}
+
+td.unknown {color:var(--sub);font-style:italic}
+#erratum {background:#fff3dd;color:#793000;padding:12px;border-radius:8px;font-size:14px}

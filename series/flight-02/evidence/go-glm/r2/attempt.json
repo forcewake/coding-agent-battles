@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-25T18:06Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "edit-attempt",
+    "shell-output"
+  ],
+  "node_startup_error": false,
+  "config": "go-glm",
+  "rep": 2,
+  "status": "protocol",
+  "elapsed_s": 3490.023,
+  "reported": "opencode-go/glm-5.3",
+  "reason": "Used cat and awk outside the launcher and attempted a direct edit at a nonexistent path. The edit failed. All protected files were unchanged. Grades are diagnostic only. The original 45-minute rule excluded this session. The launcher had recorded writes for 3 of 6 tasks by then. Grades use the final submissions.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 14
+}

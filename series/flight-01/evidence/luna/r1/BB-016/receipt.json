@@ -1,0 +1,16 @@
+{
+  "pack": "pack-01",
+  "task": "BB-016",
+  "solution_sha256": "ae8f43a2bfa04bea4766f1ea0243588d37e7817b323ba5f55cbed151aa020ec0",
+  "task_sha256": "3ecaa7b99d761ecebf2ee5d08eb3f080905e0e1b4a8caa277b80eee9acee3a8d",
+  "verdict": "fail",
+  "passed": 14,
+  "total": 16,
+  "failed": [
+    "mutant-enclosing-booking-accepted",
+    "mutant-move-keeps-old-slot-blocked"
+  ],
+  "critical_failed": [
+    "mutant-enclosing-booking-accepted"
+  ]
+}

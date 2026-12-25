@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agent Profiles — Coding Agent Battles</title>
+  <title>Agents, June 2026 archive — Coding Agent Battles</title>
   <meta name="description" content="Detailed comparisons of agent performance across all scenarios." />
-  <link rel="stylesheet" href="./styles.css?v=20260622-cleanreview-fixes" />
+  <link rel="stylesheet" href="./styles.css?v=20261225-archive" />
   <script src="./vendor/d3.v7.min.js"></script>
 </head>
-<body data-page="agents">
+<body class="archive-page" data-page="agents">
 
   <!-- ══ NAV ══════════════════════════════════════════════════════════════ -->
   <header class="site-header">
@@ -18,16 +18,20 @@
         <span class="brand-name">Coding Agent Battles</span>
       </a>
       <ul class="nav-links" role="list">
-        <li><a href="./">Home</a></li>
-        <li><a href="./agents.html" class="active">Agents</a></li>
-        <li><a href="./#method">Method</a></li>
+        <li><a href="./">New logbook</a></li>
+        <li><a href="./archive.html">June 2026 archive</a></li>
+        <li><a href="./agents.html" class="active" aria-current="page">Agents</a></li>
+        <li><a href="./archive.html#method">Method</a></li>
         <li><a href="https://github.com/forcewake/coding-agent-battles" class="nav-gh" target="_blank" rel="noopener">GitHub ↗</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span><span></span>
-      </button>
     </nav>
   </header>
+  <aside class="archive-banner" aria-label="Archive notice">
+    <div class="archive-banner-inner">
+      <p><strong>June 2026 archive.</strong> Results from 22 June 2026, kept as published. One published result per pairing. BB-001 and BB-003 show reruns.</p>
+      <p class="archive-banner-links"><a href="./archive.html#audit">What the audit found</a><a href="./">← Back to the new logbook</a></p>
+    </div>
+  </aside>
 
   <main>
     <!-- ══ AGENTS OVERVIEW ═════════════════════════════════════════════════ -->
@@ -38,7 +42,7 @@
           <h2 class="section-title">Five agents are 12/12. agy is 10/12.</h2>
         </div>
         <p class="section-desc">
-          Aggregate across all scenarios. Pass rate, speed, execution discipline, token burn, and cost coverage are reported separately.
+          Aggregate across all scenarios. The execution score is a speed index: 90 for a pass or 20 for a fail, plus up to 10 points for speed. Costs are as published, with the Codex correction beside them. agy has no token or cost data.
         </p>
       </div>
       
@@ -52,11 +56,11 @@
       <div class="section-header">
         <div>
           <p class="label-overline">Comparative View</p>
-          <h2 class="section-title">Latency vs. Process Score</h2>
+          <h2 class="section-title">Latency vs. speed index</h2>
         </div>
       </div>
       <div class="chart-card">
-        <div id="latencyProcessChart" role="img" aria-label="Scatter plot of average wall clock vs average execution score"></div>
+        <div id="latencyProcessChart" role="img" aria-label="Scatter plot of average wall clock vs average execution score, a speed index"></div>
       </div>
     </section>
 
@@ -67,6 +71,6 @@
     <a href="https://github.com/forcewake/coding-agent-battles" target="_blank" rel="noopener">forcewake/coding-agent-battles ↗</a>
   </footer>
 
-  <script src="./app.js?v=20260622-cleanreview-fixes" type="module"></script>
+  <script src="./app.js?v=20261225-archive" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "empty-page",
+    "critical": false,
+    "input": [],
+    "expected": []
+  },
+  {
+    "id": "distinct-headings-normalized",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"Set up","preserveCase":false},
+      {"type":"heading","text":"  API: keys, tokens! ","preserveCase":false},
+      {"type":"heading","text":"FAQ","preserveCase":false},
+      {"type":"heading","text":"2026 roadmap","preserveCase":false}
+    ],
+    "expected": ["set-up", "api-keys-tokens", "faq", "2026-roadmap"]
+  },
+  {
+    "id": "plain-repeats",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"Example","preserveCase":false},
+      {"type":"heading","text":"Usage","preserveCase":false},
+      {"type":"heading","text":"Example","preserveCase":false},
+      {"type":"heading","text":"Example","preserveCase":false}
+    ],
+    "expected": ["example", "usage", "example-2", "example-3"]
+  },
+  {
+    "id": "generated-then-literal",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo 2","preserveCase":false}
+    ],
+    "expected": ["foo", "foo-2", "foo-2-2"]
+  },
+  {
+    "id": "literal-then-generated",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo 2","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false}
+    ],
+    "expected": ["foo", "foo-2", "foo-3"]
+  },
+  {
+    "id": "skip-several-taken-suffixes",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Bar","preserveCase":false},
+      {"type":"heading","text":"Bar 2","preserveCase":false},
+      {"type":"heading","text":"Bar 3","preserveCase":false},
+      {"type":"heading","text":"Bar","preserveCase":false}
+    ],
+    "expected": ["bar", "bar-2", "bar-3", "bar-4"]
+  },
+  {
+    "id": "case-insensitive-collision",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Baz","preserveCase":false},
+      {"type":"heading","text":"BAZ 2","preserveCase":true},
+      {"type":"heading","text":"Baz","preserveCase":false}
+    ],
+    "expected": ["baz", "BAZ-2", "baz-3"]
+  },
+  {
+    "id": "literal-before-its-base",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Step 2","preserveCase":false},
+      {"type":"heading","text":"Step","preserveCase":false},
+      {"type":"heading","text":"Step","preserveCase":false}
+    ],
+    "expected": ["step-2", "step", "step-3"]
+  },
+  {
+    "id": "fill-gap-before-later-literal",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Step","preserveCase":false},
+      {"type":"heading","text":"Step 3","preserveCase":false},
+      {"type":"heading","text":"Step","preserveCase":false},
+      {"type":"heading","text":"Step","preserveCase":false}
+    ],
+    "expected": ["step", "step-3", "step-2", "step-4"]
+  },
+  {
+    "id": "collision-inside-suffixed-family",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo 2","preserveCase":false},
+      {"type":"heading","text":"Foo 2","preserveCase":false},
+      {"type":"heading","text":"Foo 2 2","preserveCase":false}
+    ],
+    "expected": ["foo", "foo-2", "foo-2-2", "foo-2-3", "foo-2-2-2"]
+  },
+  {
+    "id": "interleaved-families",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Get","preserveCase":false},
+      {"type":"heading","text":"Put","preserveCase":false},
+      {"type":"heading","text":"Get","preserveCase":false},
+      {"type":"heading","text":"Put 2","preserveCase":false},
+      {"type":"heading","text":"Put","preserveCase":false},
+      {"type":"heading","text":"Get 2","preserveCase":false}
+    ],
+    "expected": ["get", "put", "get-2", "put-2", "put-3", "get-2-2"]
+  },
+  {
+    "id": "reset-releases-every-anchor",
+    "critical": true,
+    "input": [
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"reset"},
+      {"type":"heading","text":"Foo 2","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false}
+    ],
+    "expected": ["foo", "foo-2", "foo-2", "foo", "foo-3"]
+  },
+  {
+    "id": "empty-slugs-are-not-numbered",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"","preserveCase":false},
+      {"type":"heading","text":"!!!","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false},
+      {"type":"heading","text":" - ","preserveCase":false},
+      {"type":"heading","text":"Foo","preserveCase":false}
+    ],
+    "expected": ["", "", "foo", "", "foo-2"]
+  },
+  {
+    "id": "repeat-keeps-its-own-case",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"API","preserveCase":true},
+      {"type":"heading","text":"api","preserveCase":false},
+      {"type":"heading","text":"Api","preserveCase":true}
+    ],
+    "expected": ["API", "api-2", "Api-3"]
+  },
+  {
+    "id": "object-property-names",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"constructor","preserveCase":false},
+      {"type":"heading","text":"constructor","preserveCase":false},
+      {"type":"heading","text":"__proto__","preserveCase":false},
+      {"type":"heading","text":"__proto__","preserveCase":false},
+      {"type":"heading","text":"toString","preserveCase":false}
+    ],
+    "expected": ["constructor", "constructor-2", "proto", "proto-2", "tostring"]
+  },
+  {
+    "id": "leading-zero-is-distinct",
+    "critical": false,
+    "input": [
+      {"type":"heading","text":"v","preserveCase":false},
+      {"type":"heading","text":"v 02","preserveCase":false},
+      {"type":"heading","text":"v","preserveCase":false}
+    ],
+    "expected": ["v", "v-02", "v-2"]
+  }
+]

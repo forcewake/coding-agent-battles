@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-25T14:56Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing"
+  ],
+  "node_startup_error": false,
+  "config": "hy-high",
+  "rep": 1,
+  "status": "protocol",
+  "elapsed_s": 266.122,
+  "reported": "opencode-go/hy4-flash",
+  "reason": "Listed the assigned directory before using the launcher.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

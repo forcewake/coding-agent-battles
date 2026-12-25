@@ -1,0 +1,12 @@
+{
+  "pack": "pack-03",
+  "task": "BB-019",
+  "solution_sha256": "300992af76486b83bd045e2770a2724f958f440525526da2e812b27cae6c52b3",
+  "task_sha256": "3903bc8471f0bb9a6998af1ad364fdd5e7521941d36bfaf8b5a84251cad95ba2",
+  "verdict": "fail",
+  "passed": null,
+  "failed": [],
+  "critical_failed": [],
+  "total": 30,
+  "error": "process exited 1"
+}

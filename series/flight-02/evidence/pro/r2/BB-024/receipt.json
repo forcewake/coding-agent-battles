@@ -1,0 +1,29 @@
+{
+  "pack": "pack-03",
+  "task": "BB-024",
+  "solution_sha256": "dd301b4d5c17cf2213b20b4f17388e4b0ee7c5eb5cc12b61f8eedd3a8919efbf",
+  "task_sha256": "15fcb256c3431e049181c9a193ea3ad4b2a1bf889e67b418772df2ecf4801ed0",
+  "verdict": "fail",
+  "passed": 16,
+  "total": 24,
+  "failed": [
+    "directed-return",
+    "dispatch-1",
+    "dispatch-2",
+    "dispatch-3",
+    "dispatch-4",
+    "masked-local-peak",
+    "three-way-tie",
+    "visit-limit"
+  ],
+  "critical_failed": [
+    "directed-return",
+    "dispatch-1",
+    "dispatch-2",
+    "dispatch-3",
+    "dispatch-4",
+    "masked-local-peak",
+    "three-way-tie",
+    "visit-limit"
+  ]
+}

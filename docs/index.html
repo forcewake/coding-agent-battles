@@ -1,172 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Coding Agent Battles — Benchmark Briefing</title>
-  <meta name="description" content="Evidence-first coding-agent benchmark results." />
-  <link rel="stylesheet" href="./styles.css?v=20260622-cleanreview-fixes" />
-  <script src="./vendor/d3.v7.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare coding agents task by task. Inspect failed checks, token counts, costs and repairs. Download the run records.">
+  <title>Coding Agent Battles · Benchmark logbook</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="logbook.css">
+  <style>
+    header nav {flex-wrap:wrap;row-gap:7px}
+    .pilot-link {display:flex;align-items:center;gap:14px;padding:12px 16px;margin-top:22px;border-radius:10px;
+      background:#e9f4ed;border:1px solid #c7e1d0;text-decoration:none;color:#194630;font-size:14px}
+    .pilot-link strong {letter-spacing:-.02em;font-size:16px}
+    .pilot-link b {margin-left:auto;white-space:nowrap;font-size:15px}
+    .pilot-link:hover b {text-decoration:underline}
+    .pilot-link + .intro {margin-top:24px}
+    @media (max-width:760px) {
+      .pilot-link {margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:9px 12px}
+      .pilot-link span {grid-row:2;grid-column:span 2;font-size:13px}
+      .pilot-link b {font-size:13px}
+      header nav {column-gap:13px}
+    }
+    @media (max-width:380px) {header nav {column-gap:9px;font-size:12px}}
+  </style>
+  <script defer src="rounds/data.js"></script>
+  <script defer src="logbook.js"></script>
 </head>
-<body data-page="home">
-
-  <!-- ══ NAV ══════════════════════════════════════════════════════════════ -->
-  <header class="site-header">
-    <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="./" aria-label="Coding Agent Battles home">
-        <span class="brand-badge">CAB</span>
-        <span class="brand-name">Coding Agent Battles</span>
-      </a>
-      <ul class="nav-links" role="list">
-        <li><a href="./" class="active">Home</a></li>
-        <li><a href="./agents.html">Agents</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="https://github.com/forcewake/coding-agent-battles" class="nav-gh" target="_blank" rel="noopener">GitHub ↗</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./index.html"><img src="mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
+      <nav aria-label="Site">
+        <a href="pilot/index.html">Pilot</a>
+        <a href="pack/index.html">Run a task</a>
+        <a href="archive.html">June archive</a>
+        <a href="https://github.com/forcewake/coding-agent-battles/blob/main/METHODOLOGY.md">Method</a>
+        <a href="https://github.com/forcewake/coding-agent-battles">GitHub ↗</a>
+      </nav>
+    </div>
   </header>
-
-  <!-- ══ ABOVE THE FOLD ════════════════════════════════════════════════════ -->
-  <section class="atf-shell" id="decision">
-    <div class="atf-left">
-      <p class="label-overline" id="atf-dateline">Loading…</p>
-      <h1 class="atf-headline">Six agents.<br>Twelve scenarios.<br>Verified runs.</h1>
-      <p class="atf-body">
-        An evidence-first coding-agent benchmark. Pass/fail, wall-clock, diffs, and verifier outputs are backed by committed artifacts;
-        token/cost figures are normalized public estimates with provenance caveats documented in the audit pack.
-      </p>
-      <div class="atf-ctas">
-        <a class="btn-primary" href="#scenarios">Explore scenarios</a>
-        <a class="btn-ghost" href="./agents.html">Compare agents</a>
+  <main class="wrap">
+    <a class="pilot-link" href="hard/index.html">
+      <strong>Flight 02 · Harder tasks</strong>
+      <span>Compare 21 configurations across six new tasks, from offline edits to route planning.</span>
+      <b>Open results →</b>
+    </a>
+    <a class="pilot-link" href="pilot/index.html">
+      <strong>Flight 01 · Repeatability</strong>
+      <span>21 configurations, six tasks, three runs each. Inspect 366 submissions and replay their grades.</span>
+      <b>Open pilot →</b>
+    </a>
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Benchmark logbook <span>/</span> Dec 2026</div>
+        <h1>Head to head</h1>
+      </div>
+      <div id="rounds" class="switch" role="group" aria-label="Task set"></div>
+    </div>
+    <noscript>Choose a data file to inspect the attempts without JavaScript.
+      <a href="rounds/field-14/attempts.csv">Field tasks CSV</a> · <a href="rounds/browser-3/attempts.csv">Browser lab CSV</a>
+    </noscript>
+    <div class="scope"><div id="summary" aria-live="polite"></div>
+      <label id="scope"><input type="checkbox" id="machine"> Automated tasks only</label>
+    </div>
+    <div class="compare">
+      <div class="card a">
+        <div class="lane"><span class="letter">A</span><select id="a" aria-label="Configuration A"></select></div>
+        <div id="a-summary"></div>
+      </div>
+      <button id="swap" aria-label="Swap configurations" title="Swap configurations">⇄</button>
+      <div class="card b">
+        <div class="lane"><span class="letter">B</span><select id="b" aria-label="Configuration B"></select></div>
+        <div id="b-summary"></div>
       </div>
     </div>
-    <div class="atf-right">
-      <div class="verdict-card">
-        <p class="label-overline">Corpus status</p>
-        <div class="verdict-headline" id="verdict-score">—</div>
-        <p class="verdict-sub" id="verdict-sub">Loading…</p>
-        <div class="verdict-stats" id="verdict-stats">
-          <!-- filled by JS -->
+    <div id="paired"></div>
+    <details class="all" id="all">
+      <summary>All configurations <span id="count"></span></summary>
+      <div class="scroll"><table id="overview"></table></div>
+    </details>
+    <section id="results" aria-labelledby="breakdown">
+      <div class="sectionhead">
+        <h2 id="breakdown">Task results</h2>
+        <div class="controls">
+          <select aria-label="Show tasks" id="filter">
+            <option value="all">All tasks</option><option value="different">Different checks</option>
+            <option value="critical">Critical misses</option><option value="clean">Both clean</option>
+          </select>
+          <select aria-label="Measurement" id="metric">
+            <option value="checks">Checks passed</option><option value="critical">Critical passed</option>
+            <option value="usd">Estimated cost</option><option value="ms">Duration</option><option value="calls">Model calls</option>
+          </select>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ══ KPI STRIP ═════════════════════════════════════════════════════════ -->
-  <section class="kpi-strip" aria-label="Headline metrics">
-    <div class="kpi-shell">
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpi-scenarios">—</span>
-        <span class="kpi-label">Scenarios</span>
-        <span class="kpi-sub">committed benchmark cases</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpi-runs">—</span>
-        <span class="kpi-label">Agent runs</span>
-        <span class="kpi-sub">six-agent matrix</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpi-pass">—</span>
-        <span class="kpi-label">Pass rate</span>
-        <span class="kpi-sub">Hermes-verified</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpi-cost">—</span>
-        <span class="kpi-label">Total public cost</span>
-        <span class="kpi-sub">normalized estimate · configured model prices</span>
-      </div>
-    </div>
-  </section>
-
-  <main>
-
-    <!-- ══ SCENARIOS OVERVIEW ══════════════════════════════════════════════ -->
-    <section class="content-section" id="scenarios">
-      <div class="section-header">
-        <div>
-          <p class="label-overline">Benchmark scenarios</p>
-          <h2 class="section-title">Agent × Scenario results</h2>
-        </div>
-        <p class="section-desc">
-          All six agents attempted every scenario in isolated workspaces. Pass/fail is binary and Hermes-verified; outcome and efficiency compare scaffold+model configurations, not scaffold-only performance.
-        </p>
-      </div>
-
-      <div id="scenario-cards" class="scenario-cards-grid">
-        <!-- filled by JS -->
-      </div>
+      <div id="hint"></div>
+      <div id="rows"></div>
     </section>
-
-    <!-- ══ PARETO ════════════════════════════════════════════════════════════ -->
-    <section class="content-section" id="decision-lens">
-      <div class="section-header">
-        <div>
-          <p class="label-overline">Decision lens</p>
-          <h2 class="section-title">Cost vs. process quality frontier</h2>
-        </div>
-        <p class="section-desc">
-          Lower cost and higher execution score is better. Agents without cost telemetry appear at the right edge at their actual execution score.
-        </p>
-      </div>
-      <div class="chart-card">
-        <div id="paretoChart" role="img" aria-label="Scatter plot of average cost versus average execution score"></div>
-      </div>
+    <section id="repairs" hidden></section>
+    <section id="evidence" tabindex="-1">
+      <h2>Read the evidence</h2>
+      <div id="about"></div>
+      <div class="downloads" id="downloads"></div>
     </section>
-
-    <!-- ══ METHOD ════════════════════════════════════════════════════════════ -->
-    <section class="content-section" id="method">
-      <div class="section-header">
-        <div>
-          <p class="label-overline">Methodology &amp; interpretation</p>
-          <h2 class="section-title">How to read these results</h2>
-        </div>
-      </div>
-
-      <div class="method-grid">
-        <article class="method-card accent">
-          <h3 class="method-card-title">From calibration to a 12-scenario corpus.</h3>
-          <p>The corpus now spans calibration bugs, text processing, backend/API fixes, UI logic, migrations, monorepo upgrades, observability, document extraction, greenfield product work, and external-helper leverage.</p>
-        </article>
-        <article class="method-card">
-          <h3 class="method-card-title">What changed</h3>
-          <ul class="check-list">
-            <li>Added the remaining BB-002 and BB-004–BB-012 tasks and fixtures.</li>
-            <li>Ran all six agents in isolated workspaces.</li>
-            <li>Verified pytest and JSON CLI smoke independently.</li>
-            <li>Promoted Pages to a multi-scenario benchmark briefing with per-scenario detail pages.</li>
-          </ul>
-        </article>
-        <article class="method-card">
-          <h3 class="method-card-title">Known gaps</h3>
-          <ul class="dash-list">
-            <li>ccusage is the preferred collector; direct extraction is fallback only when run attribution is missing.</li>
-            <li>agy has no reliable token export — Antigravity transcripts are not Gemini CLI ccusage logs.</li>
-            <li>More scenarios needed before claiming broad capability rankings.</li>
-            <li>Vendor-reported cost ≠ normalized public-price estimates.</li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- ccusage methodology accordion -->
-      <details class="evidence-details" id="ccusage-detail">
-        <summary class="evidence-summary">ccusage methodology &amp; pricing basis</summary>
-        <div class="method-body" id="method-body">
-          <!-- filled by JS -->
-        </div>
-      </details>
-    </section>
-
   </main>
-
-  <!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
-  <footer class="site-footer">
-    <span>Built from committed benchmark artifacts.</span>
-    <a href="https://github.com/forcewake/coding-agent-battles" target="_blank" rel="noopener">forcewake/coding-agent-battles ↗</a>
+  <footer class="wrap">
+    <a href="archive.html">June 2026 archive</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/blob/main/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/forcewake/coding-agent-battles/issues/new?template=result-correction.yml">Dispute a result ↗</a>
   </footer>
-
-  <script src="./app.js?v=20260622-cleanreview-fixes" type="module"></script>
 </body>
 </html>

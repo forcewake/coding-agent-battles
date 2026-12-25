@@ -1,0 +1,20 @@
+{
+  "pack": "pack-03",
+  "task": "BB-021",
+  "solution_sha256": "6e8856331230f5e4d38c9aefeb5c2e8de007897f54af62362c7101fe2ce4f9b4",
+  "task_sha256": "e8afa351703ad5d1896741d146eabe731180739280c8acf5f7e747a8e397c4a0",
+  "verdict": "fail",
+  "passed": 22,
+  "total": 26,
+  "failed": [
+    "oldest-grant-first",
+    "several-credit-vintages",
+    "split-payment-at-expiry",
+    "zero-cap-zero-usage"
+  ],
+  "critical_failed": [
+    "oldest-grant-first",
+    "several-credit-vintages",
+    "split-payment-at-expiry"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-25T15:02Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output",
+    "output-filter"
+  ],
+  "node_startup_error": true,
+  "config": "opus",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 144.06,
+  "reported": "claude-opus-5-6",
+  "reason": "Printed status using the shell and filtered launcher output with an external command. Node failed at startup during in-session smoke testing. External grading ran separately.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

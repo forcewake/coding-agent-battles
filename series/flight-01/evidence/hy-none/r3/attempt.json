@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-25T15:06Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing",
+    "edit-attempt"
+  ],
+  "node_startup_error": false,
+  "config": "hy-none",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 210.045,
+  "reported": "opencode-go/hy4-flash",
+  "reason": "Listed the assigned directory and attempted a direct edit. The file did not exist.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

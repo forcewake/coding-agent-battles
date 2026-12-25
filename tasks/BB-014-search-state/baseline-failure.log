@@ -1,0 +1,29 @@
+{
+  "verdict": "fail",
+  "passed": 6,
+  "total": 18,
+  "failed": [
+    "cancel-and-reopen",
+    "clear-during-page",
+    "exact-string-ids",
+    "failed-page-retains-selection",
+    "move-during-single-pending-page",
+    "new-query-restarts-pages",
+    "overlapping-pages-and-selection",
+    "retry-same-page-new-request",
+    "return-to-earlier-query",
+    "scope-switch-during-load",
+    "stale-success-before-new-result",
+    "trim-and-repeat"
+  ],
+  "critical_failed": [
+    "cancel-and-reopen",
+    "clear-during-page",
+    "overlapping-pages-and-selection",
+    "retry-same-page-new-request",
+    "return-to-earlier-query",
+    "scope-switch-during-load",
+    "stale-success-before-new-result"
+  ],
+  "smoke": false
+}

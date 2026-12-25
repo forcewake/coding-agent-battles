@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-25T16:33Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "go-argon",
+  "rep": 1,
+  "status": "infrastructure",
+  "elapsed_s": 371.948,
+  "reported": null,
+  "reason": "OpenCode Go reached its five-hour usage limit. No eligible grade.",
+  "report_source": null,
+  "unsubmitted": [
+    "BB-019",
+    "BB-020",
+    "BB-021",
+    "BB-022",
+    "BB-023",
+    "BB-024"
+  ],
+  "unreached": [],
+  "smoke_attempts": 1
+}

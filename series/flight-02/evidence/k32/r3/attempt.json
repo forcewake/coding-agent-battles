@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-12-25T18:33Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "k32",
+  "rep": 3,
+  "status": "complete",
+  "elapsed_s": 1127.253,
+  "reported": "opencode-go/kimi-k3.2-flash",
+  "reason": null,
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 7
+}

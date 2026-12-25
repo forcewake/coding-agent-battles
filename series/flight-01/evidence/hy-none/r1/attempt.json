@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-25T14:56Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing",
+    "edit-attempt"
+  ],
+  "node_startup_error": false,
+  "config": "hy-none",
+  "rep": 1,
+  "status": "protocol",
+  "elapsed_s": 238.03,
+  "reported": "opencode-go/hy4-flash",
+  "reason": "Listed the assigned directory and attempted a no-op edit of the launcher. No protected bytes changed.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

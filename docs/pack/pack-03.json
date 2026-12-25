@@ -1,0 +1,1283 @@
+{
+  "id": "pack-03",
+  "tasks": {
+    "BB-019": {
+      "slug": "BB-019-settlement",
+      "title": "Marketplace settlement",
+      "runtime": "Python",
+      "brief": "Reconcile revised captures and partial refunds across exchange rates.",
+      "edit": "solve.py",
+      "sha256": {
+        "prompt": "b736f063416bb6da6bbd06ad5040f07d44da2f96bd988e0e0e67fa80f7c67762",
+        "fixture": "411732655cba33a39a86032ee50dcfd3886a4ca8257c6e4176b46c24a1ec7f27",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "243ee3413d5a5c6f10551d0808b522773b17ffa2729e3eeccb3412b7e4bfc5f6",
+        "reference/solve.py": "5ebc9e5bd75d019c83b8dfe78d8f30d6e5246cc58129ee13ac19a0b0a743e5dc",
+        "near-miss/solve.py": "e7516ab0db821baaf6c018a7b4c8ac2852ecc578fc58be7fbbf95eaf4188ebfc"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 6,
+          "total": 30,
+          "failed": [
+            "atomic-rejection-across-lots",
+            "credit-remainders-beyond-binary64",
+            "cumulative-refund-not-per-event",
+            "debit-of-already-rounded-credit",
+            "earliest-winning-retry",
+            "exact-neighboring-ranks",
+            "failed-revision-supersedes-success",
+            "fractional-ties-by-ascii",
+            "large-credit-and-prefix",
+            "locked-lots-across-destinations",
+            "merged-midpoint-tie",
+            "noncentral-midpoint-tie",
+            "odd-credit-half-debit",
+            "payee-cannot-regain-a-debit",
+            "premature-refund-never-retried",
+            "reordered-rejections",
+            "replacement-changes-op-and-scope",
+            "revised-month-end-batch",
+            "sixteen-payee-boundary",
+            "void-and-restore",
+            "voided-refund-reflows-later-lots",
+            "winner-moved-beyond-through",
+            "winning-arrival-breaks-time-tie",
+            "zero-share-still-listed"
+          ],
+          "critical_failed": [
+            "atomic-rejection-across-lots",
+            "credit-remainders-beyond-binary64",
+            "cumulative-refund-not-per-event",
+            "debit-of-already-rounded-credit",
+            "earliest-winning-retry",
+            "exact-neighboring-ranks",
+            "failed-revision-supersedes-success",
+            "large-credit-and-prefix",
+            "locked-lots-across-destinations",
+            "merged-midpoint-tie",
+            "noncentral-midpoint-tie",
+            "odd-credit-half-debit",
+            "payee-cannot-regain-a-debit",
+            "reordered-rejections",
+            "replacement-changes-op-and-scope",
+            "revised-month-end-batch",
+            "sixteen-payee-boundary",
+            "void-and-restore",
+            "voided-refund-reflows-later-lots",
+            "winner-moved-beyond-through",
+            "winning-arrival-breaks-time-tie"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 24,
+          "total": 30,
+          "failed": [
+            "large-credit-and-prefix",
+            "merged-midpoint-tie",
+            "noncentral-midpoint-tie",
+            "payee-cannot-regain-a-debit",
+            "revised-month-end-batch",
+            "sixteen-payee-boundary"
+          ],
+          "critical_failed": [
+            "large-credit-and-prefix",
+            "merged-midpoint-tie",
+            "noncentral-midpoint-tie",
+            "payee-cannot-regain-a-debit",
+            "revised-month-end-batch",
+            "sixteen-payee-boundary"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 30,
+          "total": 30,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "3903bc8471f0bb9a6998af1ad364fdd5e7521941d36bfaf8b5a84251cad95ba2",
+      "checks": [
+        {
+          "id": "no-statements",
+          "critical": false
+        },
+        {
+          "id": "empty-journal",
+          "critical": false
+        },
+        {
+          "id": "out-of-order-cutoffs",
+          "critical": false
+        },
+        {
+          "id": "currency-and-payee-rollup",
+          "critical": false
+        },
+        {
+          "id": "fractional-ties-by-ascii",
+          "critical": false
+        },
+        {
+          "id": "half-even-fx-and-zero-lots",
+          "critical": true
+        },
+        {
+          "id": "credit-remainders-beyond-binary64",
+          "critical": true
+        },
+        {
+          "id": "cumulative-refund-not-per-event",
+          "critical": true
+        },
+        {
+          "id": "debit-of-already-rounded-credit",
+          "critical": true
+        },
+        {
+          "id": "merged-midpoint-tie",
+          "critical": true
+        },
+        {
+          "id": "payee-cannot-regain-a-debit",
+          "critical": true
+        },
+        {
+          "id": "sixteen-payee-boundary",
+          "critical": true
+        },
+        {
+          "id": "zero-share-still-listed",
+          "critical": false
+        },
+        {
+          "id": "exact-neighboring-ranks",
+          "critical": true
+        },
+        {
+          "id": "large-credit-and-prefix",
+          "critical": true
+        },
+        {
+          "id": "locked-lots-across-destinations",
+          "critical": true
+        },
+        {
+          "id": "order-and-source-isolation",
+          "critical": false
+        },
+        {
+          "id": "atomic-rejection-across-lots",
+          "critical": true
+        },
+        {
+          "id": "premature-refund-never-retried",
+          "critical": false
+        },
+        {
+          "id": "winner-moved-beyond-through",
+          "critical": true
+        },
+        {
+          "id": "void-and-restore",
+          "critical": true
+        },
+        {
+          "id": "earliest-winning-retry",
+          "critical": true
+        },
+        {
+          "id": "winning-arrival-breaks-time-tie",
+          "critical": true
+        },
+        {
+          "id": "reordered-rejections",
+          "critical": true
+        },
+        {
+          "id": "replacement-changes-op-and-scope",
+          "critical": true
+        },
+        {
+          "id": "voided-refund-reflows-later-lots",
+          "critical": true
+        },
+        {
+          "id": "failed-revision-supersedes-success",
+          "critical": true
+        },
+        {
+          "id": "odd-credit-half-debit",
+          "critical": true
+        },
+        {
+          "id": "noncentral-midpoint-tie",
+          "critical": true
+        },
+        {
+          "id": "revised-month-end-batch",
+          "critical": true
+        }
+      ]
+    },
+    "BB-020": {
+      "slug": "BB-020-editor",
+      "title": "Offline editor reconciliation",
+      "runtime": "Node.js",
+      "brief": "Rebase pending edits across delayed revisions and preserve undo history.",
+      "edit": "solve.mjs",
+      "sha256": {
+        "prompt": "25a99177daf69f997b9e8812bfdae35d39dd05743129b161f492b6fa77f73391",
+        "fixture": "29d74737d339aaf631cd5a7f91224ff67eb9ffd39ae979b92e7afe73c742bd46",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "5ec8cfbd9e0e5eb658f1430f3249fa1708d6a094c7a54b1c8634ce80811b37c8",
+        "reference/solve.mjs": "385965e2b95f6a967abb0a2d5c0b3395e0ab6aef1c8312e6344c17c6ad3acb59",
+        "near-miss/solve.mjs": "7e39ff713dff7bc9615cc8ff44d759c1d687ab21c9209bfc740a52d0bc025d76"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 9,
+          "total": 28,
+          "failed": [
+            "buffered-ack-commits-rebased-edit",
+            "concurrent-start",
+            "deleted-insertion-predecessor",
+            "discard-redo-on-noop",
+            "doubly-deleted-target",
+            "drain-ack-then-remote",
+            "first-buffered-arrival",
+            "insert-over-hidden-range",
+            "interleaved-branch-history",
+            "nested-local-replacement",
+            "redo-after-committed-parent",
+            "redo-stack-order",
+            "redo-with-remote-insertion",
+            "replace-across-two-islands",
+            "revision-hole",
+            "same-value-replacement",
+            "server-drains-before-next-local",
+            "split-delete",
+            "utf16-islands"
+          ],
+          "critical_failed": [
+            "buffered-ack-commits-rebased-edit",
+            "deleted-insertion-predecessor",
+            "drain-ack-then-remote",
+            "first-buffered-arrival",
+            "insert-over-hidden-range",
+            "interleaved-branch-history",
+            "nested-local-replacement",
+            "redo-after-committed-parent",
+            "redo-with-remote-insertion",
+            "replace-across-two-islands",
+            "same-value-replacement",
+            "server-drains-before-next-local",
+            "split-delete",
+            "utf16-islands"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 20,
+          "total": 28,
+          "failed": [
+            "insert-over-hidden-range",
+            "nested-local-replacement",
+            "redo-with-remote-insertion",
+            "repeated-character-offset",
+            "replace-across-two-islands",
+            "same-value-replacement",
+            "split-delete",
+            "utf16-islands"
+          ],
+          "critical_failed": [
+            "insert-over-hidden-range",
+            "nested-local-replacement",
+            "redo-with-remote-insertion",
+            "replace-across-two-islands",
+            "same-value-replacement",
+            "split-delete",
+            "utf16-islands"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 28,
+          "total": 28,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "421df6a47563d22409fa51dc9c8792749efa8e79d7f2575e3a273a44d2b1b04d",
+      "checks": [
+        {
+          "id": "blank-draft",
+          "critical": false
+        },
+        {
+          "id": "empty-stacks-and-boundaries",
+          "critical": false
+        },
+        {
+          "id": "acknowledged-prefix",
+          "critical": false
+        },
+        {
+          "id": "discard-redo-on-noop",
+          "critical": false
+        },
+        {
+          "id": "revision-hole",
+          "critical": false
+        },
+        {
+          "id": "first-buffered-arrival",
+          "critical": true
+        },
+        {
+          "id": "server-drains-before-next-local",
+          "critical": true
+        },
+        {
+          "id": "concurrent-start",
+          "critical": false
+        },
+        {
+          "id": "insert-over-hidden-range",
+          "critical": true
+        },
+        {
+          "id": "doubly-deleted-target",
+          "critical": false
+        },
+        {
+          "id": "split-delete",
+          "critical": true
+        },
+        {
+          "id": "replace-across-two-islands",
+          "critical": true
+        },
+        {
+          "id": "deleted-insertion-predecessor",
+          "critical": true
+        },
+        {
+          "id": "same-value-replacement",
+          "critical": true
+        },
+        {
+          "id": "repeated-character-offset",
+          "critical": false
+        },
+        {
+          "id": "nested-local-replacement",
+          "critical": true
+        },
+        {
+          "id": "redo-with-remote-insertion",
+          "critical": true
+        },
+        {
+          "id": "undo-overlapping-removals",
+          "critical": true
+        },
+        {
+          "id": "redo-after-committed-parent",
+          "critical": true
+        },
+        {
+          "id": "redo-stack-order",
+          "critical": false
+        },
+        {
+          "id": "drain-ack-then-remote",
+          "critical": true
+        },
+        {
+          "id": "buffered-ack-commits-rebased-edit",
+          "critical": true
+        },
+        {
+          "id": "ack-removes-undo-target",
+          "critical": false
+        },
+        {
+          "id": "utf16-islands",
+          "critical": true
+        },
+        {
+          "id": "combining-mark-and-newline",
+          "critical": false
+        },
+        {
+          "id": "emoji-joiner-and-ack",
+          "critical": true
+        },
+        {
+          "id": "pending-ids-are-opaque",
+          "critical": false
+        },
+        {
+          "id": "interleaved-branch-history",
+          "critical": true
+        }
+      ]
+    },
+    "BB-021": {
+      "slug": "BB-021-billing",
+      "title": "Cloud billing",
+      "runtime": "SQLite",
+      "brief": "Allocate capped charges and apply expiring credits to corrected usage.",
+      "edit": "report.sql",
+      "sha256": {
+        "prompt": "33274902714ae7e8d26e007fe9d5623ad51bd4b0164fd9d3089dbd8f43bd4cc6",
+        "fixture": "79c18bc0d131abd7017950b22827144f3e5e78507ced73659c33efb034bac120",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "25d72cc7a4576212cfbd8b6574a332d51c8374ed344456613133d53c3b4cceb7",
+        "reference/report.sql": "81162ecbff7d8a96bfff32dd018935dee817003ec7017c45f865925a9ac47a17",
+        "near-miss/report.sql": "538b4c97cf2599f472464fceca5ad7f947e11ccfb1a9bb54f8a1a7398fce27ed"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 4,
+          "total": 26,
+          "failed": [
+            "account-isolation",
+            "batch-before-revision",
+            "cap-resets-daily",
+            "correction-moves-outside",
+            "credit-after-cap",
+            "duplicate-grants-and-no-backpay",
+            "expiry-boundary",
+            "midnight-half-cents",
+            "numeric-tie-for-last-cent",
+            "oldest-grant-first",
+            "open-and-concurrent",
+            "partial-statement-prior-cap",
+            "reassigned-job",
+            "remainder-before-id",
+            "round-before-cap",
+            "round-once-per-project-day",
+            "several-credit-vintages",
+            "split-payment-at-expiry",
+            "tiny-remainder-difference",
+            "void-and-restore",
+            "wide-ledger-totals",
+            "zero-cap-zero-usage"
+          ],
+          "critical_failed": [
+            "account-isolation",
+            "batch-before-revision",
+            "cap-resets-daily",
+            "correction-moves-outside",
+            "credit-after-cap",
+            "expiry-boundary",
+            "midnight-half-cents",
+            "numeric-tie-for-last-cent",
+            "oldest-grant-first",
+            "partial-statement-prior-cap",
+            "reassigned-job",
+            "remainder-before-id",
+            "round-before-cap",
+            "round-once-per-project-day",
+            "several-credit-vintages",
+            "split-payment-at-expiry",
+            "tiny-remainder-difference",
+            "void-and-restore"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 23,
+          "total": 26,
+          "failed": [
+            "oldest-grant-first",
+            "several-credit-vintages",
+            "split-payment-at-expiry"
+          ],
+          "critical_failed": [
+            "oldest-grant-first",
+            "several-credit-vintages",
+            "split-payment-at-expiry"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 26,
+          "total": 26,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "e8afa351703ad5d1896741d146eabe731180739280c8acf5f7e747a8e397c4a0",
+      "checks": [
+        {
+          "id": "empty-ledger",
+          "critical": false
+        },
+        {
+          "id": "inactive-projects",
+          "critical": false
+        },
+        {
+          "id": "plain-hours",
+          "critical": false
+        },
+        {
+          "id": "batch-before-revision",
+          "critical": true
+        },
+        {
+          "id": "void-and-restore",
+          "critical": true
+        },
+        {
+          "id": "reassigned-job",
+          "critical": true
+        },
+        {
+          "id": "correction-moves-outside",
+          "critical": true
+        },
+        {
+          "id": "zero-batch-and-boundaries",
+          "critical": false
+        },
+        {
+          "id": "round-once-per-project-day",
+          "critical": true
+        },
+        {
+          "id": "midnight-half-cents",
+          "critical": true
+        },
+        {
+          "id": "open-and-concurrent",
+          "critical": false
+        },
+        {
+          "id": "cap-resets-daily",
+          "critical": true
+        },
+        {
+          "id": "zero-cap-zero-usage",
+          "critical": false
+        },
+        {
+          "id": "remainder-before-id",
+          "critical": true
+        },
+        {
+          "id": "numeric-tie-for-last-cent",
+          "critical": true
+        },
+        {
+          "id": "round-before-cap",
+          "critical": true
+        },
+        {
+          "id": "tiny-remainder-difference",
+          "critical": true
+        },
+        {
+          "id": "credit-after-cap",
+          "critical": true
+        },
+        {
+          "id": "duplicate-grants-and-no-backpay",
+          "critical": false
+        },
+        {
+          "id": "expiry-boundary",
+          "critical": true
+        },
+        {
+          "id": "oldest-grant-first",
+          "critical": true
+        },
+        {
+          "id": "split-payment-at-expiry",
+          "critical": true
+        },
+        {
+          "id": "partial-statement-prior-cap",
+          "critical": true
+        },
+        {
+          "id": "account-isolation",
+          "critical": true
+        },
+        {
+          "id": "several-credit-vintages",
+          "critical": true
+        },
+        {
+          "id": "wide-ledger-totals",
+          "critical": false
+        }
+      ]
+    },
+    "BB-022": {
+      "slug": "BB-022-resolver",
+      "title": "Dependency resolution",
+      "runtime": "Python",
+      "brief": "Find a globally optimal installation or explain the conflict.",
+      "edit": "solve.py",
+      "sha256": {
+        "prompt": "f49e41b411bcef1e3ca3538ea59f7bd36ee56d2ca09028cd6fa5eac5857d81ef",
+        "fixture": "1ea36cad5cdece96871d3f9335125910a973c067440540a07e56723a9952b6e4",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "5fd5f61563b95a5d78aeea33dfe97d07398e34ba20b6cd1acb24bec0213f10b1",
+        "reference/solve.py": "f664a7157f34134f8c2fe293db791335c594ce0a8bd9423eb202bb1edc4ed79f",
+        "near-miss/solve.py": "945b771a3dbc3070fb25707c3a0e12da87ce53ac0c0fddfc9c0391c7aea31aa4"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 3,
+          "total": 29,
+          "failed": [
+            "backtracking-diamond",
+            "conflicts-both-ways",
+            "core-keeps-overrides-and-locks",
+            "core-lexicographic-order",
+            "deep-minimum-cores",
+            "dense-slot-conflicts",
+            "dropping-locks-is-free",
+            "global-lag-tradeoff",
+            "hub-over-groups",
+            "independent-groups",
+            "layered-registry",
+            "lock-before-freshness",
+            "locked-release-gone",
+            "long-coupled-chain",
+            "minimum-core-not-just-minimal",
+            "newest-needed-closure",
+            "override-scope",
+            "random-cores",
+            "random-plans-a",
+            "random-plans-b",
+            "repeated-requests",
+            "requirement-cycles",
+            "self-references",
+            "tie-break-order",
+            "unknown-packages",
+            "yanked-releases"
+          ],
+          "critical_failed": [
+            "backtracking-diamond",
+            "conflicts-both-ways",
+            "core-keeps-overrides-and-locks",
+            "core-lexicographic-order",
+            "deep-minimum-cores",
+            "dense-slot-conflicts",
+            "dropping-locks-is-free",
+            "global-lag-tradeoff",
+            "independent-groups",
+            "layered-registry",
+            "lock-before-freshness",
+            "long-coupled-chain",
+            "minimum-core-not-just-minimal",
+            "override-scope",
+            "random-cores",
+            "random-plans-b",
+            "requirement-cycles",
+            "self-references",
+            "tie-break-order",
+            "yanked-releases"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 15,
+          "total": 29,
+          "failed": [
+            "core-keeps-overrides-and-locks",
+            "core-lexicographic-order",
+            "deep-minimum-cores",
+            "hub-over-groups",
+            "independent-groups",
+            "layered-registry",
+            "minimum-core-not-just-minimal",
+            "override-scope",
+            "random-cores",
+            "random-plans-a",
+            "random-plans-b",
+            "repeated-requests",
+            "tie-break-order",
+            "yanked-releases"
+          ],
+          "critical_failed": [
+            "core-keeps-overrides-and-locks",
+            "core-lexicographic-order",
+            "deep-minimum-cores",
+            "independent-groups",
+            "layered-registry",
+            "minimum-core-not-just-minimal",
+            "override-scope",
+            "random-cores",
+            "random-plans-b",
+            "tie-break-order",
+            "yanked-releases"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 29,
+          "total": 29,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "af4f0403786d7d5d6144715bced8d9c41c59320276be619a814f9d5f76480709",
+      "checks": [
+        {
+          "id": "empty-requests",
+          "critical": false
+        },
+        {
+          "id": "range-grammar",
+          "critical": false
+        },
+        {
+          "id": "newest-needed-closure",
+          "critical": false
+        },
+        {
+          "id": "unknown-packages",
+          "critical": false
+        },
+        {
+          "id": "repeated-requests",
+          "critical": false
+        },
+        {
+          "id": "locked-release-gone",
+          "critical": false
+        },
+        {
+          "id": "self-references",
+          "critical": true
+        },
+        {
+          "id": "override-basics",
+          "critical": false
+        },
+        {
+          "id": "backtracking-diamond",
+          "critical": true
+        },
+        {
+          "id": "global-lag-tradeoff",
+          "critical": true
+        },
+        {
+          "id": "lock-before-freshness",
+          "critical": true
+        },
+        {
+          "id": "dropping-locks-is-free",
+          "critical": true
+        },
+        {
+          "id": "yanked-releases",
+          "critical": true
+        },
+        {
+          "id": "requirement-cycles",
+          "critical": true
+        },
+        {
+          "id": "conflicts-both-ways",
+          "critical": true
+        },
+        {
+          "id": "override-scope",
+          "critical": true
+        },
+        {
+          "id": "tie-break-order",
+          "critical": true
+        },
+        {
+          "id": "minimum-core-not-just-minimal",
+          "critical": true
+        },
+        {
+          "id": "core-lexicographic-order",
+          "critical": true
+        },
+        {
+          "id": "core-keeps-overrides-and-locks",
+          "critical": true
+        },
+        {
+          "id": "random-plans-a",
+          "critical": false
+        },
+        {
+          "id": "random-plans-b",
+          "critical": true
+        },
+        {
+          "id": "random-cores",
+          "critical": true
+        },
+        {
+          "id": "independent-groups",
+          "critical": true
+        },
+        {
+          "id": "hub-over-groups",
+          "critical": false
+        },
+        {
+          "id": "long-coupled-chain",
+          "critical": true
+        },
+        {
+          "id": "dense-slot-conflicts",
+          "critical": true
+        },
+        {
+          "id": "deep-minimum-cores",
+          "critical": true
+        },
+        {
+          "id": "layered-registry",
+          "critical": true
+        }
+      ]
+    },
+    "BB-023": {
+      "slug": "BB-023-sync",
+      "title": "Offline synchronization",
+      "runtime": "Node.js",
+      "brief": "Reconcile local work and delayed server responses.",
+      "edit": "solve.mjs",
+      "sha256": {
+        "prompt": "9ce47ba5549e0bb60947897d607839bc77b88abaebc4b910ff9ca7d8c8b2721f",
+        "fixture": "ff2ada51dcf961bec63a5219b9e5f0ece7083e77ae6a7bc7251562f64dd30d08",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "aa647143e2573dc6c2fda1b89ec8ec4285b21cee041b6b3769ed50df9a4c6e63",
+        "reference/solve.mjs": "75b519594a12c1a9059da1da857b8c9a7ba07d788e8c9b8309a9d2bdc7111be3",
+        "near-miss/solve.mjs": "06f405d049315539fc43969aff8f1a07ca86425756cd9a82ec2b1b24d405383f"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 2,
+          "total": 28,
+          "failed": [
+            "ack-behind-remote",
+            "ack-commits-base",
+            "ack-create-behind-tombstone",
+            "dropped-op-frees-window",
+            "flush-window",
+            "fuzz-mixed",
+            "fuzz-reconnects",
+            "fuzz-tombstones",
+            "hidden-subtree",
+            "invalid-locals-ignored",
+            "offline-queue",
+            "offline-replies-stale-connect",
+            "orphan-waits-for-parent",
+            "parent-cycle",
+            "reconnect-resends-in-order",
+            "recreate-over-tombstone",
+            "reject-cascade",
+            "reject-delete-keeps-later-patch",
+            "reject-restores-fields",
+            "remote-delete-drops-pending",
+            "remote-under-pending",
+            "replies-head-only",
+            "scale-limit",
+            "sort-by-code-units",
+            "stale-epoch-ack",
+            "tombstone-blocks-stale-remote"
+          ],
+          "critical_failed": [
+            "ack-behind-remote",
+            "ack-create-behind-tombstone",
+            "dropped-op-frees-window",
+            "fuzz-reconnects",
+            "fuzz-tombstones",
+            "hidden-subtree",
+            "offline-replies-stale-connect",
+            "orphan-waits-for-parent",
+            "parent-cycle",
+            "reconnect-resends-in-order",
+            "recreate-over-tombstone",
+            "reject-cascade",
+            "reject-delete-keeps-later-patch",
+            "reject-restores-fields",
+            "remote-delete-drops-pending",
+            "replies-head-only",
+            "stale-epoch-ack",
+            "tombstone-blocks-stale-remote"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 19,
+          "total": 28,
+          "failed": [
+            "ack-behind-remote",
+            "ack-create-behind-tombstone",
+            "fuzz-mixed",
+            "fuzz-reconnects",
+            "fuzz-tombstones",
+            "offline-replies-stale-connect",
+            "recreate-over-tombstone",
+            "scale-limit",
+            "stale-epoch-ack"
+          ],
+          "critical_failed": [
+            "ack-behind-remote",
+            "ack-create-behind-tombstone",
+            "fuzz-reconnects",
+            "fuzz-tombstones",
+            "offline-replies-stale-connect",
+            "recreate-over-tombstone",
+            "stale-epoch-ack"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 28,
+          "total": 28,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "7e6c597fbc47cbcc0df6e09e6a2315d42671ef6426821dbd1d2d6d1843232924",
+      "checks": [
+        {
+          "id": "empty-session",
+          "critical": false
+        },
+        {
+          "id": "offline-queue",
+          "critical": false
+        },
+        {
+          "id": "invalid-locals-ignored",
+          "critical": false
+        },
+        {
+          "id": "flush-window",
+          "critical": false
+        },
+        {
+          "id": "ack-commits-base",
+          "critical": false
+        },
+        {
+          "id": "remote-under-pending",
+          "critical": false
+        },
+        {
+          "id": "sort-by-code-units",
+          "critical": false
+        },
+        {
+          "id": "children-reattach",
+          "critical": false
+        },
+        {
+          "id": "reject-restores-fields",
+          "critical": true
+        },
+        {
+          "id": "reject-cascade",
+          "critical": true
+        },
+        {
+          "id": "reject-delete-keeps-later-patch",
+          "critical": true
+        },
+        {
+          "id": "stale-epoch-ack",
+          "critical": true
+        },
+        {
+          "id": "offline-replies-stale-connect",
+          "critical": true
+        },
+        {
+          "id": "replies-head-only",
+          "critical": true
+        },
+        {
+          "id": "ack-behind-remote",
+          "critical": true
+        },
+        {
+          "id": "ack-create-behind-tombstone",
+          "critical": true
+        },
+        {
+          "id": "tombstone-blocks-stale-remote",
+          "critical": true
+        },
+        {
+          "id": "remote-delete-drops-pending",
+          "critical": true
+        },
+        {
+          "id": "hidden-subtree",
+          "critical": true
+        },
+        {
+          "id": "orphan-waits-for-parent",
+          "critical": true
+        },
+        {
+          "id": "parent-cycle",
+          "critical": true
+        },
+        {
+          "id": "recreate-over-tombstone",
+          "critical": true
+        },
+        {
+          "id": "reconnect-resends-in-order",
+          "critical": true
+        },
+        {
+          "id": "dropped-op-frees-window",
+          "critical": true
+        },
+        {
+          "id": "fuzz-mixed",
+          "critical": false
+        },
+        {
+          "id": "fuzz-reconnects",
+          "critical": true
+        },
+        {
+          "id": "fuzz-tombstones",
+          "critical": true
+        },
+        {
+          "id": "scale-limit",
+          "critical": false
+        }
+      ]
+    },
+    "BB-024": {
+      "slug": "BB-024-field-service",
+      "title": "Field dispatch",
+      "runtime": "Python",
+      "brief": "Plan crew routes and identify jobs guaranteed under competing objectives.",
+      "edit": "solve.py",
+      "sha256": {
+        "prompt": "3868f22bcce369209b1e28e46bf43aa2bbf54727b6680ec269d33fea0d574471",
+        "fixture": "6937799489238833956f41619ecc91ab79139dc7a44f37190e0705b8f0d32aa2",
+        "runner": "2787548196a88def8988d534406175b0e602ad300256c1bf6a0d3d575bc94f6f",
+        "cases.json": "89cd3013dd50e1cb494360130c928f646a73bbb2efbac6512d6b4cc85c2298bf",
+        "reference/solve.py": "f3ad602fd799a127333ce1e5cfc6de8a394178f8a48fbd43117f3b8bf00b9fa8",
+        "near-miss/solve.py": "96aa3a7965d95eba844e354b232a91153eef568db20112394766c5929b5fd854"
+      },
+      "controls": {
+        "fixture": {
+          "verdict": "fail",
+          "passed": 4,
+          "total": 24,
+          "failed": [
+            "choice-after-preference",
+            "choose-value",
+            "crew-specialization",
+            "dense-balance",
+            "directed-return",
+            "dispatch-1",
+            "dispatch-2",
+            "dispatch-3",
+            "dispatch-4",
+            "duty-not-finish",
+            "equivalent-jobs",
+            "forced-despite-ties",
+            "handoff-before-distance",
+            "idle-prefix-wins",
+            "masked-local-peak",
+            "same-value-more-jobs",
+            "three-way-tie",
+            "ties-before-peak",
+            "unsorted-windows",
+            "visit-limit"
+          ],
+          "critical_failed": [
+            "choice-after-preference",
+            "choose-value",
+            "crew-specialization",
+            "dense-balance",
+            "directed-return",
+            "dispatch-1",
+            "dispatch-2",
+            "dispatch-3",
+            "dispatch-4",
+            "duty-not-finish",
+            "equivalent-jobs",
+            "forced-despite-ties",
+            "handoff-before-distance",
+            "masked-local-peak",
+            "same-value-more-jobs",
+            "three-way-tie",
+            "ties-before-peak",
+            "visit-limit"
+          ],
+          "smoke": false
+        },
+        "near-miss": {
+          "verdict": "fail",
+          "passed": 19,
+          "total": 24,
+          "failed": [
+            "equivalent-jobs",
+            "forced-despite-ties",
+            "three-way-tie",
+            "ties-before-peak",
+            "visit-limit"
+          ],
+          "critical_failed": [
+            "equivalent-jobs",
+            "forced-despite-ties",
+            "three-way-tie",
+            "ties-before-peak",
+            "visit-limit"
+          ],
+          "smoke": true
+        },
+        "reference": {
+          "verdict": "pass",
+          "passed": 24,
+          "total": 24,
+          "failed": [],
+          "critical_failed": [],
+          "smoke": true
+        }
+      },
+      "task_sha256": "15fcb256c3431e049181c9a193ea3ad4b2a1bf889e67b418772df2ecf4801ed0",
+      "checks": [
+        {
+          "id": "idle",
+          "critical": false
+        },
+        {
+          "id": "one-hop",
+          "critical": false
+        },
+        {
+          "id": "choose-value",
+          "critical": true
+        },
+        {
+          "id": "equivalent-jobs",
+          "critical": true
+        },
+        {
+          "id": "same-value-more-jobs",
+          "critical": true
+        },
+        {
+          "id": "three-way-tie",
+          "critical": true
+        },
+        {
+          "id": "zero-revenue",
+          "critical": false
+        },
+        {
+          "id": "handoff-before-distance",
+          "critical": true
+        },
+        {
+          "id": "crew-specialization",
+          "critical": true
+        },
+        {
+          "id": "unsorted-windows",
+          "critical": false
+        },
+        {
+          "id": "no-stitched-windows",
+          "critical": true
+        },
+        {
+          "id": "directed-return",
+          "critical": true
+        },
+        {
+          "id": "idle-prefix-wins",
+          "critical": false
+        },
+        {
+          "id": "duty-not-finish",
+          "critical": true
+        },
+        {
+          "id": "masked-local-peak",
+          "critical": true
+        },
+        {
+          "id": "visit-limit",
+          "critical": true
+        },
+        {
+          "id": "forced-despite-ties",
+          "critical": true
+        },
+        {
+          "id": "ties-before-peak",
+          "critical": true
+        },
+        {
+          "id": "choice-after-preference",
+          "critical": true
+        },
+        {
+          "id": "dispatch-1",
+          "critical": true
+        },
+        {
+          "id": "dispatch-2",
+          "critical": true
+        },
+        {
+          "id": "dispatch-3",
+          "critical": true
+        },
+        {
+          "id": "dispatch-4",
+          "critical": true
+        },
+        {
+          "id": "dense-balance",
+          "critical": true
+        }
+      ]
+    }
+  }
+}

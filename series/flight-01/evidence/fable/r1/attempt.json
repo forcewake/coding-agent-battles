@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T14:57Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": true,
+  "config": "fable",
+  "rep": 1,
+  "status": "complete",
+  "elapsed_s": 526.034,
+  "reported": "claude-fable-5-2",
+  "reason": "Node failed at startup during in-session smoke testing. External grading ran separately.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 7
+}

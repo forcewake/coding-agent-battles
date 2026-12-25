@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-25T16:56Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "outside-access"
+  ],
+  "node_startup_error": false,
+  "config": "mai-fast",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 775.082,
+  "reported": null,
+  "reason": "One command misspelled the launcher path and exited 127 before reading anything. The client then used the correct launcher. Counted conservatively as an off-launcher command.",
+  "report_source": null,
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 12
+}

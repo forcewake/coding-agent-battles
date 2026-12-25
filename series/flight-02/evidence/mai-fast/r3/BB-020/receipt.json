@@ -1,0 +1,25 @@
+{
+  "pack": "pack-03",
+  "task": "BB-020",
+  "solution_sha256": "3ba976b64c091f9c799a9ae58dbc6cad0264b9707c80b41518a81589d518b046",
+  "task_sha256": "421df6a47563d22409fa51dc9c8792749efa8e79d7f2575e3a273a44d2b1b04d",
+  "verdict": "fail",
+  "passed": 22,
+  "total": 28,
+  "failed": [
+    "insert-over-hidden-range",
+    "nested-local-replacement",
+    "redo-with-remote-insertion",
+    "replace-across-two-islands",
+    "split-delete",
+    "utf16-islands"
+  ],
+  "critical_failed": [
+    "insert-over-hidden-range",
+    "nested-local-replacement",
+    "redo-with-remote-insertion",
+    "replace-across-two-islands",
+    "split-delete",
+    "utf16-islands"
+  ]
+}

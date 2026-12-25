@@ -1,0 +1,15 @@
+{
+  "pack": "pack-01",
+  "task": "BB-016",
+  "solution_sha256": "99fba97039feb755d16db0425820837efbe00f0dfed2c383c3bb14bb2e544362",
+  "task_sha256": "3ecaa7b99d761ecebf2ee5d08eb3f080905e0e1b4a8caa277b80eee9acee3a8d",
+  "verdict": "fail",
+  "passed": 15,
+  "total": 16,
+  "failed": [
+    "mutant-enclosing-booking-accepted"
+  ],
+  "critical_failed": [
+    "mutant-enclosing-booking-accepted"
+  ]
+}

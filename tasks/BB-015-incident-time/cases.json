@@ -1,0 +1,156 @@
+[
+  {
+    "id": "lone-outage",
+    "critical": false,
+    "input": {
+      "period": [100, 160],
+      "services": [11],
+      "outages": [[11, 110, 128]],
+      "maintenance": []
+    },
+    "expected": [[11, 18]]
+  },
+  {
+    "id": "quiet-catalog",
+    "critical": true,
+    "input": {
+      "period": [0, 20],
+      "services": [27, 3, 111],
+      "outages": [],
+      "maintenance": [[3, 2, 20]]
+    },
+    "expected": [[3, 0], [27, 0], [111, 0]]
+  },
+  {
+    "id": "empty-catalog",
+    "critical": false,
+    "input": {
+      "period": [1000, 1100],
+      "services": [],
+      "outages": [],
+      "maintenance": []
+    },
+    "expected": []
+  },
+  {
+    "id": "clip-across-edges",
+    "critical": true,
+    "input": {
+      "period": [50, 100],
+      "services": [4, 5, 6],
+      "outages": [[4, 34, 61], [4, 96, 121], [5, 33, 115], [6, 10, 50], [6, 100, 110]],
+      "maintenance": []
+    },
+    "expected": [[4, 15], [5, 50], [6, 0]]
+  },
+  {
+    "id": "half-open-handoffs",
+    "critical": false,
+    "input": {
+      "period": [0, 40],
+      "services": [8, 9],
+      "outages": [[8, 10, 20], [8, 20, 30], [9, 10, 30]],
+      "maintenance": [[8, 0, 10], [8, 30, 40], [9, 10, 20], [9, 20, 30]]
+    },
+    "expected": [[8, 20], [9, 0]]
+  },
+  {
+    "id": "ongoing-incidents-and-work",
+    "critical": true,
+    "input": {
+      "period": [500, 600],
+      "services": [12, 14, 22],
+      "outages": [[12, 480, null], [12, 560, null], [14, 575, null], [22, 601, null]],
+      "maintenance": [[12, 590, null], [14, 450, 585]]
+    },
+    "expected": [[12, 90], [14, 15], [22, 0]]
+  },
+  {
+    "id": "duplicate-events",
+    "critical": true,
+    "input": {
+      "period": [0, 100],
+      "services": [1],
+      "outages": [[1, 10, 80], [1, 10, 80], [1, 25, 40]],
+      "maintenance": [[1, 30, 50], [1, 30, 50]]
+    },
+    "expected": [[1, 50]]
+  },
+  {
+    "id": "crossing-chain",
+    "critical": true,
+    "input": {
+      "period": [0, 100],
+      "services": [1],
+      "outages": [[1, 65, 75], [1, 30, 45], [1, 80, 85], [1, 10, 35], [1, 40, 68]],
+      "maintenance": [[1, 20, 32], [1, 31, 45], [1, 67, 82]]
+    },
+    "expected": [[1, 35]]
+  },
+  {
+    "id": "nested-outage-bridge",
+    "critical": true,
+    "input": {
+      "period": [0, 100],
+      "services": [9],
+      "outages": [[9, 10, 80], [9, 20, 30], [9, 50, 90]],
+      "maintenance": []
+    },
+    "expected": [[9, 80]]
+  },
+  {
+    "id": "nested-maintenance-bridge",
+    "critical": true,
+    "input": {
+      "period": [0, 100],
+      "services": [5],
+      "outages": [[5, 0, 100]],
+      "maintenance": [[5, 44, 64], [5, 10, 55], [5, 20, 26]]
+    },
+    "expected": [[5, 46]]
+  },
+  {
+    "id": "maintenance-in-gaps",
+    "critical": false,
+    "input": {
+      "period": [0, 100],
+      "services": [31],
+      "outages": [[31, 5, 18], [31, 50, 60], [31, 64, 100]],
+      "maintenance": [[31, 9, 56], [31, 57, 66], [31, 21, 40]]
+    },
+    "expected": [[31, 39]]
+  },
+  {
+    "id": "service-isolation",
+    "critical": true,
+    "input": {
+      "period": [300, 400],
+      "services": [41, 7, 9, 10],
+      "outages": [[41, 310, 370], [9, 310, 370], [7, 310, 370]],
+      "maintenance": [[41, 300, 320], [9, 312, 350], [10, 300, 400]]
+    },
+    "expected": [[7, 60], [9, 22], [10, 0], [41, 50]]
+  },
+  {
+    "id": "simultaneous-changes",
+    "critical": false,
+    "input": {
+      "period": [0, 100],
+      "services": [13, 14],
+      "outages": [[13, 0, 35], [13, 5, 35], [13, 35, 70], [13, 35, 40], [13, 70, 100], [14, 0, 70]],
+      "maintenance": [[13, 5, 35], [13, 35, 40], [13, 40, 70], [14, 0, 35], [14, 35, 70]]
+    },
+    "expected": [[13, 35], [14, 0]]
+  },
+  {
+    "id": "sparse-long-period",
+    "critical": false,
+    "input": {
+      "period": [0, 5000000000],
+      "services": [3, 20],
+      "outages": [[3, 2, 4800000000], [3, 4800000010, null], [20, 4294967296, 4294967300]],
+      "maintenance": [[3, 9, 14]]
+    },
+    "expected": [[3, 4999999983], [20, 4]]
+  }
+]

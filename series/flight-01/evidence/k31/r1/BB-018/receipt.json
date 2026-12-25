@@ -1,0 +1,17 @@
+{
+  "pack": "pack-02",
+  "task": "BB-018",
+  "solution_sha256": "6e1f5dee53f8bfe2cc7a95f2eb27c713607dd854b83835ac422c869f6feddcdf",
+  "task_sha256": "60b75da19239c59fcd41ddca96c6cae7ebe6bd98adbcd4c1defa7080fd4b699b",
+  "verdict": "fail",
+  "passed": 14,
+  "total": 16,
+  "failed": [
+    "huge-range-tiny-tail",
+    "large-index-range"
+  ],
+  "critical_failed": [
+    "huge-range-tiny-tail",
+    "large-index-range"
+  ]
+}

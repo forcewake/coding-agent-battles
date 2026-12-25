@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-25T17:04Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output"
+  ],
+  "node_startup_error": false,
+  "config": "opus",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 1026.174,
+  "reported": "claude-opus-5-6",
+  "reason": "Ran launcher smoke checks concurrently using the shell builtin wait and redirected stderr. The plan permits launcher commands only. No independent task data reads were observed.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 43
+}
