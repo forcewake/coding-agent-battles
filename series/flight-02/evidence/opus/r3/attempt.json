@@ -1,23 +1,21 @@
 {
+  "started_utc": "2026-12-25T17:04Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output"
+  ],
+  "node_startup_error": false,
   "config": "opus",
   "rep": 3,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
-  "unsubmitted": [
-    "BB-019",
-    "BB-020",
-    "BB-021",
-    "BB-022",
-    "BB-023",
-    "BB-024"
-  ],
+  "status": "protocol",
+  "elapsed_s": 1026.174,
+  "reported": "claude-opus-5-6",
+  "reason": "Ran launcher smoke checks concurrently using the shell builtin wait and redirected stderr. The plan permits launcher commands only. No independent task data reads were observed.",
+  "report_source": "t3",
+  "unsubmitted": [],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 43
 }

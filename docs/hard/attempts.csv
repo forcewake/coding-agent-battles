@@ -47,12 +47,12 @@ opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-021,pass,26,26,,,ea6479378e0cd317
 opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-022,pass,29,29,,,2c15731b2e97d23431ba806725931cd1729269ba7f0e4a61d2441adab851942c
 opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-023,pass,28,28,,,661839eb7bc4a727f695490d999c19483cf2c5eb6896fd44e2b97626e4f18bc5
 opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-024,pass,24,24,,,459b9b52224dd5693ae5ada86cec1be7d95a34eddb6a70c20417e446666b95d7
-opus,3,missing,,,,BB-019,missing,,,,,
-opus,3,missing,,,,BB-020,missing,,,,,
-opus,3,missing,,,,BB-021,missing,,,,,
-opus,3,missing,,,,BB-022,missing,,,,,
-opus,3,missing,,,,BB-023,missing,,,,,
-opus,3,missing,,,,BB-024,missing,,,,,
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-019,pass,30,30,,,00e0176a2c2bda49f231513e465a6b4d48a47762bfa51b413d8d8ddfaef9ba33
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-020,pass,28,28,,,8d618ed9861253991a4b0d9277862d494a7a8a4284c129cf346578dc2d9befcb
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-021,pass,26,26,,,c2ed6afbfc9ffaf5a79360700a3b73c85959201f384805e379cb60bcb5e0663f
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-022,pass,29,29,,,b4c609878df2b689e9cb86ee4eded029d1a00adbf7bb4d7ee9ac89151d3b3def
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-023,pass,28,28,,,bee23b8b6881fc029cbd8099d39e2c3ffb14be6b8da8a1fc1888096cc560dc3f
+opus,3,protocol,shell-output,2026-12-25T17:04Z,1026.174,BB-024,pass,24,24,,,65d6c418c01c6d27b47b2fd75fcef94e9590095bfdc7a2ec176788e193a04c3d
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-019,fail,24,30,large-credit-and-prefix merged-midpoint-tie noncentral-midpoint-tie payee-cannot-regain-a-debit revised-month-end-batch sixteen-payee-boundary,large-credit-and-prefix merged-midpoint-tie noncentral-midpoint-tie payee-cannot-regain-a-debit revised-month-end-batch sixteen-payee-boundary,bca22acc0d3ae5a9a242ff1be9b1f0566650955f238155270cf9c1d88c5f90f6
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-020,pass,28,28,,,24e93e0095432357bf64afede91d2468fe06689a62e5e6341f511c0cd50b3f66
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-021,pass,26,26,,,0af3e5e1e719c2edaff5c8e8a879cf0bd91405401bd9ee177bc8826f297fbb14
