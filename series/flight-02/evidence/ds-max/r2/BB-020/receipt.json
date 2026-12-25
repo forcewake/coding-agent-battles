@@ -1,0 +1,11 @@
+{
+  "pack": "pack-03",
+  "task": "BB-020",
+  "solution_sha256": "47a0b232c6d5e4c1072ee8e09c1b26e03ed9efc8c7594fb1f91500af44b3059e",
+  "task_sha256": "421df6a47563d22409fa51dc9c8792749efa8e79d7f2575e3a273a44d2b1b04d",
+  "verdict": "pass",
+  "passed": 28,
+  "total": 28,
+  "failed": [],
+  "critical_failed": []
+}
