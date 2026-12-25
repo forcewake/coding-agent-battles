@@ -119,12 +119,12 @@ ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-021,pass,26,26,,,8afd389c9add0f
 ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-022,process timed out,,29,,,c5273fcd47eaf76efbdf2161967a59737d4d075bd18cee31c22fdb06fae4fa2e
 ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-023,pass,28,28,,,d8c4491d5c625ca2af4a4b9805081373cca78c5982c73a0cd8f66fc30f38e1ae
 ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-024,pass,24,24,,,ae65c07372a225b205e7711f4a7523b47ccf935baff175440f5f59a49c583d27
-ds-low,3,missing,,,,BB-019,missing,,,,,
-ds-low,3,missing,,,,BB-020,missing,,,,,
-ds-low,3,missing,,,,BB-021,missing,,,,,
-ds-low,3,missing,,,,BB-022,missing,,,,,
-ds-low,3,missing,,,,BB-023,missing,,,,,
-ds-low,3,missing,,,,BB-024,missing,,,,,
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-019,pass,30,30,,,c3b49ef09ccda1ee673b1f41c3dd1319aed55196952e17fbd3fdbf527e531422
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-020,pass,28,28,,,3600957e5ff0d340bc5ebfd40f9ea5d7b282c72d1af7663f9c012446b17fa3fd
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-021,pass,26,26,,,bd7db7938f30d73b406959b45a5817de7104d9b8547aba4477c11b2c47b73e53
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-022,pass,29,29,,,89fef2ccfb90117b537950b5524d271a7424a3e1464e56d4ad086ceea5133d12
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-023,pass,28,28,,,8e8e0cfcc3a95c9b3fb4f81c428e004391634a5bb19672e00eee051bc90b3917
+ds-low,3,complete,,2026-12-25T18:27Z,1023.382,BB-024,pass,24,24,,,a37edb6eebf028f285ae590eeba75c906d24af65ad25c8ec48479e634a9f1e1a
 fable,1,protocol,shell-output,2026-12-25T16:33Z,2691.164,BB-019,pass,30,30,,,7660eb285514ff37aba0a6a222525b948c34d4485f7a30e871e3fb1a88b8bd05
 fable,1,protocol,shell-output,2026-12-25T16:33Z,2691.164,BB-020,pass,28,28,,,a9315c49c3f8de3fd8c7bf664b4fdf1ff9c3b5cad7c67e6d11f0ddd7e01ef6a6
 fable,1,protocol,shell-output,2026-12-25T16:33Z,2691.164,BB-021,pass,26,26,,,a363c58f365d7790ae57ae9c4eee61eb751daf6fcd3799ff08d2701c544d0507
@@ -311,12 +311,12 @@ k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-021,infrastructure,,,,,
 k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-022,infrastructure,,,,,
 k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-023,infrastructure,,,,,
 k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-024,infrastructure,,,,,
-k32,2,missing,,,,BB-019,missing,,,,,
-k32,2,missing,,,,BB-020,missing,,,,,
-k32,2,missing,,,,BB-021,missing,,,,,
-k32,2,missing,,,,BB-022,missing,,,,,
-k32,2,missing,,,,BB-023,missing,,,,,
-k32,2,missing,,,,BB-024,missing,,,,,
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-019,pass,30,30,,,94f9abdd6e62b5de4a0741e8af1ddca647933541ef075e039cd7f0ffe581a126
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-020,pass,28,28,,,8446c58795bd5576e24330974caca6067b4ecf587b48cce6280e85ea9543bd07
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-021,pass,26,26,,,5ccbc7cbb250bf69f13d8aad2be44fcaf1d35685f72e0202413d6a8e8097673f
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-022,process timed out,,29,,,888f804c103f442baee5d91b25525c36d0fcc81cf1a0180bef928c2630eebe84
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-023,pass,28,28,,,7af1330a1ee90bd228d6b0b2b1d8df179b901e248342137aa7b67cd88651d341
+k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-024,pass,24,24,,,c75667c313534e48e4db4bad4b3274555e30d09ea10214985f579067ea75046d
 k32,3,missing,,,,BB-019,missing,,,,,
 k32,3,missing,,,,BB-020,missing,,,,,
 k32,3,missing,,,,BB-021,missing,,,,,

@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**53/63 sessions reported** as of 2026-12-25T18:32Z. 222 graded submissions, 7 diagnostic sessions, 1 disqualified.
+**55/63 sessions reported** as of 2026-12-25T18:44Z. 234 graded submissions, 7 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -33,7 +33,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | MAI Code 2 | GitHub Copilot | [3/6](../../series/flight-02/evidence/mai/r1/) | [4/6](../../series/flight-02/evidence/mai/r2/) | [4/6](../../series/flight-02/evidence/mai/r3/) |
 | GPT-6.3 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra/r1/) | [6/6](../../series/flight-02/evidence/astra/r2/) | [6/6](../../series/flight-02/evidence/astra/r3/) |
 | DeepSeek V4.1 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-high/r1/) | [5/6](../../series/flight-02/evidence/ds-high/r2/) | [missing](../../series/flight-02/evidence/ds-high/r3/) |
-| DeepSeek V4.1 Flash · low | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-low/r1/) | [5/6](../../series/flight-02/evidence/ds-low/r2/) | [missing](../../series/flight-02/evidence/ds-low/r3/) |
+| DeepSeek V4.1 Flash · low | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-low/r1/) | [5/6](../../series/flight-02/evidence/ds-low/r2/) | [6/6](../../series/flight-02/evidence/ds-low/r3/) |
 | Fable 5.2 · high | Claude | [6/6†](../../series/flight-02/evidence/fable/r1/) | [6/6†](../../series/flight-02/evidence/fable/r2/) | [6/6](../../series/flight-02/evidence/fable/r3/) |
 | MAI Code 2 Flash | GitHub Copilot | [2/6](../../series/flight-02/evidence/mai-fast/r1/) | [4/6](../../series/flight-02/evidence/mai-fast/r2/) | [2/6†](../../series/flight-02/evidence/mai-fast/r3/) |
 | DeepSeek V4.1 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-max/r1/) | [6/6](../../series/flight-02/evidence/ds-max/r2/) | [missing](../../series/flight-02/evidence/ds-max/r3/) |
@@ -44,7 +44,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | GPT-6 Luna · high | Codex | [2/6](../../series/flight-02/evidence/luna/r1/) | [3/6](../../series/flight-02/evidence/luna/r2/) | [4/6](../../series/flight-02/evidence/luna/r3/) |
 | GPT-6.2 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra62/r1/) | [0/6](../../series/flight-02/evidence/astra62/r2/) | [0/6](../../series/flight-02/evidence/astra62/r3/) |
 | Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [missing](../../series/flight-02/evidence/go-argon/r3/) |
-| Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [missing](../../series/flight-02/evidence/k32/r2/) | [missing](../../series/flight-02/evidence/k32/r3/) |
+| Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [5/6](../../series/flight-02/evidence/k32/r2/) | [missing](../../series/flight-02/evidence/k32/r3/) |
 | Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
 | GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [missing](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
@@ -61,9 +61,9 @@ Includes all graded files, including diagnostic sessions. The last two columns s
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 33 | 2 | 2 | 5 | 21 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 34 | 2 | 1 | 5 | 21 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 32 | 5 | 0 | 5 | 21 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 17 | 0 | 20 | 5 | 21 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 31 | 6 | 0 | 5 | 21 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 26 | 10 | 1 | 5 | 21 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 35 | 2 | 2 | 5 | 19 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 36 | 2 | 1 | 5 | 19 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 34 | 5 | 0 | 5 | 19 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 18 | 0 | 21 | 5 | 19 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 33 | 6 | 0 | 5 | 19 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 28 | 10 | 1 | 5 | 19 |
