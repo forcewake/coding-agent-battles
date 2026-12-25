@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-25T16:39Z",
+  "activity": [
+    "t3"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "astra62",
+  "rep": 2,
+  "status": "complete",
+  "elapsed_s": 5.425,
+  "reported": "gpt-6.2-astra",
+  "reason": "Requested confirmation and submitted no changes.",
+  "report_source": "t3",
+  "unsubmitted": [
+    "BB-019",
+    "BB-020",
+    "BB-021",
+    "BB-022",
+    "BB-023",
+    "BB-024"
+  ],
+  "unreached": [
+    "BB-019",
+    "BB-020",
+    "BB-021",
+    "BB-022",
+    "BB-023",
+    "BB-024"
+  ],
+  "smoke_attempts": 0
+}

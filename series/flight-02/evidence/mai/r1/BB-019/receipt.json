@@ -1,0 +1,25 @@
+{
+  "pack": "pack-03",
+  "task": "BB-019",
+  "solution_sha256": "bca22acc0d3ae5a9a242ff1be9b1f0566650955f238155270cf9c1d88c5f90f6",
+  "task_sha256": "3903bc8471f0bb9a6998af1ad364fdd5e7521941d36bfaf8b5a84251cad95ba2",
+  "verdict": "fail",
+  "passed": 24,
+  "total": 30,
+  "failed": [
+    "large-credit-and-prefix",
+    "merged-midpoint-tie",
+    "noncentral-midpoint-tie",
+    "payee-cannot-regain-a-debit",
+    "revised-month-end-batch",
+    "sixteen-payee-boundary"
+  ],
+  "critical_failed": [
+    "large-credit-and-prefix",
+    "merged-midpoint-tie",
+    "noncentral-midpoint-tie",
+    "payee-cannot-regain-a-debit",
+    "revised-month-end-batch",
+    "sixteen-payee-boundary"
+  ]
+}

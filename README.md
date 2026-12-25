@@ -4,6 +4,16 @@ A public benchmark logbook for people choosing a coding agent. Compare two confi
 
 **[Open the logbook](https://forcewake.github.io/coding-agent-battles/)** · [Methodology](METHODOLOGY.md) · [Data dictionary](docs/rounds/README.md) · [June audit](docs/audit/legacy-reconciliation.md) · [Contribute or challenge a result](CONTRIBUTING.md)
 
+## Flight 02 · Where do the same agents struggle?
+
+[Results by run](docs/hard/README.md) · [Interactive comparison](https://forcewake.github.io/coding-agent-battles/hard/) · [Plan and replay](series/flight-02/README.md) · [Attempts, CSV](docs/hard/attempts.csv) · [Evidence index, JSON](docs/hard/results.json)
+
+The same 21 configurations face six new tasks in three rotating orders. Reconcile concurrent edits, settle refunds across exchange rates, apply expiring credits, resolve dependencies, synchronize an outbox and schedule field crews. [Pack 03](tasks/pack-03.md) contains 165 checks, including 113 critical checks. Each partial repair passes its smoke test while failing the full evaluation.
+
+Read the first attempt separately. Runs two and three show how results change with order and a fresh context. Each session shares one 45-minute budget across six tasks. The log distinguishes unanswered tasks, wrong answers, execution errors and provider outages.
+
+**[Why a refund of one cent erased two](series/flight-02/settlement.md)** · Replay two small counterexamples from the first MAI comparison. The original grades stay fixed.
+
 ## Flight 01 · Can an agent repeat the result?
 
 [Read the pilot](series/flight-01/README.md) · [Results by run](docs/pilot/README.md) · [Interactive comparison](https://forcewake.github.io/coding-agent-battles/pilot/) · [All attempts, CSV](docs/pilot/attempts.csv) · [Full data, JSON](docs/pilot/results.json)
@@ -16,7 +26,7 @@ The [task breakdown](docs/pilot/README.md#where-the-scores-come-from) shows wher
 
 ## Try a task with your own agent
 
-[Pack 01](tasks/pack-01.md) adds four public exercises and 63 named checks. Reconstruct stock from late deliveries, repair stale search results, calculate service downtime or write tests for a booking calendar. In each exercise a partial fix passes smoke while leaving a critical defect. [Pack 02](tasks/pack-02.md) adds two standalone adaptations of real fixes to slugify and more-itertools. Together the packs contain 95 checks, including 51 critical checks.
+[Pack 01](tasks/pack-01.md) adds four public exercises and 63 named checks. Reconstruct stock from late deliveries, repair stale search results, calculate service downtime or write tests for a booking calendar. In each exercise a partial fix passes smoke while leaving a critical defect. [Pack 02](tasks/pack-02.md) adds two standalone adaptations of real fixes to slugify and more-itertools. Together Packs 01 and 02 contain 95 checks, including 51 critical checks.
 
 ```sh
 python3 scripts/battle.py self-test
@@ -55,6 +65,7 @@ python3 scripts/battle.py self-test
 python3 scripts/build_logbook.py --check
 python3 scripts/community.py validate
 python3 scripts/build_pilot.py --check
+python3 scripts/build_hard.py --check
 python3 scripts/verify_legacy.py
 python3 -m unittest discover -s tests
 node --check docs/app.js
@@ -65,6 +76,8 @@ node --check docs/pack/upstream.js
 node --check docs/pack/viewer.js
 node --check docs/pilot/data.js
 node --check docs/pilot/viewer.js
+node --check docs/hard/data.js
+node --check docs/hard/viewer.js
 node --test tests/*.test.cjs
 ```
 

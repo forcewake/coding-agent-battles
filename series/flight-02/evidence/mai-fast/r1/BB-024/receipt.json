@@ -1,0 +1,19 @@
+{
+  "pack": "pack-03",
+  "task": "BB-024",
+  "solution_sha256": "d663a158b053ed1e6bf5c68bed1c297469fb94bec5dd5493cddab3d6ae90bdd9",
+  "task_sha256": "15fcb256c3431e049181c9a193ea3ad4b2a1bf889e67b418772df2ecf4801ed0",
+  "verdict": "fail",
+  "passed": 21,
+  "total": 24,
+  "failed": [
+    "directed-return",
+    "dispatch-2",
+    "masked-local-peak"
+  ],
+  "critical_failed": [
+    "directed-return",
+    "dispatch-2",
+    "masked-local-peak"
+  ]
+}

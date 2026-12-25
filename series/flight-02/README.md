@@ -1,0 +1,39 @@
+# Flight 02 · Harder maintenance tasks
+
+[Results](../../docs/hard/README.md) · [Plan](plan.md) · [Configurations](design.json) · [Exercises](../../tasks/pack-03.md) · [All attempts](../../docs/hard/attempts.csv)
+
+The [public freeze](https://github.com/forcewake/coding-agent-battles/commit/fe18219f08b5ec832e282cbad179b35bbc911b2e) predates the first dispatch. The exercises, expected outputs, execution limits and roster are pinned in [regression tests](../../tests/test_flight_freeze.py). The site and static data checks can evolve without changing those grades.
+
+**[Why a refund of one cent erased two](settlement.md)** · Replay two small counterexamples from the first MAI comparison. The original grades stay fixed.
+
+## How to read one observation
+
+Follow a run link from the [results table](../../docs/hard/README.md#all-runs). Each session has an attempt record. Each graded task adds the submitted file and a receipt. A receipt contains task and submission digests. A complete result lists checks that failed in either input order, including the critical subset. A batch that times out or crashes has no individual check count.
+
+- **Complete** includes clients that asked the operator to confirm and stopped. Each unanswered task gets a failure in the unattended workflow. No program was evaluated for that task.
+- **Protocol** keeps any grades for diagnosis. One flag excludes that whole session from paired comparisons.
+- **Infrastructure** and **timeout** are ungraded sessions. In this series OpenCode Go interrupted work when its shared five-hour allowance ran out. Partial edits from interrupted sessions are withheld. Later scheduled repetitions use their own order, even after an interruption.
+- **Missing** reserves a slot without a final report at the snapshot time. Refresh the data before drawing conclusions about coverage.
+
+The [planned pair](design.json) is MAI Code 2 and MAI Code 2 Flash. Both first sessions must be eligible. The remaining comparisons are exploratory. Each environment carries its own client behavior, and agents in separate contexts helped author and review these exercises. See the [limitations](plan.md#evidence-boundary).
+
+## Check the data
+
+Run from the root with Python 3.12 and Node 22. These commands validate the published files without running submissions.
+
+```sh
+python3 -B scripts/build_hard.py --check
+python3 -B scripts/check_public_data.py
+```
+
+Open [the viewer](../../docs/hard/index.html) locally in a browser. The embedded data file supports offline use. The [JSON export](../../docs/hard/results.json) carries the same records. The CSV has 378 task slots including ungraded ones.
+
+## Reproduce a grade
+
+Review the source first. Use a disposable host with [OS isolation](../../docs/isolation.md). The collected grades use macOS. One replay checks the complete receipt, including any failure. A zero exit from replay means the grade matched.
+
+```sh
+python3 -B scripts/hard.py replay BB-022 series/flight-02/evidence/terra/r1/BB-022
+```
+
+To replay every submitted program use `python3 -B scripts/build_hard.py --replay`. Performance near the time limit can vary with hardware and contention. A different outcome calls for a [challenge](../../CONTRIBUTING.md) with the receipt and environment details. Preserve the original.

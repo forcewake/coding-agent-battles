@@ -2,7 +2,7 @@
 
 This document has two parts that must not be confused:
 
-- **Part A: historical records.** What the already-published material is, including its defects: the legacy series (A1), two retrospective extracts (A2) and a planned pilot conducted before adoption (A3). Nothing in Part A is a promise.
+- **Part A: historical records.** What the already-published material is, including its defects: the legacy series (A1), two retrospective extracts (A2) and two planned pilots conducted before adoption (A3 and A4). Nothing in Part A is a promise.
 - **Part B: prospective policy.** Rules for new preregistered reports only. Nothing in Part A satisfies Part B, and nothing in Part A is retrofitted to look as if it does.
 
 A reader should be able to tell, for any number on the site, which part governs it.
@@ -120,9 +120,15 @@ The [plan](series/flight-01/plan.md) was committed on the public pull request br
 - **Evidence.** The [report and files](series/flight-01/README.md) support replay of recorded grades. Authorship, actual model weights, generation-time access and provider billing remain outside that guarantee. Some participating model families helped author tasks or review the method in separate sessions.
 - **Corrections.** An [exploratory rerun of the booking judge](tasks/booking-review.md) changes one rule on the existing files. The planned scores still use the frozen judge. The study cannot show how an agent would respond to a corrected prompt.
 
+### A4. Flight 02 · Harder maintenance tasks
+
+The [frozen plan](series/flight-02/plan.md) carries over the 21 active configurations from A3. Each gets three fresh six-task batches with rotating order, a 45-minute session limit and 15 seconds per execution batch. A process failure gives no individual check counts. The [report](docs/hard/README.md) records provider failures separately from sessions in which the agent returned without making changes. Flagged sessions remain available for diagnosis.
+
+The primary comparison covers the six first-run task pairs for MAI Code 2 and MAI Code 2 Flash only if both sessions are eligible. Multiple checks share one program. Multiple tasks share one session. Totals across checks, runs and pilots cannot establish a general ranking. [Audit and replay](series/flight-02/README.md) describe the evidence boundary.
+
 ## Part B: prospective policy for new reports
 
-**Scope.** Part B applies only to reports whose series definition is preregistered after Part B is adopted, that is, after the commit that merges it into the default branch. It does not apply to the legacy series (A1), the retrospective extracts (A2) or the pilot (A3), and it makes no claim about them. A report that was not preregistered can be published only as a retrospective extract, with the limits listed in A2 stated on its page.
+**Scope.** Part B applies only to reports whose series definition is preregistered after Part B is adopted, that is, after the commit that merges it into the default branch. It does not apply to the legacy series (A1), the retrospective extracts (A2) or the pilots (A3 and A4), and it makes no claim about them. A report that was not preregistered can be published only as a retrospective extract, with the limits listed in A2 stated on its page.
 
 ### B1. Series and freezing
 
@@ -218,4 +224,4 @@ A passing verifier means the task's tests passed. It is not evidence of code qua
 2. The earlier value stays recoverable. Corrections change derived summaries or add annotations; they do not edit attempt records, except to redact under B8.
 3. A defect that invalidates comparisons (for example, a broken verifier) is handled by marking the affected cells and, if needed, running a new series, not by silently re-running cells.
 4. Anyone may dispute a result with the result correction form; see `CONTRIBUTING.md`.
-5. This section is the one part of Part B that also covers Part A: errors in the legacy series, retrospective extracts and pilot are annotated beside the published value, as the Codex cost is in A1, and never rewritten in place.
+5. This section is the one part of Part B that also covers Part A: errors in the legacy series, retrospective extracts and pilots are annotated beside the published value, as the Codex cost is in A1, and never rewritten in place.

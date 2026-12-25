@@ -28,6 +28,7 @@ jobs:
       - run: python3 scripts/build_logbook.py --check
       - run: python3 scripts/community.py validate
       - run: python3 scripts/build_pilot.py --check
+      - run: python3 scripts/build_hard.py --check
       - run: python3 scripts/verify_legacy.py
       - run: python3 -m unittest discover -s tests
       - run: |
@@ -39,4 +40,6 @@ jobs:
           node --check docs/pack/viewer.js
           node --check docs/pilot/data.js
           node --check docs/pilot/viewer.js
+          node --check docs/hard/data.js
+          node --check docs/hard/viewer.js
           node --test tests/*.test.cjs

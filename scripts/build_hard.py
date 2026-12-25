@@ -28,7 +28,9 @@ def validate(result, key, task, code):
         community.check_receipt(result, key, "pack-03", task, result.get("verdict"))
         return
     msg = result["error"]
-    require(msg in hard.ERRORS or re.fullmatch(r"process exited -?[0-9]{1,3}", msg), "bad batch error")
+    # POSIX return codes represent an exit status or a negated signal number.
+    status = re.fullmatch(r"process exited (-?[1-9][0-9]{0,2})", msg) if isinstance(msg, str) else None
+    require(msg in hard.ERRORS or status and -127 <= int(status[1]) <= 255, "bad batch error")
     expected = dict(pack="pack-03", task=key, task_sha256=task["task_sha256"],
                     solution_sha256=battle.sha(code), verdict="fail", passed=None,
                     total=len(task["checks"]), failed=[], critical_failed=[], error=msg)
@@ -45,6 +47,10 @@ def attempt(folder, config, rep, catalog):
         require(a["elapsed_s"] is not None and 0 <= a["elapsed_s"] <= 2700, "time limit exceeded")
     else:
         require(a["reason"] and len(missing) == len(catalog), "ungraded session requires a reason")
+    if status == "missing":
+        require(a["started_utc"] is None and a["elapsed_s"] is None and a["reported"] is None
+                and not (a["activity"] or a["smoke_attempts"] or a["node_startup_error"]),
+                "missing slot has session observations")
     pilot.directory(folder, (set(catalog) - missing) | {"attempt.json"})
     results = {}
     for key, t in hard.TASKS.items():
@@ -137,13 +143,17 @@ def passes(a):
 
 
 def contrast(data):
-    pair = [next(a for a in data["attempts"] if a["config"] == k and a["rep"] == 1) for k in data["primary"]]
-    if any(a["status"] != "complete" for a in pair):
+    first = {a["config"]: a for a in data["attempts"] if a["rep"] == 1}
+    if any(k not in first or first[k]["status"] != "complete" for k in data["primary"]):
         return "No eligible first-run pairs. At least one first session has a flag or an unavailable grade."
-    counts = [0] * 4
-    for left, right in zip(*(a["results"].values() for a in pair), strict=True):
-        counts[bool(left and left["verdict"] == "pass") + 2 * bool(right and right["verdict"] == "pass")] += 1
-    neither, a, b, both = counts
+    left, right = (first[k]["results"] for k in data["primary"])
+    require(left.keys() == right.keys() and len(left) == len(hard.TASKS), "incomplete task pairing")
+    left_passed, right_passed = (
+        {k for k, r in results.items() if r and r["verdict"] == "pass"} for results in (left, right)
+    )
+    a, b = len(left_passed - right_passed), len(right_passed - left_passed)
+    both = len(left_passed & right_passed)
+    neither = len(left) - len(left_passed | right_passed)
     return (f"Six eligible first-run pairs. Both passed {both}. Only MAI Code 2 passed {a}. "
             f"Only Flash passed {b}. Neither passed {neither}.")
 

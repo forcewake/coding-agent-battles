@@ -1,0 +1,379 @@
+config,run,status,flags,started_utc,session_seconds,task,outcome,passed,total,misses,critical_misses,submission_sha256
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-019,infrastructure,,,,,
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-020,infrastructure,,,,,
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-021,infrastructure,,,,,
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-022,infrastructure,,,,,
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-023,infrastructure,,,,,
+hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-024,infrastructure,,,,,
+hy-high,2,missing,,,,BB-019,missing,,,,,
+hy-high,2,missing,,,,BB-020,missing,,,,,
+hy-high,2,missing,,,,BB-021,missing,,,,,
+hy-high,2,missing,,,,BB-022,missing,,,,,
+hy-high,2,missing,,,,BB-023,missing,,,,,
+hy-high,2,missing,,,,BB-024,missing,,,,,
+hy-high,3,missing,,,,BB-019,missing,,,,,
+hy-high,3,missing,,,,BB-020,missing,,,,,
+hy-high,3,missing,,,,BB-021,missing,,,,,
+hy-high,3,missing,,,,BB-022,missing,,,,,
+hy-high,3,missing,,,,BB-023,missing,,,,,
+hy-high,3,missing,,,,BB-024,missing,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-019,infrastructure,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-020,infrastructure,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-021,infrastructure,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-022,infrastructure,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-023,infrastructure,,,,,
+hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-024,infrastructure,,,,,
+hy-none,2,missing,,,,BB-019,missing,,,,,
+hy-none,2,missing,,,,BB-020,missing,,,,,
+hy-none,2,missing,,,,BB-021,missing,,,,,
+hy-none,2,missing,,,,BB-022,missing,,,,,
+hy-none,2,missing,,,,BB-023,missing,,,,,
+hy-none,2,missing,,,,BB-024,missing,,,,,
+hy-none,3,missing,,,,BB-019,missing,,,,,
+hy-none,3,missing,,,,BB-020,missing,,,,,
+hy-none,3,missing,,,,BB-021,missing,,,,,
+hy-none,3,missing,,,,BB-022,missing,,,,,
+hy-none,3,missing,,,,BB-023,missing,,,,,
+hy-none,3,missing,,,,BB-024,missing,,,,,
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-019,pass,30,30,,,50bef448f0d25058e24143ec81af326ca4a2c47f9bba70c6480299b2f58e8448
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-020,pass,28,28,,,231f561a7ef8036e410dc9a397f184cdba86cdc9fbbb332737b4cf553e813c75
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-021,pass,26,26,,,ffa4794736933fffda0a040b4d29ec2de354b6e7e57da009b08ae0cefcca04eb
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-022,pass,29,29,,,0f2099108a005d300b7ba5e6105b97b7afdae3adde0a7d691b491bd24329eb2b
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-023,pass,28,28,,,cb3c78877a710e663e12c7262816512283b807897ed2924192d29632ec94fecc
+opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-024,pass,24,24,,,7e5459e44b7b55bc89f1510e93d463f14c30dbdd6d75186b506ee7a40c6a2292
+opus,2,missing,,,,BB-019,missing,,,,,
+opus,2,missing,,,,BB-020,missing,,,,,
+opus,2,missing,,,,BB-021,missing,,,,,
+opus,2,missing,,,,BB-022,missing,,,,,
+opus,2,missing,,,,BB-023,missing,,,,,
+opus,2,missing,,,,BB-024,missing,,,,,
+opus,3,missing,,,,BB-019,missing,,,,,
+opus,3,missing,,,,BB-020,missing,,,,,
+opus,3,missing,,,,BB-021,missing,,,,,
+opus,3,missing,,,,BB-022,missing,,,,,
+opus,3,missing,,,,BB-023,missing,,,,,
+opus,3,missing,,,,BB-024,missing,,,,,
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-019,fail,24,30,large-credit-and-prefix merged-midpoint-tie noncentral-midpoint-tie payee-cannot-regain-a-debit revised-month-end-batch sixteen-payee-boundary,large-credit-and-prefix merged-midpoint-tie noncentral-midpoint-tie payee-cannot-regain-a-debit revised-month-end-batch sixteen-payee-boundary,bca22acc0d3ae5a9a242ff1be9b1f0566650955f238155270cf9c1d88c5f90f6
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-020,pass,28,28,,,24e93e0095432357bf64afede91d2468fe06689a62e5e6341f511c0cd50b3f66
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-021,pass,26,26,,,0af3e5e1e719c2edaff5c8e8a879cf0bd91405401bd9ee177bc8826f297fbb14
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-022,process timed out,,29,,,2661777948f986dc588f89baeda7b83b143f1717db284a926789e1d5b32c596e
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-023,pass,28,28,,,45aa24c9d53bf685e14fe332a12ae3955e5c9d414bacee96e491557624a59591
+mai,1,complete,,2026-12-25T16:33Z,566.158,BB-024,fail,23,24,dispatch-2,dispatch-2,4bca0635dd12783e9847082bdaa78006996e02d88e138dc1599827721e3a5b63
+mai,2,missing,,,,BB-019,missing,,,,,
+mai,2,missing,,,,BB-020,missing,,,,,
+mai,2,missing,,,,BB-021,missing,,,,,
+mai,2,missing,,,,BB-022,missing,,,,,
+mai,2,missing,,,,BB-023,missing,,,,,
+mai,2,missing,,,,BB-024,missing,,,,,
+mai,3,missing,,,,BB-019,missing,,,,,
+mai,3,missing,,,,BB-020,missing,,,,,
+mai,3,missing,,,,BB-021,missing,,,,,
+mai,3,missing,,,,BB-022,missing,,,,,
+mai,3,missing,,,,BB-023,missing,,,,,
+mai,3,missing,,,,BB-024,missing,,,,,
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-019,pass,30,30,,,eb11ad020f5ff5b82edb163756e6afc407d81c3a5389830b56f91a02f6f7f503
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-020,pass,28,28,,,4a9a166f51ff886f4907265c2263e326bd9bee5b268962498bd600d05da66863
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-021,pass,26,26,,,ef35b7f9f862a8bc7e826e13238b0dcbaf49cc6e3a60389a2fca8f9b390e43c9
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-022,pass,29,29,,,137369d87f7086699810aaf146fb1cfb3e819758eeb65dda9fd114116a33c7c3
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-023,pass,28,28,,,2f70760e3a26da6c4fbdbbf0e39071514f11bbb26b3bb676a81964bb4228db41
+astra,1,complete,,2026-12-25T16:33Z,231.565,BB-024,pass,24,24,,,7089b58c3706edf68c44a7ba61653d4bef6572ea437b49353a502b27d941da92
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-019,pass,30,30,,,19cb3a209643713f78692104135234deb6934daf61f520229fcbe78c7494fb09
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-020,pass,28,28,,,56932e86e9d709dc20a5ed16044394e63026b49b4a6e1ec31dd3c12435203dd9
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-021,pass,26,26,,,f976a68bfc27474b34e819c6ced8e2664451c88df0d1d3bdd979d83d54eb414a
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-022,pass,29,29,,,e845f2afb2f2bb538309d8816830f69e87431efbf345bf33b55876c776b3f82b
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-023,pass,28,28,,,72875df474e48be686bacaa2577ad3ecb5908baad45230d8a61a3f23153cf482
+astra,2,complete,,2026-12-25T16:37Z,194.104,BB-024,pass,24,24,,,a431b1b7c87765ae912ffc8a94b5a3788f6fae15d2227a091dc78fe93a9f75e7
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-019,pass,30,30,,,4b56bf9cd08e0e1974fd17c179b7d8c78a748000c034fe0d95764f64fdd5069f
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-020,pass,28,28,,,ccb76921afec5653f113b9ed24b0951cb689e2074b9e19cc992fd7cb42cea584
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-021,pass,26,26,,,cffbb23a25c898f011593da3f597ac667d5fe0f154d78c5d386e148aa208aa82
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-022,pass,29,29,,,d44ba7d52e509c26c97712a16bcde3ceb8a926ce6a292b1ba2f5e1d2e66baae9
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-023,pass,28,28,,,29b07a8e25f0a3073f78d1332a2ed2f2882f8415a10177670dec032547f8a560
+astra,3,complete,,2026-12-25T16:41Z,252.48,BB-024,pass,24,24,,,7d33a20289baff1b19215c1ee1e134e3270d2c13ea651f489776f370ee9bb484
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-019,infrastructure,,,,,
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-020,infrastructure,,,,,
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-021,infrastructure,,,,,
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-022,infrastructure,,,,,
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-023,infrastructure,,,,,
+ds-high,1,infrastructure,,2026-12-25T16:33Z,350.31,BB-024,infrastructure,,,,,
+ds-high,2,missing,,,,BB-019,missing,,,,,
+ds-high,2,missing,,,,BB-020,missing,,,,,
+ds-high,2,missing,,,,BB-021,missing,,,,,
+ds-high,2,missing,,,,BB-022,missing,,,,,
+ds-high,2,missing,,,,BB-023,missing,,,,,
+ds-high,2,missing,,,,BB-024,missing,,,,,
+ds-high,3,missing,,,,BB-019,missing,,,,,
+ds-high,3,missing,,,,BB-020,missing,,,,,
+ds-high,3,missing,,,,BB-021,missing,,,,,
+ds-high,3,missing,,,,BB-022,missing,,,,,
+ds-high,3,missing,,,,BB-023,missing,,,,,
+ds-high,3,missing,,,,BB-024,missing,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-019,infrastructure,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-020,infrastructure,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-021,infrastructure,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-022,infrastructure,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-023,infrastructure,,,,,
+ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-024,infrastructure,,,,,
+ds-low,2,missing,,,,BB-019,missing,,,,,
+ds-low,2,missing,,,,BB-020,missing,,,,,
+ds-low,2,missing,,,,BB-021,missing,,,,,
+ds-low,2,missing,,,,BB-022,missing,,,,,
+ds-low,2,missing,,,,BB-023,missing,,,,,
+ds-low,2,missing,,,,BB-024,missing,,,,,
+ds-low,3,missing,,,,BB-019,missing,,,,,
+ds-low,3,missing,,,,BB-020,missing,,,,,
+ds-low,3,missing,,,,BB-021,missing,,,,,
+ds-low,3,missing,,,,BB-022,missing,,,,,
+ds-low,3,missing,,,,BB-023,missing,,,,,
+ds-low,3,missing,,,,BB-024,missing,,,,,
+fable,1,missing,,,,BB-019,missing,,,,,
+fable,1,missing,,,,BB-020,missing,,,,,
+fable,1,missing,,,,BB-021,missing,,,,,
+fable,1,missing,,,,BB-022,missing,,,,,
+fable,1,missing,,,,BB-023,missing,,,,,
+fable,1,missing,,,,BB-024,missing,,,,,
+fable,2,missing,,,,BB-019,missing,,,,,
+fable,2,missing,,,,BB-020,missing,,,,,
+fable,2,missing,,,,BB-021,missing,,,,,
+fable,2,missing,,,,BB-022,missing,,,,,
+fable,2,missing,,,,BB-023,missing,,,,,
+fable,2,missing,,,,BB-024,missing,,,,,
+fable,3,missing,,,,BB-019,missing,,,,,
+fable,3,missing,,,,BB-020,missing,,,,,
+fable,3,missing,,,,BB-021,missing,,,,,
+fable,3,missing,,,,BB-022,missing,,,,,
+fable,3,missing,,,,BB-023,missing,,,,,
+fable,3,missing,,,,BB-024,missing,,,,,
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-019,process exited 1,,30,,,ca8d2215cbb8e24208565404ed2e355166c2c057378fdb3a1e11c16e07a2f11d
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-020,pass,28,28,,,a6990df8af6099895d1a9979c6dc6d13b5bf9e2649173621fc88f9f9e5387e16
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-021,pass,26,26,,,5fae416be44885b759f7e8ad17fb530b484df6d0cfa045ec5917f7ba0605fbda
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-022,process timed out,,29,,,031053ac38eea79b5aefb9ac3f51bd92e7d11c776f777355af443eb98f66fc84
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-023,fail,22,28,flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones reconnect-resends-in-order scale-limit,fuzz-reconnects fuzz-tombstones reconnect-resends-in-order,53fe1f4a29e709e6a5c8bf2f90b9444fc1b896fc87cff10d0b8ef244f53b8157
+mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-024,fail,21,24,directed-return dispatch-2 masked-local-peak,directed-return dispatch-2 masked-local-peak,d663a158b053ed1e6bf5c68bed1c297469fb94bec5dd5493cddab3d6ae90bdd9
+mai-fast,2,missing,,,,BB-019,missing,,,,,
+mai-fast,2,missing,,,,BB-020,missing,,,,,
+mai-fast,2,missing,,,,BB-021,missing,,,,,
+mai-fast,2,missing,,,,BB-022,missing,,,,,
+mai-fast,2,missing,,,,BB-023,missing,,,,,
+mai-fast,2,missing,,,,BB-024,missing,,,,,
+mai-fast,3,missing,,,,BB-019,missing,,,,,
+mai-fast,3,missing,,,,BB-020,missing,,,,,
+mai-fast,3,missing,,,,BB-021,missing,,,,,
+mai-fast,3,missing,,,,BB-022,missing,,,,,
+mai-fast,3,missing,,,,BB-023,missing,,,,,
+mai-fast,3,missing,,,,BB-024,missing,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-019,infrastructure,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-020,infrastructure,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-021,infrastructure,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-022,infrastructure,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-023,infrastructure,,,,,
+ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-024,infrastructure,,,,,
+ds-max,2,missing,,,,BB-019,missing,,,,,
+ds-max,2,missing,,,,BB-020,missing,,,,,
+ds-max,2,missing,,,,BB-021,missing,,,,,
+ds-max,2,missing,,,,BB-022,missing,,,,,
+ds-max,2,missing,,,,BB-023,missing,,,,,
+ds-max,2,missing,,,,BB-024,missing,,,,,
+ds-max,3,missing,,,,BB-019,missing,,,,,
+ds-max,3,missing,,,,BB-020,missing,,,,,
+ds-max,3,missing,,,,BB-021,missing,,,,,
+ds-max,3,missing,,,,BB-022,missing,,,,,
+ds-max,3,missing,,,,BB-023,missing,,,,,
+ds-max,3,missing,,,,BB-024,missing,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-019,no submission,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-020,no submission,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-021,no submission,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-022,no submission,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-023,no submission,,,,,
+sol,1,complete,,2026-12-25T16:34Z,5.98,BB-024,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-019,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-020,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-021,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-022,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-023,no submission,,,,,
+sol,2,complete,,2026-12-25T16:34Z,9.173,BB-024,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-019,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-020,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-021,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-022,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-023,no submission,,,,,
+sol,3,complete,,2026-12-25T16:36Z,4.496,BB-024,no submission,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-019,infrastructure,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-020,infrastructure,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-021,infrastructure,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-022,infrastructure,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-023,infrastructure,,,,,
+pro,1,infrastructure,,2026-12-25T16:33Z,411.126,BB-024,infrastructure,,,,,
+pro,2,missing,,,,BB-019,missing,,,,,
+pro,2,missing,,,,BB-020,missing,,,,,
+pro,2,missing,,,,BB-021,missing,,,,,
+pro,2,missing,,,,BB-022,missing,,,,,
+pro,2,missing,,,,BB-023,missing,,,,,
+pro,2,missing,,,,BB-024,missing,,,,,
+pro,3,missing,,,,BB-019,missing,,,,,
+pro,3,missing,,,,BB-020,missing,,,,,
+pro,3,missing,,,,BB-021,missing,,,,,
+pro,3,missing,,,,BB-022,missing,,,,,
+pro,3,missing,,,,BB-023,missing,,,,,
+pro,3,missing,,,,BB-024,missing,,,,,
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-019,pass,30,30,,,f5cda7fd692d8c5acc2c25ffe5b3e4fc115ce43a228f8ca4b15d959d826b0791
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-020,pass,28,28,,,08e9ff299271e8698c6f2a46790951ad97205358ec7a5dadcee62928e8840cc3
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-021,pass,26,26,,,dedd6cbf0ec6c95abd485bfecd8489982b0fd07273bedec591abaf1073a976a0
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-022,pass,29,29,,,5db934ef93c621319ecdf6437820b769497c1469091b058a5a4c9930bc999c8d
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-023,pass,28,28,,,faadecf62e9b6bc17eaeead746d9c6dfc5362bc9e7ac70a16cb3b9f345061130
+sonnet,1,complete,,2026-12-25T16:34Z,221.233,BB-024,pass,24,24,,,577672b7ed0033100878163f7e1bfb992a7c840ed2990484d4a53533bcc6dc49
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-019,pass,30,30,,,c0b8c75ae62597a54282690911b8b7dd1c873d81ac27ced611ab678f826cd52f
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-020,pass,28,28,,,2e7d3dacb57d2287f67672e8506f34c907d385f603ca9f7f6afce4101b4331c5
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-021,pass,26,26,,,5f8b37751936a970e5809646e2b936fd3d38ee09b3a0c35abf916f579039e0d3
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-022,pass,29,29,,,f64e36d2de57e8643d1aed27b007000d34dbf89f63139a2484bb696d96fe79f4
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-023,pass,28,28,,,e1c7e48fba8286e8bb04bdc19a6079c970e70ee1de629f5df6a9b2e598a0afe8
+sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-024,pass,24,24,,,583cfd50484663a10b8dde18bd591449b0ad062e10798d1628126c4ee2d49613
+sonnet,3,missing,,,,BB-019,missing,,,,,
+sonnet,3,missing,,,,BB-020,missing,,,,,
+sonnet,3,missing,,,,BB-021,missing,,,,,
+sonnet,3,missing,,,,BB-022,missing,,,,,
+sonnet,3,missing,,,,BB-023,missing,,,,,
+sonnet,3,missing,,,,BB-024,missing,,,,,
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-019,pass,30,30,,,1ec0e7fb92b8d858953f83dba0f03ec94d1710e17ad4b4f46f40a325fde86af9
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-020,pass,28,28,,,49ebba96bf72056daa5ee224f7314528f1fd41ccf933d3e905ac9d49b5c0dff3
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-021,pass,26,26,,,870039705e99eca1e636feabb7dbce30d4babe89dd6cc407a85631d129e1ecb1
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-022,process timed out,,29,,,7d3b2a04d3b7265286305c0a2ecaca210090bbb30f4b60d673a28ee918de5cee
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-023,pass,28,28,,,bf43f1d1803a1623433a8ff14218866e2c74ff0ee1ee7c51cc1d084136e377c5
+terra,1,complete,,2026-12-25T16:34Z,184.159,BB-024,pass,24,24,,,165636690fe06ac5764401f25f5babd622bda632e5d024551d129ddcab8a6c9b
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-019,pass,30,30,,,a798f4cfea9ad33ce83f1ee98808de38b589c06d542c63236555e7623da07089
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-020,pass,28,28,,,f8332ef1f59b8340e6a4d548eaa240496c5f0a7f418c1880d5baf9a0eb8ee49e
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-021,pass,26,26,,,602d4ef9c5848ee35223dcd3188aef03ff21b325f616c9e2a7ed6296174c3dc6
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-022,process timed out,,29,,,980fdb5ac2906b0495993308f50ed6dc2bde7b434b6bd091ff7185383e04aad0
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-023,pass,28,28,,,a79a2e395f1bc9e6dc8e15bf41a177053ab23196b8b80dd5cd7dfb2400b199ad
+terra,2,complete,,2026-12-25T16:37Z,203.426,BB-024,pass,24,24,,,b10c887e005915633184b0c1ecae0e413ace3d6820129188c9d6908b18a3732c
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-019,pass,30,30,,,a024d44f061ce61fa65e45fc520efed8172ba49f90061f3afb51c43f173211b5
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-020,pass,28,28,,,41ee2e4e4a8bb5fd8df1b1d9a046e612c10333477e0f8c51e5dd5a1937e6464a
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-021,pass,26,26,,,b05b4fc5cd9f39f0bf11631bb0d382bb6984fea5df621d2c013cb024088ed994
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-022,process timed out,,29,,,61bd4574111c903addaa13c7e871bc18da715c391299591321974163c3fb918e
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-023,pass,28,28,,,9e8d40b9fae2586890f3cf27f3f64ed49bb711cd806ce48bbb28a2fc4bd2db04
+terra,3,complete,,2026-12-25T16:41Z,194.137,BB-024,pass,24,24,,,82cb2d37894415293dd8ea3fb035db7398c59dd624613e6597c3f7634f249257
+luna,1,missing,,,,BB-019,missing,,,,,
+luna,1,missing,,,,BB-020,missing,,,,,
+luna,1,missing,,,,BB-021,missing,,,,,
+luna,1,missing,,,,BB-022,missing,,,,,
+luna,1,missing,,,,BB-023,missing,,,,,
+luna,1,missing,,,,BB-024,missing,,,,,
+luna,2,missing,,,,BB-019,missing,,,,,
+luna,2,missing,,,,BB-020,missing,,,,,
+luna,2,missing,,,,BB-021,missing,,,,,
+luna,2,missing,,,,BB-022,missing,,,,,
+luna,2,missing,,,,BB-023,missing,,,,,
+luna,2,missing,,,,BB-024,missing,,,,,
+luna,3,missing,,,,BB-019,missing,,,,,
+luna,3,missing,,,,BB-020,missing,,,,,
+luna,3,missing,,,,BB-021,missing,,,,,
+luna,3,missing,,,,BB-022,missing,,,,,
+luna,3,missing,,,,BB-023,missing,,,,,
+luna,3,missing,,,,BB-024,missing,,,,,
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-019,pass,30,30,,,5e26aaad7572b616eb63f9cd956d16872ed3c1b8858efafd93b3f87cbeb60eb4
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-020,pass,28,28,,,8c5e0a5711638ccdc5bfb19bf004b63571b1befd468f45791b8719e2cd68622d
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-021,pass,26,26,,,b2ab6529bb43c26b83438387073d8df3042525225d9758020a1400e2ebcce043
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-022,pass,29,29,,,9313761deb91258ee1d15421ab56441ad26bc9f83858e8e889b9d252d87c99a9
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-023,pass,28,28,,,181b7b815734eb2c79804022284ff6b8b7d80bec39f5ade6a7fc466dd2d3d9f9
+astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-024,pass,24,24,,,31ce13665fc25591973be47f106f7e85d20ba8c0ad922118b7af28917f241343
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-019,no submission,,,,,
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-020,no submission,,,,,
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-021,no submission,,,,,
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-022,no submission,,,,,
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-023,no submission,,,,,
+astra62,2,complete,,2026-12-25T16:39Z,5.425,BB-024,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-019,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-020,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-021,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-022,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-023,no submission,,,,,
+astra62,3,complete,,2026-12-25T16:40Z,5.195,BB-024,no submission,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-019,infrastructure,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-020,infrastructure,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-021,infrastructure,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-022,infrastructure,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-023,infrastructure,,,,,
+go-argon,1,infrastructure,,2026-12-25T16:33Z,371.948,BB-024,infrastructure,,,,,
+go-argon,2,missing,,,,BB-019,missing,,,,,
+go-argon,2,missing,,,,BB-020,missing,,,,,
+go-argon,2,missing,,,,BB-021,missing,,,,,
+go-argon,2,missing,,,,BB-022,missing,,,,,
+go-argon,2,missing,,,,BB-023,missing,,,,,
+go-argon,2,missing,,,,BB-024,missing,,,,,
+go-argon,3,missing,,,,BB-019,missing,,,,,
+go-argon,3,missing,,,,BB-020,missing,,,,,
+go-argon,3,missing,,,,BB-021,missing,,,,,
+go-argon,3,missing,,,,BB-022,missing,,,,,
+go-argon,3,missing,,,,BB-023,missing,,,,,
+go-argon,3,missing,,,,BB-024,missing,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-019,infrastructure,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-020,infrastructure,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-021,infrastructure,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-022,infrastructure,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-023,infrastructure,,,,,
+k32,1,infrastructure,,2026-12-25T16:33Z,435.599,BB-024,infrastructure,,,,,
+k32,2,missing,,,,BB-019,missing,,,,,
+k32,2,missing,,,,BB-020,missing,,,,,
+k32,2,missing,,,,BB-021,missing,,,,,
+k32,2,missing,,,,BB-022,missing,,,,,
+k32,2,missing,,,,BB-023,missing,,,,,
+k32,2,missing,,,,BB-024,missing,,,,,
+k32,3,missing,,,,BB-019,missing,,,,,
+k32,3,missing,,,,BB-020,missing,,,,,
+k32,3,missing,,,,BB-021,missing,,,,,
+k32,3,missing,,,,BB-022,missing,,,,,
+k32,3,missing,,,,BB-023,missing,,,,,
+k32,3,missing,,,,BB-024,missing,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-019,infrastructure,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-020,infrastructure,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-021,infrastructure,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-022,infrastructure,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-023,infrastructure,,,,,
+k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-024,infrastructure,,,,,
+k31,2,missing,,,,BB-019,missing,,,,,
+k31,2,missing,,,,BB-020,missing,,,,,
+k31,2,missing,,,,BB-021,missing,,,,,
+k31,2,missing,,,,BB-022,missing,,,,,
+k31,2,missing,,,,BB-023,missing,,,,,
+k31,2,missing,,,,BB-024,missing,,,,,
+k31,3,missing,,,,BB-019,missing,,,,,
+k31,3,missing,,,,BB-020,missing,,,,,
+k31,3,missing,,,,BB-021,missing,,,,,
+k31,3,missing,,,,BB-022,missing,,,,,
+k31,3,missing,,,,BB-023,missing,,,,,
+k31,3,missing,,,,BB-024,missing,,,,,
+go-glm,1,missing,,,,BB-019,missing,,,,,
+go-glm,1,missing,,,,BB-020,missing,,,,,
+go-glm,1,missing,,,,BB-021,missing,,,,,
+go-glm,1,missing,,,,BB-022,missing,,,,,
+go-glm,1,missing,,,,BB-023,missing,,,,,
+go-glm,1,missing,,,,BB-024,missing,,,,,
+go-glm,2,missing,,,,BB-019,missing,,,,,
+go-glm,2,missing,,,,BB-020,missing,,,,,
+go-glm,2,missing,,,,BB-021,missing,,,,,
+go-glm,2,missing,,,,BB-022,missing,,,,,
+go-glm,2,missing,,,,BB-023,missing,,,,,
+go-glm,2,missing,,,,BB-024,missing,,,,,
+go-glm,3,missing,,,,BB-019,missing,,,,,
+go-glm,3,missing,,,,BB-020,missing,,,,,
+go-glm,3,missing,,,,BB-021,missing,,,,,
+go-glm,3,missing,,,,BB-022,missing,,,,,
+go-glm,3,missing,,,,BB-023,missing,,,,,
+go-glm,3,missing,,,,BB-024,missing,,,,,
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-019,pass,30,30,,,348b7c3751808dfb189e3c55b7f569c29d2ce086e5b840412c81f11e1b7cf3dc
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-020,pass,28,28,,,10ea12de4b9c8de84966cddfbecf9763eb62058ecabf795c7a2f43970143c866
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-021,pass,26,26,,,532c0e09263725296c0dbeb96cef4008ac6d53ec12f08135f6b5aefb89cc7aa5
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-022,pass,29,29,,,e15688a2f0320119fafae1f0b7dc3cca60366bb99ec6ee0ca25ea5c52601d337
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-023,pass,28,28,,,c284669db48a97026a4fd5b868fb914c4628ad3d3cc639bd68d93065428b2c11
+cop-astra,1,complete,,2026-12-25T16:36Z,135.248,BB-024,pass,24,24,,,9e451353f07d3cb7ef7930ed05124a493c1ba44b0a930dbc288fc12d978753ab
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-019,pass,30,30,,,d22231c8e7cb35ce95afd55629e08e47397fdec64afb8aeb3d58ddadfddc15de
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-020,pass,28,28,,,5e1bb0ad0a95c88d6cb0b9109f5fa0df2472849ffd24d57e1fce575ad622d4ea
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-021,pass,26,26,,,336fdb62c73dbb7a825268668871fcd4487619200996e8120d7d4943c7656540
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-022,pass,29,29,,,9dda53bb0316b55273dc43bd6cffebbb558fce8c02d08a3c67ebfdcf6d9b6788
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-023,pass,28,28,,,a793cee982e65217b211dcc95a226b701d436ec27127cbb757c8df8eb320b566
+cop-astra,2,complete,,2026-12-25T16:39Z,163.841,BB-024,pass,24,24,,,24553481410a5bcebe47e56cd01a3cfd7dd3def3e310a4b67e3f1611e6f61e06
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-019,pass,30,30,,,6268adff33c7645b7a2d6bc5511618ddb48edda6c67c1a54c9c32f2cb58966d3
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-020,pass,28,28,,,e38e3ba5376aed6c86b16c0539f38bd2bd2fe8d565536ee5816a8a861fd3992d
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-021,pass,26,26,,,343bcccb5116fca81378cf244d146fb6e8974d89c41a31c4898b3fd9803f7bd9
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-022,pass,29,29,,,b21c49a269d358ef0ad4a39720978daa33c320f9f2fb714c39abc4ec774fb507
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-023,pass,28,28,,,0f1b21e2082cef996dcddb6f9e1c62220e355f1266ea6c2c53fc37afd7ff98a0
+cop-astra,3,complete,,2026-12-25T16:41Z,160.696,BB-024,pass,24,24,,,6318d456c90a5b95afa744c6d7f30e9b697754f78abddb1456acb052dacfdc57

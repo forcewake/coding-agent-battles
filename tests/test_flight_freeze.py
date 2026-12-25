@@ -17,6 +17,13 @@ PINS = {
     # 8a8ca9e75ee06fb3cf10cb33b2ad28d1c12b7229
     "series/flight-01/roster.json": "706d0e58a634b4622c7de0c5485df963e5bff4d9869a33e5831696c4828dccb3",
     "series/flight-01/amendment.md": "56564e31f28ffd9e190ac30cea69d3913462d4510443f0bd00e1d24911c31c56",
+    # fe18219f08b5ec832e282cbad179b35bbc911b2e
+    "series/flight-02/plan.md": "4760da799d96a2d3fa591a70005f31076a36138e2a7881f3bc986814be2a7b70",
+    "series/flight-02/design.json": "8c8788bd346fb10afb6365b436cf53a167a0c2b958a862ae56081ac9ed6a6331",
+    "series/flight-02/prepare.py": "bdf0ad12a6127cb6e1309a8a0bdd77dee0a1bab8e4c4a1858744971896210f79",
+    "series/flight-02/launcher.py": "de4010347b8039ce400238f28a5c301bd9853b518f5cb018501a9b84f524ac13",
+    "scripts/hard.py": "c8e8eee6bc082c1ad538890abcdbc5769169050b4077efcb067d36ae927ce79f",
+    "docs/pack/pack-03.json": "fb74d6adf6f66da996154626e824b044aec9304b0ff269a09c4ee1af63596cd9",
 }
 
 
