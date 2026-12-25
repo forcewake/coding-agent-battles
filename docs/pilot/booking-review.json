@@ -1554,6 +1554,53 @@
       }
     },
     {
+      "config": "pro",
+      "rep": 3,
+      "solution_sha256": "9619b9525ebd580bac38679d9a41d247f601345430537487544e1f5ce692d0fa",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
       "config": "sonnet",
       "rep": 1,
       "solution_sha256": "ee34ea060d522b269fd9e02d4b90c860dcb88e55e48303d944e5574b888f7b59",

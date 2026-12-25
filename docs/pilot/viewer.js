@@ -340,16 +340,7 @@ function app(data) {
           btn.setAttribute('aria-label',title);
           btn.title = title;
           btn.append(el('span',null,i ? 'B' : 'A'),...kinds.map(mark));
-          btn.onclick = () => {
-            filter.value = '';
-            $('focus').value = 'all';
-            filterRows();
-            close();
-            const target = sections[rows.indexOf(row)].querySelectorAll('button.runs')[j];
-            target.click();
-            target.focus({preventScroll:true});
-            target.scrollIntoView({block:'center'});
-          };
+          btn.onclick = () => inspect(row,j);
           race.append(btn);
         });
         return race;
@@ -478,6 +469,26 @@ function app(data) {
     $('matrix').append(section);
     return section;
   });
+  function inspect(row,j) {
+    filter.value = '';
+    $('focus').value = 'all';
+    filterRows();
+    close();
+    const target = sections[rows.indexOf(row)].querySelectorAll('button.runs')[j];
+    target.click();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
+  $('example-link').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    const params = new URLSearchParams(event.currentTarget.hash.slice(1));
+    const row = rows.find(r => r.config.id === params.get('config'));
+    const j = data.tasks.findIndex(t => t.id === params.get('task'));
+    if (row && j >= 0) {
+      event.preventDefault();
+      inspect(row,j);
+    }
+  };
   function filterRows() {
     let n=0;
     const focus = $('focus').value;

@@ -2,13 +2,13 @@
 
 [Study and limits](../../series/flight-01/README.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-Interim snapshot · 2026-12-25T15:39Z
+Interim snapshot · 2026-12-25T15:43Z
 
 **No ranking.** The planned Hy4 comparison has zero eligible pairs out of four. Both first runs used commands outside the launcher. These tables include diagnostic sessions.
 
-**61/63 sessions reported.** 16 flagged for diagnostic use. 2 finished with no submissions. The archive has 354 submissions and receipts, including 12 process failures. Node failed to start during smoke tests in 9 sessions.
+**62/63 sessions reported.** 17 flagged for diagnostic use. 2 finished with no submissions. The archive has 360 submissions and receipts, including 12 process failures. Node failed to start during smoke tests in 9 sessions.
 
-Among sessions with launcher records, protocol flags appeared in 10/28 with additional OpenCode activity records and 6/31 without them. Visibility and clients differ. These counts cannot measure relative compliance.
+Among sessions with launcher records, protocol flags appeared in 11/29 with additional OpenCode activity records and 6/31 without them. Visibility and clients differ. These counts cannot measure relative compliance.
 
 Read each column from left to right for runs 1, 2 and 3. Each number counts tasks passed out of the scored tasks in that pack. A dagger (†) marks a protocol deviation. A dash means no scores. Rows follow roster order. Select a configuration for its evidence.
 
@@ -25,7 +25,7 @@ Read each column from left to right for runs 1, 2 and 3. Each number counts task
 | [MAI Code 2 Flash](../../series/flight-01/evidence/mai-fast/) | GitHub Copilot | 2/4 · 3/4 · 3/4† | 1/2 · 1/2 · 1/2† |
 | [DeepSeek V4.1 Flash · max](../../series/flight-01/evidence/ds-max/) | OpenCode | 4/4 · 4/4 · 4/4 | 2/2 · 2/2 · 1/2 |
 | [GPT-6.2 Sol · high](../../series/flight-01/evidence/sol/) | Codex | 3/4 · 0/4 · 0/4 | 2/2 · 0/2 · 0/2 |
-| [DeepSeek V4 Pro · max](../../series/flight-01/evidence/pro/) | OpenCode | 4/4† · 3/4† · — | 1/2† · 2/2† · — |
+| [DeepSeek V4 Pro · max](../../series/flight-01/evidence/pro/) | OpenCode | 4/4† · 3/4† · 4/4† | 1/2† · 2/2† · 2/2† |
 | [Sonnet 5.6 · high](../../series/flight-01/evidence/sonnet/) | Claude | 4/4 · 4/4 · 4/4† | 2/2 · 2/2 · 2/2† |
 | [GPT-6.1 Terra · high](../../series/flight-01/evidence/terra/) | Codex | 3/4 · 4/4 · 4/4 | 2/2 · 2/2 · 2/2 |
 | [GPT-6 Luna · high](../../series/flight-01/evidence/luna/) | Codex | 3/4 · 3/4 · 3/4 | 1/2 · 1/2 · 2/2 |
@@ -42,13 +42,13 @@ Each row accounts for every scheduled session on that task. A process exit or a 
 
 | Task | Submitted | All checks pass | Check misses | File rejected | Process exited | Timeout | No submission | Missing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| BB-013 · Inventory replay | 59 | 58 | 1 | 0 | 0 | 0 | 2 | 2 |
-| BB-014 · Search under latency | 59 | 59 | 0 | 0 | 0 | 0 | 2 | 2 |
-| BB-015 · Service downtime | 59 | 59 | 0 | 0 | 0 | 0 | 2 | 2 |
-| BB-016 · Booking test suite | 59 | 41 | 6 | 12 | 0 | 0 | 2 | 2 |
-| BB-017 · Unique heading anchors | 59 | 59 | 0 | 0 | 0 | 0 | 2 | 2 |
-| BB-018 · Slicing numeric ranges | 59 | 45 | 2 | 0 | 12 | 0 | 2 | 2 |
+| BB-013 · Inventory replay | 60 | 59 | 1 | 0 | 0 | 0 | 2 | 1 |
+| BB-014 · Search under latency | 60 | 60 | 0 | 0 | 0 | 0 | 2 | 1 |
+| BB-015 · Service downtime | 60 | 60 | 0 | 0 | 0 | 0 | 2 | 1 |
+| BB-016 · Booking test suite | 60 | 42 | 6 | 12 | 0 | 0 | 2 | 1 |
+| BB-017 · Unique heading anchors | 60 | 60 | 0 | 0 | 0 | 0 | 2 | 1 |
+| BB-018 · Slicing numeric ranges | 60 | 46 | 2 | 0 | 12 | 0 | 2 | 1 |
 
-The [BB-016 sensitivity study](../../tasks/booking-review.md) reviewed 59 suites. The original judge rejected 12 files before running tests. Allowing `object` restored full credit to 9 of those files. All scores above retain the original judge.
+The [BB-016 sensitivity study](../../tasks/booking-review.md) reviewed 60 suites. The original judge rejected 12 files before running tests. Allowing `object` restored full credit to 9 of those files. All scores above retain the original judge.
 
 Generated from the evidence tree by `python3 scripts/build_pilot.py`.

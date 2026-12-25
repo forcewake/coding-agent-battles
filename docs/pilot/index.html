@@ -59,6 +59,12 @@
       <strong>BB-016 · The judge rejected a valid Python idiom</strong>
       <p>The booking judge blocked <code>object()</code> as an opaque identifier. The brief did not name that restriction. The only difference in the original Hy4 pair came from this rule. The matrix preserves the original verdicts.</p>
       <p id="regrade"></p>
+      <details class="example">
+        <summary>What does a real test miss look like?</summary>
+        <p>Imagine a room reserved from 10 to 20. A new booking from 5 to 25 covers it completely. A broken calendar accepts the new booking because both endpoints lie outside the reservation.</p>
+        <p>DeepSeek V4 Pro tested the opposite case in run 2 and missed this bug. Run 3 included the 5-to-25 example. Allowing <code>object()</code> changed neither score. All three sessions were flagged for reading the launcher directly.</p>
+        <a id="example-link" href="#config=pro&amp;task=BB-016">Inspect the tests and receipts ↓</a>
+      </details>
       <a class="files" href="booking-review.json">Inspect both sets of judge outputs ↓</a>
     </aside>
     <details id="explore" hidden>

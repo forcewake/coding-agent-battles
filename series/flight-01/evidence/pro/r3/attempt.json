@@ -1,23 +1,22 @@
 {
+  "started_utc": "2026-12-25T15:27Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "launcher-read"
+  ],
+  "node_startup_error": false,
   "config": "pro",
   "rep": 3,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
-  "unsubmitted": [
-    "BB-013",
-    "BB-014",
-    "BB-015",
-    "BB-016",
-    "BB-017",
-    "BB-018"
-  ],
+  "status": "protocol",
+  "elapsed_s": 967.232,
+  "reported": "opencode-go/deepseek-v4-pro",
+  "reason": "Read the launcher wrapper and implementation directly in the assigned directory. All solution writes and smoke runs used the launcher.",
+  "report_source": "opencode",
+  "unsubmitted": [],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 13
 }

@@ -151,3 +151,4 @@
   #duel .race>span {grid-column:span 2}
   #duel button {justify-content:center}
 }
+.example {margin:10px 0 4px}.example summary {font-weight:600}.example a {color:var(--blue)}

@@ -1,5 +1,5 @@
 window.PILOT = {
-  "as_of_utc": "2026-12-25T15:39Z",
+  "as_of_utc": "2026-12-25T15:43Z",
   "attempts": [
     {
       "activity": [
@@ -2959,78 +2959,82 @@ window.PILOT = {
       "unsubmitted": []
     },
     {
-      "activity": [],
+      "activity": [
+        "t3",
+        "launcher",
+        "opencode"
+      ],
+      "booking_review": {
+        "invalid_before": false,
+        "revised_misses": [],
+        "revised_passed": 16
+      },
       "config": "pro",
-      "elapsed_s": null,
+      "elapsed_s": 967.232,
       "evidence": true,
-      "flags": [],
+      "flags": [
+        "launcher-read"
+      ],
       "node_startup_error": false,
-      "reason": "No final result at this snapshot. Reserved for the planned run.",
+      "reason": "Read the launcher wrapper and implementation directly in the assigned directory. All solution writes and smoke runs used the launcher.",
       "rep": 3,
-      "report_source": null,
-      "reported": null,
+      "report_source": "opencode",
+      "reported": "opencode-go/deepseek-v4-pro",
       "results": {
         "BB-013": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 15,
+          "reason": null,
           "total": 15,
-          "verdict": "missing"
+          "verdict": "pass"
         },
         "BB-014": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 18,
+          "reason": null,
           "total": 18,
-          "verdict": "missing"
+          "verdict": "pass"
         },
         "BB-015": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 14,
+          "reason": null,
           "total": 14,
-          "verdict": "missing"
+          "verdict": "pass"
         },
         "BB-016": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 16,
+          "reason": null,
           "total": 16,
-          "verdict": "missing"
+          "verdict": "pass"
         },
         "BB-017": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 16,
+          "reason": null,
           "total": 16,
-          "verdict": "missing"
+          "verdict": "pass"
         },
         "BB-018": {
           "critical_failed": [],
           "failed": [],
-          "passed": null,
-          "reason": "No session result",
+          "passed": 16,
+          "reason": null,
           "total": 16,
-          "verdict": "missing"
+          "verdict": "pass"
         }
       },
-      "smoke_attempts": 0,
-      "started_utc": null,
-      "status": "missing",
+      "smoke_attempts": 13,
+      "started_utc": "2026-12-25T15:27Z",
+      "status": "protocol",
       "unreached": [],
-      "unsubmitted": [
-        "BB-013",
-        "BB-014",
-        "BB-015",
-        "BB-016",
-        "BB-017",
-        "BB-018"
-      ]
+      "unsubmitted": []
     },
     {
       "activity": [

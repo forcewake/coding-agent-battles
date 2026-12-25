@@ -10,7 +10,13 @@ The original diagnostic tally was 4/4 for high and 3/4 for none. [None's test su
 
 We [replayed every submitted suite](booking-review.json) with just that restriction lifted. None's first score changed from 0/16 to 16/16 checks. The same thing happened to high on run 3. The only first-run difference on the original tasks disappears under the revised rule. Some other suites still missed real defects. See [the revision and its limits](../../tasks/booking-review.md). This is a post-hoc check on the existing files. The original receipts stand.
 
-Three useful comparisons to inspect:
+## What a real miss looks like
+
+[DeepSeek V4 Pro's second suite](evidence/pro/r2/BB-016/tests.py#L36-L46) checked a booking **inside** an existing one. It missed the opposite direction. If a room is booked from 10 to 20, a new booking from 5 to 25 covers the whole reservation. A [faulty calendar](../../tasks/BB-016-test-design/judge.py#L222-L224) checks only whether one of the new endpoints falls inside the old reservation. Neither does. The suite let that calendar pass.
+
+The [second receipt](evidence/pro/r2/BB-016/receipt.json) shows 15/16 with a critical miss, unchanged in the correction study. The [third suite](evidence/pro/r3/BB-016/tests.py#L12-L20) checks that exact 5-to-25 case and [passes 16/16](evidence/pro/r3/BB-016/receipt.json). These were separate attempts without feedback. All three Pro runs are diagnostic because the client read launcher files directly.
+
+## Other comparisons to inspect
 
 - **Inventory.** [MAI Code 2 Flash](evidence/mai-fast/r1/BB-013/receipt.json) missed seven checks on run 1, including a backdated retry before the cutoff. The later two runs both passed. The logbook retains all three.
 - **Large ranges.** [Hy4 high](evidence/hy-high/r1/BB-018/receipt.json) returned a batch with two misses. [Hy4 none](evidence/hy-none/r1/BB-018/receipt.json) exited before returning a batch. Both fail the task. Only the first receipt can identify individual misses. BB-018 was last in run 1, fourth in run 2 and second in run 3. This design cannot separate position from repetition.
