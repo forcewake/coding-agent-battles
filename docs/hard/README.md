@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**41/63 sessions reported** as of 2026-12-25T17:22Z. 156 submissions, 5 diagnostic sessions.
+**42/63 sessions reported** as of 2026-12-25T17:51Z. 162 submissions, 6 diagnostic sessions.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -34,7 +34,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | GPT-6.3 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra/r1/) | [6/6](../../series/flight-02/evidence/astra/r2/) | [6/6](../../series/flight-02/evidence/astra/r3/) |
 | DeepSeek V4.1 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-high/r1/) | [missing](../../series/flight-02/evidence/ds-high/r2/) | [missing](../../series/flight-02/evidence/ds-high/r3/) |
 | DeepSeek V4.1 Flash · low | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-low/r1/) | [missing](../../series/flight-02/evidence/ds-low/r2/) | [missing](../../series/flight-02/evidence/ds-low/r3/) |
-| Fable 5.2 · high | Claude | [6/6†](../../series/flight-02/evidence/fable/r1/) | [missing](../../series/flight-02/evidence/fable/r2/) | [missing](../../series/flight-02/evidence/fable/r3/) |
+| Fable 5.2 · high | Claude | [6/6†](../../series/flight-02/evidence/fable/r1/) | [6/6†](../../series/flight-02/evidence/fable/r2/) | [missing](../../series/flight-02/evidence/fable/r3/) |
 | MAI Code 2 Flash | GitHub Copilot | [2/6](../../series/flight-02/evidence/mai-fast/r1/) | [4/6](../../series/flight-02/evidence/mai-fast/r2/) | [2/6†](../../series/flight-02/evidence/mai-fast/r3/) |
 | DeepSeek V4.1 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-max/r1/) | [missing](../../series/flight-02/evidence/ds-max/r2/) | [missing](../../series/flight-02/evidence/ds-max/r3/) |
 | GPT-6.2 Sol · high | Codex | [0/6](../../series/flight-02/evidence/sol/r1/) | [0/6](../../series/flight-02/evidence/sol/r2/) | [0/6](../../series/flight-02/evidence/sol/r3/) |
@@ -55,9 +55,9 @@ Includes all submitted files, including diagnostic sessions. The last two column
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 24 | 1 | 1 | 5 | 32 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 23 | 2 | 1 | 5 | 32 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 25 | 1 | 0 | 5 | 32 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 13 | 0 | 13 | 5 | 32 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 22 | 4 | 0 | 5 | 32 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 19 | 7 | 0 | 5 | 32 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 25 | 1 | 1 | 5 | 31 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 24 | 2 | 1 | 5 | 31 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 26 | 1 | 0 | 5 | 31 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 14 | 0 | 13 | 5 | 31 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 23 | 4 | 0 | 5 | 31 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 20 | 7 | 0 | 5 | 31 |
