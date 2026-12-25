@@ -101,12 +101,12 @@ ds-high,2,complete,,2026-12-25T18:06Z,1251.698,BB-021,pass,26,26,,,97d898970f40c
 ds-high,2,complete,,2026-12-25T18:06Z,1251.698,BB-022,process timed out,,29,,,452c8af805024197230a440cfde73b5aa4de31feed09ba3d1dc5bb4ef247868f
 ds-high,2,complete,,2026-12-25T18:06Z,1251.698,BB-023,pass,28,28,,,4d726a9110d02377c9004a087753cfd648fd8070a694ae51553ea828b614fb40
 ds-high,2,complete,,2026-12-25T18:06Z,1251.698,BB-024,pass,24,24,,,0851d4683beb2538b40f468d8b2323a17ab7f122ba0ca54c3f2e60d27776c2c5
-ds-high,3,missing,,,,BB-019,missing,,,,,
-ds-high,3,missing,,,,BB-020,missing,,,,,
-ds-high,3,missing,,,,BB-021,missing,,,,,
-ds-high,3,missing,,,,BB-022,missing,,,,,
-ds-high,3,missing,,,,BB-023,missing,,,,,
-ds-high,3,missing,,,,BB-024,missing,,,,,
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-019,pass,30,30,,,baeb03409c879ef0cf49a14caf251c569bfe1bcb35cde20610d8d8ae258e1c55
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-020,pass,28,28,,,8e221e2c6463e0a5e07e3405ea78e80b2a7557fb0af954b44a52830f904941b1
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-021,pass,26,26,,,bfe511ac744c56437ac9623b51ab4378a049f1fa25dfc8cf30c27c384618b021
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-022,process timed out,,29,,,1a1c719f4c34ff3ca095a003e07e92a9d80766b274f4620cb1eb895f9ece47ed
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-023,pass,28,28,,,125b285b49a410a025106db0b0968b3f5eec5d613082766e1535d0e97b57d660
+ds-high,3,complete,,2026-12-25T18:31Z,1234.77,BB-024,pass,24,24,,,707cf6f65dc09e7980da55f985d0fc86cf5a8162e42ed5db3f839db523b12a44
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-019,infrastructure,,,,,
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-020,infrastructure,,,,,
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-021,infrastructure,,,,,
@@ -317,12 +317,12 @@ k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-021,pass,26,26,,,5ccbc7cbb250bf69f
 k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-022,process timed out,,29,,,888f804c103f442baee5d91b25525c36d0fcc81cf1a0180bef928c2630eebe84
 k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-023,pass,28,28,,,7af1330a1ee90bd228d6b0b2b1d8df179b901e248342137aa7b67cd88651d341
 k32,2,complete,,2026-12-25T18:06Z,1517.116,BB-024,pass,24,24,,,c75667c313534e48e4db4bad4b3274555e30d09ea10214985f579067ea75046d
-k32,3,missing,,,,BB-019,missing,,,,,
-k32,3,missing,,,,BB-020,missing,,,,,
-k32,3,missing,,,,BB-021,missing,,,,,
-k32,3,missing,,,,BB-022,missing,,,,,
-k32,3,missing,,,,BB-023,missing,,,,,
-k32,3,missing,,,,BB-024,missing,,,,,
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-019,process timed out,,30,,,df8b70875b671077b214d4ae25cdc7ce2e8aca352bf5c798b65dcc6e199b5ee6
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-020,pass,28,28,,,4a7726a3273d5085e031674ca006b70cc875efb44d3eb2c65c8362e2ffa70ae6
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-021,pass,26,26,,,5757846efc3fbae8fc9ec079407bc3be7bbba30ba7e1437d8a540e1e2a5718e6
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-022,fail,16,29,backtracking-diamond conflicts-both-ways global-lag-tradeoff hub-over-groups independent-groups layered-registry newest-needed-closure random-cores random-plans-a random-plans-b requirement-cycles tie-break-order yanked-releases,backtracking-diamond conflicts-both-ways global-lag-tradeoff independent-groups layered-registry random-cores random-plans-b requirement-cycles tie-break-order yanked-releases,bb874963db0c88f9009624dbc93ef18cbf82bcc1a44dfc6238f0ab4dc947c0b7
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-023,pass,28,28,,,c9443d58deb6c57742707075666c7b36913d8e12aeb2e2ba31702487b90c4e62
+k32,3,complete,,2026-12-25T18:33Z,1127.253,BB-024,pass,24,24,,,a68f534e37c2c4ce60a1b74e2043e9391399226b859e7878dac311a332c77437
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-019,infrastructure,,,,,
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-020,infrastructure,,,,,
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-021,infrastructure,,,,,
