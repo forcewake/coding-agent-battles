@@ -173,12 +173,12 @@ ds-max,2,complete,,2026-12-25T18:06Z,1322.507,BB-021,pass,26,26,,,39a75b3b70db78
 ds-max,2,complete,,2026-12-25T18:06Z,1322.507,BB-022,pass,29,29,,,c44a48edd4479d0aa73e15ef5719fdcf44f378cc305551b6bae75865f6e62865
 ds-max,2,complete,,2026-12-25T18:06Z,1322.507,BB-023,pass,28,28,,,7ff417cb691f020c39d0c18831b123386d3c8704102ace2ecac310432cb43641
 ds-max,2,complete,,2026-12-25T18:06Z,1322.507,BB-024,pass,24,24,,,7ce3b5c86c4653607636a36ead8d4227a46c923273524ff09a9ec5a88c47de8f
-ds-max,3,missing,,,,BB-019,missing,,,,,
-ds-max,3,missing,,,,BB-020,missing,,,,,
-ds-max,3,missing,,,,BB-021,missing,,,,,
-ds-max,3,missing,,,,BB-022,missing,,,,,
-ds-max,3,missing,,,,BB-023,missing,,,,,
-ds-max,3,missing,,,,BB-024,missing,,,,,
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-019,pass,30,30,,,641ed0cfda13d345ca8d4d2b39b9fd80f9db52424e052403ca41e76b1dac6f63
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-020,pass,28,28,,,ed3712a61824ce2423514f24f3d59c498d1ff46cd2e59fbd6b0806786d8372ee
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-021,pass,26,26,,,0097e08c885ac4f57f814372a0a3719c7b244d4b808153c6e732c8616dd463a9
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-022,process timed out,,29,,,e7015b9211ba5d5d473fffd9c8b67854c7df7628a693dc0b4509570686f79028
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-023,pass,28,28,,,86b8cee4727c9fa0e865f2f49287a4c58b681c5569899e1854f10749ce07478a
+ds-max,3,complete,,2026-12-25T18:31Z,1304.966,BB-024,pass,24,24,,,28302f01e9b2897eebe5ea38df9e8855a505e512948d65ec59d314bc284ee570
 sol,1,complete,,2026-12-25T16:34Z,5.98,BB-019,no submission,,,,,
 sol,1,complete,,2026-12-25T16:34Z,5.98,BB-020,no submission,,,,,
 sol,1,complete,,2026-12-25T16:34Z,5.98,BB-021,no submission,,,,,

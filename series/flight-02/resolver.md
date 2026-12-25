@@ -37,26 +37,34 @@ python3 -B scripts/resolver_probe.py terra 1 long-coupled-chain
 python3 -B scripts/resolver_probe.py astra 1 long-coupled-chain
 ```
 
-## Follow-up · Three OpenCode Go submissions
+## Follow-up · DeepSeek and Kimi on OpenCode Go
 
-On 25 December at 18:53 UTC we ran two of the same jobs on the third DeepSeek V4.1 Flash submissions. Both sessions used the same task order. Each cell below represents one isolated execution under concurrent load. A time means the answer matched exactly. These probes are separate from the earlier sample and carry no points.
+**The same chain exhausted the entire batch budget in four of six DeepSeek V4.1 Flash programs.** All six solved the nine-package conflict graph in under two seconds. Low and Max each passed the full resolver batch once, in different repetitions. All six sessions passed the other five tasks. The first attempts were interrupted by the shared quota and have no grades.
 
-| Run 3 | 40-package chain | Nine-package conflicts | Scored batch |
+On 25 December at 18:53–18:56 UTC we ran the two jobs separately for each program. Each duration below represents one isolated execution under concurrent load. A time means the answer matched exactly. The task order was the same across modes within each repetition and rotated between repetitions. These exploratory probes carry no points. Two observed runs per mode give little evidence of a stable difference.
+
+| Mode · run | 40-package chain | Nine-package conflicts | Scored batch |
 |---|---:|---:|---|
-| [Low](evidence/ds-low/r3/BB-022/receipt.json) | 0.284 s | 1.310 s | 29/29 |
-| [High](evidence/ds-high/r3/BB-022/receipt.json) | Over 15 s | 0.772 s | Timed out |
+| [Low · 2](evidence/ds-low/r2/BB-022/receipt.json) | Over 15 s | 0.728 s | Timed out |
+| [High · 2](evidence/ds-high/r2/BB-022/receipt.json) | Over 15 s | 1.834 s | Timed out |
+| [Max · 2](evidence/ds-max/r2/BB-022/receipt.json) | 0.157 s | 1.107 s | 29/29 |
+| [Low · 3](evidence/ds-low/r3/BB-022/receipt.json) | 0.284 s | 1.310 s | 29/29 |
+| [High · 3](evidence/ds-high/r3/BB-022/receipt.json) | Over 15 s | 0.772 s | Timed out |
+| [Max · 3](evidence/ds-max/r3/BB-022/receipt.json) | Over 15 s | 0.239 s | Timed out |
 
-The chain alone exhausted High’s batch budget. [Low](evidence/ds-low/r3/BB-022/solve.py#L467) splits the remaining graph again as choices become fixed. [High](evidence/ds-high/r3/BB-022/solve.py#L461) searches within its original components and prunes against a lower bound. The programs differ in several ways, so these runs cannot isolate the effect of either technique.
+In run 3, [Low](evidence/ds-low/r3/BB-022/solve.py#L467) splits the remaining graph again as choices become fixed. [High](evidence/ds-high/r3/BB-022/solve.py#L461) searches within its original components and prunes against a lower bound. The programs differ in several ways, so these runs cannot isolate the effect of either technique.
 
 [Kimi K3.2 Flash Max](evidence/k32/r3/BB-022/receipt.json) finished both batch orders and passed 16 of 29 checks. The first query in [newest-needed-closure](../../tasks/BB-022-resolver/cases.json#L4) asks to install `web`. The program selected `web 1.1.0` alone. That release requires both `http` and `log`. The expected plan also includes `http 1.4.0` and `log 3.0.0`.
 
-Replay the individual jobs using the same isolation precautions above. The timeout and the incomplete plan produce nonzero exits.
+Replay the individual jobs using the same isolation precautions above. Timeouts and the incomplete plan produce nonzero exits. Run the loop in a shell that continues after a failed command.
 
 ```sh
-python3 -B scripts/resolver_probe.py ds-low 3 long-coupled-chain
-python3 -B scripts/resolver_probe.py ds-high 3 long-coupled-chain
-python3 -B scripts/resolver_probe.py ds-low 3 dense-slot-conflicts
-python3 -B scripts/resolver_probe.py ds-high 3 dense-slot-conflicts
+for config in ds-low ds-high ds-max; do
+  for run in 2 3; do
+    python3 -B scripts/resolver_probe.py "$config" "$run" long-coupled-chain
+    python3 -B scripts/resolver_probe.py "$config" "$run" dense-slot-conflicts
+  done
+done
 python3 -B scripts/resolver_probe.py k32 3 newest-needed-closure
 ```
 
