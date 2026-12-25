@@ -1,0 +1,16 @@
+{
+  "pack": "pack-03",
+  "task": "BB-019",
+  "solution_sha256": "2564bdcf76ec1f64b4509a68725dbdb7b94c435dff17aac31c9e389c243536af",
+  "task_sha256": "3903bc8471f0bb9a6998af1ad364fdd5e7521941d36bfaf8b5a84251cad95ba2",
+  "verdict": "fail",
+  "passed": 28,
+  "total": 30,
+  "failed": [
+    "out-of-order-cutoffs",
+    "revised-month-end-batch"
+  ],
+  "critical_failed": [
+    "revised-month-end-batch"
+  ]
+}

@@ -23,12 +23,12 @@ hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-021,infrastructure,,,,,
 hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-022,infrastructure,,,,,
 hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-023,infrastructure,,,,,
 hy-none,1,infrastructure,,2026-12-25T16:33Z,432.954,BB-024,infrastructure,,,,,
-hy-none,2,missing,,,,BB-019,missing,,,,,
-hy-none,2,missing,,,,BB-020,missing,,,,,
-hy-none,2,missing,,,,BB-021,missing,,,,,
-hy-none,2,missing,,,,BB-022,missing,,,,,
-hy-none,2,missing,,,,BB-023,missing,,,,,
-hy-none,2,missing,,,,BB-024,missing,,,,,
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-019,fail,28,30,out-of-order-cutoffs revised-month-end-batch,revised-month-end-batch,2564bdcf76ec1f64b4509a68725dbdb7b94c435dff17aac31c9e389c243536af
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-020,pass,28,28,,,ba93256cdc57da59fed01f9bd4150ba258ba63e0c4f167e7ac0567a3cc6f772b
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-021,fail,22,26,oldest-grant-first several-credit-vintages split-payment-at-expiry zero-cap-zero-usage,oldest-grant-first several-credit-vintages split-payment-at-expiry,6e8856331230f5e4d38c9aefeb5c2e8de007897f54af62362c7101fe2ce4f9b4
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-022,process timed out,,29,,,407129ceb2865695542d885fcf8ef686c4c855e66b3163b74ca1824b63b618c7
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-023,fail,15,28,dropped-op-frees-window flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones offline-queue offline-replies-stale-connect reconnect-resends-in-order recreate-over-tombstone reject-delete-keeps-later-patch scale-limit sort-by-code-units stale-epoch-ack,dropped-op-frees-window fuzz-reconnects fuzz-tombstones offline-replies-stale-connect reconnect-resends-in-order recreate-over-tombstone reject-delete-keeps-later-patch stale-epoch-ack,a202bfc4d82de7dcd8e1e2e5303b64e1fc7a8601a6e7bf6ad990b4dad788c0f2
+hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-024,process exited 1,,24,,,82e905621e705f52793df749062b791bd3cd59000d0e26a1621e9cd0d1d49193
 hy-none,3,missing,,,,BB-019,missing,,,,,
 hy-none,3,missing,,,,BB-020,missing,,,,,
 hy-none,3,missing,,,,BB-021,missing,,,,,
@@ -329,18 +329,18 @@ k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-021,infrastructure,,,,,
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-022,infrastructure,,,,,
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-023,infrastructure,,,,,
 k31,1,infrastructure,,2026-12-25T16:33Z,380.293,BB-024,infrastructure,,,,,
-k31,2,missing,,,,BB-019,missing,,,,,
-k31,2,missing,,,,BB-020,missing,,,,,
-k31,2,missing,,,,BB-021,missing,,,,,
-k31,2,missing,,,,BB-022,missing,,,,,
-k31,2,missing,,,,BB-023,missing,,,,,
-k31,2,missing,,,,BB-024,missing,,,,,
-k31,3,missing,,,,BB-019,missing,,,,,
-k31,3,missing,,,,BB-020,missing,,,,,
-k31,3,missing,,,,BB-021,missing,,,,,
-k31,3,missing,,,,BB-022,missing,,,,,
-k31,3,missing,,,,BB-023,missing,,,,,
-k31,3,missing,,,,BB-024,missing,,,,,
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-019,pass,30,30,,,1b34e22ffd2bbd8cd1bf035488d86277d9f1e727a46c514856abbd87b17b2e63
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-020,pass,28,28,,,d3bad1776ff5c0e06846a7a5777b03b5168e2f417abaa40b18276b1f404f5450
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-021,fail,25,26,several-credit-vintages,several-credit-vintages,ffbd7c60ae8d417a14ecf3d82777546a3edb4a3dfb6f81aa2f04f339f5a2ea69
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-022,process timed out,,29,,,598e9cad8c94d9f4077eb7942fb4664aaf052e12d0826c7bd92f7bfd602eedae
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-023,pass,28,28,,,22a28e7d03c4c2e882322cf56229f99d10137b7eb93fa677cb1d5e8148ac4076
+k31,2,complete,,2026-12-25T18:06Z,380.581,BB-024,pass,24,24,,,4e534f9a11212400baa9c35367b048e67b5b2f0e75adf755ca5bfae5de456248
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-019,pass,30,30,,,f174051cddf7fd7114801ddd9b1dbdcc0175ae2fb3c2d52d916ed58b1c3ec22b
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-020,pass,28,28,,,9434a36efdf030cbaeca74d8408f4e1e6d9eb954a6d9d975f333161134a9eac0
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-021,pass,26,26,,,05f2d6156c4ecd8a1119d0e7a9b8a856b93e0b1821baf3c7bc591d8fe4195b93
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-022,process timed out,,29,,,fd57d937f7098fd3576486476c5aa34ca3702e5c3fae16f1c194e349000d5851
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-023,fail,22,28,flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones reconnect-resends-in-order scale-limit,fuzz-reconnects fuzz-tombstones reconnect-resends-in-order,4a429d3c00b4ba1a8b4082368ccb8d4b8573697426ab3a3dc84a865111224d89
+k31,3,complete,,2026-12-25T18:12Z,393.458,BB-024,fail,22,24,directed-return dispatch-2,directed-return dispatch-2,48c833ecfb32e7b22b3983753d9d834acc36b1397c27f6b95fdd6551446aa849
 go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-019,infrastructure,,,,,
 go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-020,infrastructure,,,,,
 go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-021,infrastructure,,,,,

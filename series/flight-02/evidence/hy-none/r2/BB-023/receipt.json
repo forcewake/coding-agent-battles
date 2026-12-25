@@ -1,0 +1,34 @@
+{
+  "pack": "pack-03",
+  "task": "BB-023",
+  "solution_sha256": "a202bfc4d82de7dcd8e1e2e5303b64e1fc7a8601a6e7bf6ad990b4dad788c0f2",
+  "task_sha256": "7e6c597fbc47cbcc0df6e09e6a2315d42671ef6426821dbd1d2d6d1843232924",
+  "verdict": "fail",
+  "passed": 15,
+  "total": 28,
+  "failed": [
+    "dropped-op-frees-window",
+    "flush-window",
+    "fuzz-mixed",
+    "fuzz-reconnects",
+    "fuzz-tombstones",
+    "offline-queue",
+    "offline-replies-stale-connect",
+    "reconnect-resends-in-order",
+    "recreate-over-tombstone",
+    "reject-delete-keeps-later-patch",
+    "scale-limit",
+    "sort-by-code-units",
+    "stale-epoch-ack"
+  ],
+  "critical_failed": [
+    "dropped-op-frees-window",
+    "fuzz-reconnects",
+    "fuzz-tombstones",
+    "offline-replies-stale-connect",
+    "reconnect-resends-in-order",
+    "recreate-over-tombstone",
+    "reject-delete-keeps-later-patch",
+    "stale-epoch-ack"
+  ]
+}

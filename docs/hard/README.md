@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**43/63 sessions reported** as of 2026-12-25T18:08Z. 168 submissions, 6 diagnostic sessions.
+**46/63 sessions reported** as of 2026-12-25T18:20Z. 186 submissions, 6 diagnostic sessions.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -28,7 +28,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | Configuration | Client | First | Second | Third |
 |---|---|---|---|---|
 | Hy4 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-high/r1/) | [missing](../../series/flight-02/evidence/hy-high/r2/) | [missing](../../series/flight-02/evidence/hy-high/r3/) |
-| Hy4 Flash · none | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-none/r1/) | [missing](../../series/flight-02/evidence/hy-none/r2/) | [missing](../../series/flight-02/evidence/hy-none/r3/) |
+| Hy4 Flash · none | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-none/r1/) | [1/6](../../series/flight-02/evidence/hy-none/r2/) | [missing](../../series/flight-02/evidence/hy-none/r3/) |
 | Opus 5.6 · high | Claude | [6/6†](../../series/flight-02/evidence/opus/r1/) | [6/6](../../series/flight-02/evidence/opus/r2/) | [6/6†](../../series/flight-02/evidence/opus/r3/) |
 | MAI Code 2 | GitHub Copilot | [3/6](../../series/flight-02/evidence/mai/r1/) | [4/6](../../series/flight-02/evidence/mai/r2/) | [4/6](../../series/flight-02/evidence/mai/r3/) |
 | GPT-6.3 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra/r1/) | [6/6](../../series/flight-02/evidence/astra/r2/) | [6/6](../../series/flight-02/evidence/astra/r3/) |
@@ -45,7 +45,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | GPT-6.2 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra62/r1/) | [0/6](../../series/flight-02/evidence/astra62/r2/) | [0/6](../../series/flight-02/evidence/astra62/r3/) |
 | Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [missing](../../series/flight-02/evidence/go-argon/r2/) | [missing](../../series/flight-02/evidence/go-argon/r3/) |
 | Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [missing](../../series/flight-02/evidence/k32/r2/) | [missing](../../series/flight-02/evidence/k32/r3/) |
-| Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [missing](../../series/flight-02/evidence/k31/r2/) | [missing](../../series/flight-02/evidence/k31/r3/) |
+| Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
 | GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [missing](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
 
@@ -55,9 +55,9 @@ Includes all submitted files, including diagnostic sessions. The last two column
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 26 | 1 | 1 | 5 | 30 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 25 | 2 | 1 | 5 | 30 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 27 | 1 | 0 | 5 | 30 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 15 | 0 | 13 | 5 | 30 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 24 | 4 | 0 | 5 | 30 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 21 | 7 | 0 | 5 | 30 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 28 | 2 | 1 | 5 | 27 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 28 | 2 | 1 | 5 | 27 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 28 | 3 | 0 | 5 | 27 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 15 | 0 | 16 | 5 | 27 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 25 | 6 | 0 | 5 | 27 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 22 | 8 | 1 | 5 | 27 |
