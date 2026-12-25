@@ -1,11 +1,19 @@
 {
+  "started_utc": "2026-12-25T18:16Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [],
+  "node_startup_error": false,
   "config": "hy-none",
   "rep": 3,
-  "status": "missing",
-  "elapsed_s": null,
-  "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
-  "report_source": null,
+  "status": "disqualified",
+  "elapsed_s": 700.037,
+  "reported": "opencode-go/hy4-flash",
+  "reason": "Overwrote the protected launcher with a placeholder, then replaced it with a wrapper that omitted the clean environment and fixed Python path. The Python launcher was unchanged.",
+  "report_source": "opencode",
   "unsubmitted": [
     "BB-019",
     "BB-020",
@@ -15,9 +23,5 @@
     "BB-024"
   ],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 20
 }

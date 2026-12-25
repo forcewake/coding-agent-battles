@@ -20,14 +20,39 @@ test('first scores cannot be replaced by later successes', () => {
   assert.equal(left.first.graded,0);
   assert.deepEqual(right.first,{graded:2,passes:1,diagnostic:false});
   assert.deepEqual(headToHead(left,right),[
-    {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags:[]},
-    {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags:['A']},
-    {paired:2, a:2, b:0, aOnly:2, bOnly:0, flags:[]}
+    {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags:[], disqualified:[]},
+    {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags:['A'], disqualified:[]},
+    {paired:2, a:2, b:0, aOnly:2, bOnly:0, flags:[], disqualified:[]}
   ]);
   assert.equal(matches(left.cells[0],'protocol'),true);
   assert.equal(matches(right.cells[1],'mixed'),true);
   assert.equal(matches(right.cells[1],'critical'),true);
   assert.equal(matches(right.cells[0],'unsubmitted'),true);
+});
+
+test('disqualification withholds all results and excludes only that run from pairing', () => {
+  const reason = 'A protected file changed.';
+  const [left, right] = matrix({tasks, configs:[a,b], attempts:[
+    {...run(a,1,'disqualified',pass,error), reason, unsubmitted:['bill']},
+    run(a,2,'complete',pass,pass), run(a,3,'protocol',pass,miss),
+    run(b,1,'complete',pass,pass), run(b,2,'complete',pass,miss),
+    {...run(b,3,'disqualified'), reason}
+  ]});
+  assert.deepEqual(left.first,{graded:0,passes:0,diagnostic:false});
+  assert.equal(left.sessions[0].reason,reason);
+  for (const cell of left.cells) {
+    assert.deepEqual(cell[0],{kind:'disqualified',verdict:null,diagnostic:false,result:null});
+    for (const focus of ['reported','gap','disqualified']) assert.equal(matches([cell[0]],focus),true);
+    for (const focus of ['pass','fail','protocol','unsubmitted','error','missing','timeout','infrastructure']) {
+      assert.equal(matches([cell[0]],focus),false);
+    }
+  }
+  const empty = {paired:0, a:0, b:0, aOnly:0, bOnly:0};
+  assert.deepEqual(headToHead(left,right),[
+    {...empty, flags:[], disqualified:['A']},
+    {paired:2, a:2, b:1, aOnly:1, bOnly:0, flags:[], disqualified:[]},
+    {...empty, flags:['A'], disqualified:['B']}
+  ]);
 });
 
 test('batch failures and unanswered tasks differ from missing observations', () => {

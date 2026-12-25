@@ -2,7 +2,7 @@
 
 const labels = {
   pass: ['✓', 'Pass'], fail: ['×', 'Fail'], critical: ['!', 'Critical miss'],
-  error: ['E', 'Execution error'], unsubmitted: ['U', 'No submission'],
+  error: ['E', 'Execution error'], unsubmitted: ['U', 'No submission'], disqualified: ['D', 'Disqualified'],
   missing: ['–', 'Missing'], infrastructure: ['I', 'Infrastructure'], timeout: ['T', 'Session timeout']
 };
 
@@ -45,11 +45,12 @@ function matches(cell, focus) {
 
 function headToHead(a, b) {
   return a.sessions.map((session, run) => {
-    const flags = [];
-    if (session.status === 'protocol') flags.push('A');
-    if (b.sessions[run].status === 'protocol') flags.push('B');
-    const counts = {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags};
-    if (flags.length) return counts;
+    const sessions = [session, b.sessions[run]];
+    const sides = status => ['A','B'].filter((_,i) => sessions[i].status === status);
+    const flags = sides('protocol');
+    const disqualified = sides('disqualified');
+    const counts = {paired:0, a:0, b:0, aOnly:0, bOnly:0, flags, disqualified};
+    if (flags.length || disqualified.length) return counts;
     a.cells.forEach((cell, j) => {
       const left = cell[run].verdict;
       const right = b.cells[j][run].verdict;
@@ -91,7 +92,7 @@ function app(data) {
     return symbol;
   };
   const sessionLabels = {complete:'Complete', protocol:'Protocol flag', missing:'Missing',
-    timeout:'Session timeout', infrastructure:'Infrastructure failure'};
+    timeout:'Session timeout', infrastructure:'Infrastructure failure', disqualified:'Disqualified'};
 
   $('protocol').href = prefix+'series/flight-02/plan.md';
   $('roster').href = prefix+'series/flight-02/design.json';
@@ -108,7 +109,7 @@ function app(data) {
     el('span','count',submissions+' submissions'),' ',el('span','snapshot',interim ? 'Interim snapshot' : 'Snapshot'),' ',stamp);
   $('coverage').append(el('strong',null,reported+'/'+sessions.length+' sessions reported'));
   const categories = {complete:'complete', protocol:'flagged', timeout:'timed out',
-    infrastructure:'infrastructure', missing:'missing'};
+    disqualified:'disqualified', infrastructure:'infrastructure', missing:'missing'};
   for (const [status,label] of Object.entries(categories)) {
     const n = sessions.filter(s => s.status === status).length;
     if (!n && status !== 'complete') continue;
@@ -139,7 +140,8 @@ function app(data) {
     title.append(mark(value),'Run '+session.rep+' · '+labels[kind][1]);
     card.append(title);
     if (diagnostic) card.append(el('p','flag','Protocol flag · Diagnostic only'));
-    if (!value.verdict) card.append(el('p',null,'No grade for this session.'));
+    if (kind === 'disqualified') card.append(el('p',null,'No grade. Solution and receipt withheld.'));
+    else if (!value.verdict) card.append(el('p',null,'No grade for this session.'));
     else if (!result) card.append(el('p',null,'No file submitted. This task counts as a failure.'));
     else if (kind === 'error') {
       card.append(el('p',null,'Failed without individual check scores.'));
@@ -338,6 +340,7 @@ function app(data) {
       const title = el('div','title',row.config.name);
       const session = row.sessions[0];
       title.append(el('span','meta',sessionLabels[session.status]));
+      if (session.status === 'disqualified' && session.reason) title.append(el('span','meta reason',session.reason));
       const score = el('div','pair-score',total ? stats[side]+'/'+total : '—');
       box.append(el('span','letter',side.toUpperCase()),title,score);
       $('pair').append(box);
@@ -393,9 +396,11 @@ function app(data) {
       for (const key of ['a','b','aOnly','bOnly']) {
         tr.append(el('td',key[0],counts.paired ? counts[key] : '—'));
       }
-      const basis = counts.flags.length ? counts.flags.join(' + ')+' flagged'
-        : counts.paired ? 'Eligible' : 'No pairs';
-      tr.append(el('td',counts.flags.length ? 'flags' : '',basis));
+      const exclusions = [];
+      if (counts.disqualified.length) exclusions.push(counts.disqualified.join(' + ')+' disqualified');
+      if (counts.flags.length) exclusions.push(counts.flags.join(' + ')+' flagged');
+      const basis = exclusions.join(' · ') || (counts.paired ? 'Eligible' : 'No pairs');
+      tr.append(el('td',exclusions.length ? 'flags' : '',basis));
       return tr;
     }));
     $('duel').replaceChildren(...tasks.map((task,j) => {

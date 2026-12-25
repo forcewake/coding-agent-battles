@@ -38,6 +38,7 @@ Follow a run link from the [results table](../../docs/hard/README.md#all-runs). 
 
 - **Complete** includes clients that asked the operator to confirm and stopped. Each unanswered task gets a failure in the unattended workflow. No program was evaluated for that task.
 - **Protocol** keeps any grades for diagnosis. One flag excludes that whole session from paired comparisons.
+- **Disqualified** means the [frozen plan](plan.md#counting-outcomes) requires withholding the whole session. Only the attempt record and reason are public. All six task rows are unscored and excluded from replay. For [Hy4 Flash None, run 3](evidence/hy-none/r3/attempt.json), the client overwrote the supplied shell launcher, then rebuilt it without its clean environment and fixed interpreter path. The Python launcher itself was unchanged. No replacement run was issued.
 - **Infrastructure** and **timeout** are ungraded sessions. In this series OpenCode Go interrupted work when its shared five-hour allowance ran out. Partial edits from interrupted sessions are withheld. Later scheduled repetitions use their own order, even after an interruption.
 - **Missing** reserves a slot without a final report at the snapshot time. Refresh the data before drawing conclusions about coverage.
 

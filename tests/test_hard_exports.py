@@ -61,6 +61,29 @@ class ExportTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.read_slot(**(missing | bad))
 
+    def test_disqualification_withholds_every_file_and_does_not_count_as_failure(self):
+        dq = dict(status="disqualified", reason="Replaced the launcher.")
+        rejected = self.read_slot(**dq)
+        self.assertEqual(rejected["results"], dict.fromkeys(hard.TASKS))
+        for bad in (dict(reason=None), dict(unsubmitted=REST), dict(flags=["direct-edit"])):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.read_slot(**(dq | bad))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "attempt.json").write_text(json.dumps(record(**dq)))
+            (path / KEY).mkdir()
+            with self.assertRaisesRegex(ValueError, "unexpected entries"):
+                report.attempt(path, CONFIG, 1, dict.fromkeys(hard.TASKS, TASK))
+        data = dict(attempts=[rejected], primary=["one", "two"], configs=[CONFIG], as_of_utc=TIME,
+                    tasks=[dict(id=KEY, slug="task", title="Example")])
+        rows = list(csv.DictReader(report.export_csv(data).splitlines()))
+        self.assertEqual(len(rows), len(hard.TASKS))
+        self.assertTrue(all(r["outcome"] == "disqualified" and not r["submission_sha256"] for r in rows))
+        page = report.markdown(data)
+        self.assertIn("1 disqualified", page)
+        self.assertIn(dq["reason"], page)
+        self.assertIn("| 0 | 0 | 0 | 0 | 1 |", page)
+
     def test_receipt_must_describe_the_exact_checks_and_answer(self):
         report.validate(receipt(), KEY, TASK, CODE)
         for bad in (dict(task=REST[0]), dict(task_sha256="b" * 64), dict(solution_sha256="b" * 64),
@@ -103,7 +126,7 @@ class ExportTests(unittest.TestCase):
         data["attempts"].append(left)
         self.assertIn("Both passed 2. Only MAI Code 2 passed 2. Only Flash passed 1. Neither passed 1.",
                       report.contrast(data))
-        for status in ("protocol", "infrastructure", "timeout", "missing"):
+        for status in ("protocol", "infrastructure", "timeout", "missing", "disqualified"):
             with self.subTest(status=status):
                 left["status"] = status
                 self.assertIn("No eligible", report.contrast(data))

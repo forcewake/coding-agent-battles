@@ -40,7 +40,8 @@ def validate(result, key, task, code):
 def attempt(folder, config, rep, catalog):
     pilot.directory(folder)
     a = pilot.load(folder / "attempt.json")
-    missing = pilot.check_attempt(a, config["id"], rep, hard.TASKS, ("smoke-skipped",))
+    missing = pilot.check_attempt(a, config["id"], rep, hard.TASKS, ("smoke-skipped",),
+                                  extra_statuses=("disqualified",))
     status = a["status"]
     require(status != "partial" and a["reported"] in (None, config["model"]), "unverified slot")
     if status in ("complete", "protocol"):
@@ -181,12 +182,13 @@ def markdown(data):
     runs = data["attempts"]
     seen = sum(a["status"] != "missing" for a in runs)
     flagged = sum(a["status"] == "protocol" for a in runs)
+    excluded = sum(a["status"] == "disqualified" for a in runs)
     submissions = sum(bool(r) for a in runs for r in a["results"].values())
     rows = ["# Flight 02 · Harder maintenance tasks", "",
             "[Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · "
             "[CSV](attempts.csv) · [JSON](results.json)", "",
             f"**{seen}/{len(runs)} sessions reported** as of {data['as_of_utc']}. "
-            f"{submissions} submissions, {flagged} diagnostic sessions.", "",
+            f"{submissions} graded submissions, {flagged} diagnostic sessions, {excluded} disqualified.", "",
             "## First attempt · MAI Code 2 and MAI Code 2 Flash", "", contrast(data), "",
             *paired_receipts(data),
             "Six tasks share one time budget. Later runs use different orders. Keep this series separate "
@@ -206,14 +208,22 @@ def markdown(data):
                 label = f"{passes(a)}/6{flag}" if a["status"] in ("complete", "protocol") else a["status"]
                 cells.append(f"[{label}](../../series/flight-02/evidence/{a['config']}/r{a['rep']}/)")
         rows.append(f"| {c['name']} | {c['harness']} | " + " | ".join(cells) + " |")
-    rows.extend(["", "## Task outcomes", "", "Includes all submitted files, including diagnostic sessions. "
+    if excluded:
+        rows.extend(["", "### Disqualified sessions", "",
+                     "These runs have no grades. All six solutions are withheld."])
+        for a in runs:
+            if a["status"] == "disqualified":
+                name = next(c["name"] for c in data["configs"] if c["id"] == a["config"])
+                path = f"../../series/flight-02/evidence/{a['config']}/r{a['rep']}/attempt.json"
+                rows.extend(["", f"- [{name} · run {a['rep']}]({path}) — {a['reason']}"])
+    rows.extend(["", "## Task outcomes", "", "Includes all graded files, including diagnostic sessions. "
                  "The last two columns separate missing answers in completed sessions from unscored slots.", "",
                  "| Task | Passed | Check misses | Batch errors | No answer | Unscored |",
                  "|---|---:|---:|---:|---:|---:|"])
     for t in data["tasks"]:
         outcomes = [outcome(a, a["results"][t["id"]]) for a in runs]
         values = [outcomes.count(k) for k in ("pass", "fail")]
-        gaps = sum(outcomes.count(k) for k in ("missing", "infrastructure", "timeout"))
+        gaps = sum(outcomes.count(k) for k in ("missing", "infrastructure", "timeout", "disqualified"))
         absent = outcomes.count("no submission")
         values += [len(runs) - sum(values) - gaps - absent, absent, gaps]
         rows.append(f"| [{t['title']}](../../tasks/{t['slug']}/task.md) | " + " | ".join(map(str, values)) + " |")

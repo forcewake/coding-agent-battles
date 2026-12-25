@@ -102,10 +102,11 @@ def withdrawals(series, design, roster):
     return routes
 
 
-def check_attempt(a, config, rep, tasks=TASKS, extra_flags=()):
+def check_attempt(a, config, rep, tasks=TASKS, extra_flags=(), *, extra_statuses=()):
     community.fields(a, ATTEMPT_FIELDS)
     require(a["config"] == config and type(a["rep"]) is int and a["rep"] == rep, "wrong attempt ID")
-    require(a["status"] in STATUSES and community.integer(a["smoke_attempts"]), "bad status or smoke count")
+    require(a["status"] in (*STATUSES, *extra_statuses) and community.integer(a["smoke_attempts"]),
+            "bad status or smoke count")
     if a["started_utc"] is not None:
         utc_minute(a["started_utc"])
     else:

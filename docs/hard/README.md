@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**48/63 sessions reported** as of 2026-12-25T18:27Z. 198 submissions, 6 diagnostic sessions.
+**49/63 sessions reported** as of 2026-12-25T18:29Z. 198 graded submissions, 6 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -28,7 +28,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | Configuration | Client | First | Second | Third |
 |---|---|---|---|---|
 | Hy4 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-high/r1/) | [3/6](../../series/flight-02/evidence/hy-high/r2/) | [missing](../../series/flight-02/evidence/hy-high/r3/) |
-| Hy4 Flash · none | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-none/r1/) | [1/6](../../series/flight-02/evidence/hy-none/r2/) | [missing](../../series/flight-02/evidence/hy-none/r3/) |
+| Hy4 Flash · none | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-none/r1/) | [1/6](../../series/flight-02/evidence/hy-none/r2/) | [disqualified](../../series/flight-02/evidence/hy-none/r3/) |
 | Opus 5.6 · high | Claude | [6/6†](../../series/flight-02/evidence/opus/r1/) | [6/6](../../series/flight-02/evidence/opus/r2/) | [6/6†](../../series/flight-02/evidence/opus/r3/) |
 | MAI Code 2 | GitHub Copilot | [3/6](../../series/flight-02/evidence/mai/r1/) | [4/6](../../series/flight-02/evidence/mai/r2/) | [4/6](../../series/flight-02/evidence/mai/r3/) |
 | GPT-6.3 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra/r1/) | [6/6](../../series/flight-02/evidence/astra/r2/) | [6/6](../../series/flight-02/evidence/astra/r3/) |
@@ -49,9 +49,15 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [missing](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
 
+### Disqualified sessions
+
+These runs have no grades. All six solutions are withheld.
+
+- [Hy4 Flash · none · run 3](../../series/flight-02/evidence/hy-none/r3/attempt.json) — Overwrote the protected launcher with a placeholder, then replaced it with a wrapper that omitted the clean environment and fixed Python path. The Python launcher was unchanged.
+
 ## Task outcomes
 
-Includes all submitted files, including diagnostic sessions. The last two columns separate missing answers in completed sessions from unscored slots.
+Includes all graded files, including diagnostic sessions. The last two columns separate missing answers in completed sessions from unscored slots.
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|

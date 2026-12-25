@@ -29,12 +29,12 @@ hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-021,fail,22,26,oldest-grant-fir
 hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-022,process timed out,,29,,,407129ceb2865695542d885fcf8ef686c4c855e66b3163b74ca1824b63b618c7
 hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-023,fail,15,28,dropped-op-frees-window flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones offline-queue offline-replies-stale-connect reconnect-resends-in-order recreate-over-tombstone reject-delete-keeps-later-patch scale-limit sort-by-code-units stale-epoch-ack,dropped-op-frees-window fuzz-reconnects fuzz-tombstones offline-replies-stale-connect reconnect-resends-in-order recreate-over-tombstone reject-delete-keeps-later-patch stale-epoch-ack,a202bfc4d82de7dcd8e1e2e5303b64e1fc7a8601a6e7bf6ad990b4dad788c0f2
 hy-none,2,complete,,2026-12-25T18:06Z,602.976,BB-024,process exited 1,,24,,,82e905621e705f52793df749062b791bd3cd59000d0e26a1621e9cd0d1d49193
-hy-none,3,missing,,,,BB-019,missing,,,,,
-hy-none,3,missing,,,,BB-020,missing,,,,,
-hy-none,3,missing,,,,BB-021,missing,,,,,
-hy-none,3,missing,,,,BB-022,missing,,,,,
-hy-none,3,missing,,,,BB-023,missing,,,,,
-hy-none,3,missing,,,,BB-024,missing,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-019,disqualified,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-020,disqualified,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-021,disqualified,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-022,disqualified,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-023,disqualified,,,,,
+hy-none,3,disqualified,,2026-12-25T18:16Z,700.037,BB-024,disqualified,,,,,
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-019,pass,30,30,,,50bef448f0d25058e24143ec81af326ca4a2c47f9bba70c6480299b2f58e8448
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-020,pass,28,28,,,231f561a7ef8036e410dc9a397f184cdba86cdc9fbbb332737b4cf553e813c75
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-021,pass,26,26,,,ffa4794736933fffda0a040b4d29ec2de354b6e7e57da009b08ae0cefcca04eb

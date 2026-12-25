@@ -10,6 +10,7 @@ header nav {flex-wrap:wrap;gap:6px 20px}
 #reset {font-size:13px;border:none;padding:0;background:none;text-decoration:underline;text-underline-offset:3px}
 #coverage .missing {background:none}
 #coverage .protocol,#coverage .protocol b,.reason {color:#92400e}
+#coverage .disqualified,#coverage .disqualified b {color:#81204b}
 #primary {margin-top:20px}
 #pair .pair-score {margin-left:auto}
 #paired strong {font-size:14px}
@@ -32,6 +33,7 @@ header nav {flex-wrap:wrap;gap:6px 20px}
 .symbol.timeout {color:#5d396a;background:#f3e5f4}
 .symbol.unsubmitted {color:#794b0b;background:#ffedb9}
 .symbol.error {background:#f5d9d4;color:#812523}
+.symbol.disqualified {background:#81204b;color:white}
 .symbol.diagnostic {outline:1.5px dashed #92400e;outline-offset:-1.5px}
 .symbol.critical.diagnostic {outline-color:#ffdc94}
 #matrix .task-label .code {color:var(--sub)}
@@ -78,6 +80,7 @@ header nav {flex-wrap:wrap;gap:6px 20px}
   #comparison th,#comparison td {padding:6px 1px;overflow-wrap:anywhere}
   #comparison th:first-child {width:10%}
   #comparison th:nth-child(2) {width:15%}
+  #comparison th:last-child {width:23%}
   .controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   #search {width:100%;grid-column:span 2}
   .controls select {width:100%}
