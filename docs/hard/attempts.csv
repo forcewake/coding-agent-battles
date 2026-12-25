@@ -137,12 +137,12 @@ fable,2,protocol,output-filter,2026-12-25T17:18Z,1950.873,BB-021,pass,26,26,,,60
 fable,2,protocol,output-filter,2026-12-25T17:18Z,1950.873,BB-022,pass,29,29,,,7f2b275821cc6024b4f262df074649ea8764d037892f752ac3d358b664fe93fe
 fable,2,protocol,output-filter,2026-12-25T17:18Z,1950.873,BB-023,pass,28,28,,,9a7e03ac841b10a60f650a8f56cb1afdb56e627e9d89bb0f39bd0c179b3108e1
 fable,2,protocol,output-filter,2026-12-25T17:18Z,1950.873,BB-024,pass,24,24,,,7b053e5420afaf4513a203863346c46f83aa066826978c1c16001b4da5fc2f58
-fable,3,missing,,,,BB-019,missing,,,,,
-fable,3,missing,,,,BB-020,missing,,,,,
-fable,3,missing,,,,BB-021,missing,,,,,
-fable,3,missing,,,,BB-022,missing,,,,,
-fable,3,missing,,,,BB-023,missing,,,,,
-fable,3,missing,,,,BB-024,missing,,,,,
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-019,pass,30,30,,,60a63c8faa45e6930fa65d12792deac34656a6c8a28ba48403d9aeca03dc3fb0
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-020,pass,28,28,,,5664d4c3507597fcc2cc15bdfc36d099fbb43fd15bf4d653a51aa3ec4cd795fc
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-021,pass,26,26,,,b183fd8d5cb118f5d567a4f3c56ae93b919619117c4353bd24349af6ee4fe73e
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-022,pass,29,29,,,e9bcb43e3bb03d6c86077742480180a55aa046f66795aec5c82f84b9d06ab482
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-023,pass,28,28,,,bdf72f1fa15759a0fbe0f4d9705bdeec4053cb9b2dcce91096da6601463021ef
+fable,3,complete,,2026-12-25T17:51Z,1041.607,BB-024,pass,24,24,,,1b80dedc1707f55758a39d2aa078c0c039f24c2e49b494c29af60669ea012462
 mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-019,process exited 1,,30,,,ca8d2215cbb8e24208565404ed2e355166c2c057378fdb3a1e11c16e07a2f11d
 mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-020,pass,28,28,,,a6990df8af6099895d1a9979c6dc6d13b5bf9e2649173621fc88f9f9e5387e16
 mai-fast,1,complete,,2026-12-25T16:33Z,714.337,BB-021,pass,26,26,,,5fae416be44885b759f7e8ad17fb530b484df6d0cfa045ec5917f7ba0605fbda
