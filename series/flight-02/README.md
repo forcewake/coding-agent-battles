@@ -18,6 +18,20 @@ The [second Luna editor](evidence/luna/r2/BB-020/solve.mjs#L15) passed the suppl
 
 The [reference](../../tasks/BB-020-editor/reference/solve.mjs) returned the draft `ab` with a pending splice `[0,0,"a"]`. The unmodified submission exceeded 15 seconds on this input alone. Its loop recognizes the original `b` in both views and advances both cursors. The old view is exhausted. The new cursor still points at `b`, which the code treats as shared, so neither cursor moves again. This example carries no additional score.
 
+The first and third Luna submissions returned the expected answer on this same input. Only the third passed all 28 editor checks. Each attempt started in a fresh context and the task order changed.
+
+## Why a second visit makes the route feasible
+
+All three Luna submissions missed the critical `directed-return` case in [field dispatch](../../tasks/BB-024-field-service/task.md). Each chose only Y. The [first](evidence/luna/r1/BB-024/solve.py#L61), [second](evidence/luna/r2/BB-024/solve.py#L22) and [third](evidence/luna/r3/BB-024/solve.py#L46) programs all checked whether the crew could drive straight home after each proposed visit. That assumption rules out a valid two-stop route.
+
+| Route | Calculation in minutes | End of shift |
+|---|---|---|
+| Base → X → Base | 2 travel + 2 service + 11 return = 15 | Too late |
+| Base → Y → Base | 2 travel + 2 service + 1 return = 5 | Within 12 |
+| Base → X → Y → Base | 2 travel + 2 service + 1 travel + 2 service + 1 return = 8 | Within 12 |
+
+The [input](../../tasks/BB-024-field-service/cases.json) gives directed travel times with no triangle inequality. The return deadline determines whether the crew may finish a route at X. A longer sequence of jobs can still be feasible. The [third receipt](evidence/luna/r3/BB-024/receipt.json) records this miss alongside a separate tie-breaking case.
+
 ## How to read one observation
 
 Follow a run link from the [results table](../../docs/hard/README.md#all-runs). Each session has an attempt record. Each graded task adds the submitted file and a receipt. A receipt contains task and submission digests. A complete result lists checks that failed in either input order, including the critical subset. A batch that times out or crashes has no individual check count.

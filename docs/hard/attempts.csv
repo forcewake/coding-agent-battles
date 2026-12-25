@@ -41,12 +41,12 @@ opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-021,pass,26,26,,,ffa47
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-022,pass,29,29,,,0f2099108a005d300b7ba5e6105b97b7afdae3adde0a7d691b491bd24329eb2b
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-023,pass,28,28,,,cb3c78877a710e663e12c7262816512283b807897ed2924192d29632ec94fecc
 opus,1,protocol,shell-output,2026-12-25T16:33Z,678.603,BB-024,pass,24,24,,,7e5459e44b7b55bc89f1510e93d463f14c30dbdd6d75186b506ee7a40c6a2292
-opus,2,missing,,,,BB-019,missing,,,,,
-opus,2,missing,,,,BB-020,missing,,,,,
-opus,2,missing,,,,BB-021,missing,,,,,
-opus,2,missing,,,,BB-022,missing,,,,,
-opus,2,missing,,,,BB-023,missing,,,,,
-opus,2,missing,,,,BB-024,missing,,,,,
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-019,pass,30,30,,,e5a38e10b5b0cf1d36f14eab400c387cf36d29e606475905844d29103912aaed
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-020,pass,28,28,,,494a764376b7d73e43df4a7d7e413937432b2fe5e968ffea7275589f6da0e157
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-021,pass,26,26,,,ea6479378e0cd317d1414398ad1dec93eee1085d84ac4935994bb4d89c9dce5d
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-022,pass,29,29,,,2c15731b2e97d23431ba806725931cd1729269ba7f0e4a61d2441adab851942c
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-023,pass,28,28,,,661839eb7bc4a727f695490d999c19483cf2c5eb6896fd44e2b97626e4f18bc5
+opus,2,complete,,2026-12-25T16:45Z,1155.652,BB-024,pass,24,24,,,459b9b52224dd5693ae5ada86cec1be7d95a34eddb6a70c20417e446666b95d7
 opus,3,missing,,,,BB-019,missing,,,,,
 opus,3,missing,,,,BB-020,missing,,,,,
 opus,3,missing,,,,BB-021,missing,,,,,
@@ -263,12 +263,12 @@ luna,2,complete,,2026-12-25T16:47Z,595.689,BB-021,pass,26,26,,,99a115a9e04984190
 luna,2,complete,,2026-12-25T16:47Z,595.689,BB-022,process timed out,,29,,,26edef5d525a330ebd0d0fc737e60b6be0a745889093c90930bfde8923e718b6
 luna,2,complete,,2026-12-25T16:47Z,595.689,BB-023,pass,28,28,,,ed60bf0a576d7fc044bd42dc33f53076fec9584433842da0bb76040e88a08fc0
 luna,2,complete,,2026-12-25T16:47Z,595.689,BB-024,fail,23,24,directed-return,directed-return,1ae607d363911fa2fe52682a50fbc89b376d506d9640f801359eef88394f746a
-luna,3,missing,,,,BB-019,missing,,,,,
-luna,3,missing,,,,BB-020,missing,,,,,
-luna,3,missing,,,,BB-021,missing,,,,,
-luna,3,missing,,,,BB-022,missing,,,,,
-luna,3,missing,,,,BB-023,missing,,,,,
-luna,3,missing,,,,BB-024,missing,,,,,
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-019,pass,30,30,,,1f6701dbd6b23e93454a850c3d6c0d71fb5c4cb6230a727956561fd3501dbd47
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-020,pass,28,28,,,60430dd17be1ff43682179d8c2aa0ff80939f38d423be9e85f56217167e2cbef
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-021,pass,26,26,,,9216d7cfc1a02240c9e00e9a4e2fd27d87ee63df49e2c70710e568afa4634487
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-022,process timed out,,29,,,c46067592ab94eeda822c09c8b601f5967dda190ed4200a1c0160b283372ae36
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-023,pass,28,28,,,41941cdde2ba0ebe1fb6a7ce55010a6c5176200cb5f0fc058443ffc1b06ee5e1
+luna,3,complete,,2026-12-25T16:58Z,416.841,BB-024,fail,22,24,directed-return dispatch-2,directed-return dispatch-2,9a60b7d68488702d893092f376fe259ac1507c2079e78090e592056877c353c6
 astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-019,pass,30,30,,,5e26aaad7572b616eb63f9cd956d16872ed3c1b8858efafd93b3f87cbeb60eb4
 astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-020,pass,28,28,,,8c5e0a5711638ccdc5bfb19bf004b63571b1befd468f45791b8719e2cd68622d
 astra62,1,complete,,2026-12-25T16:36Z,193.237,BB-021,pass,26,26,,,b2ab6529bb43c26b83438387073d8df3042525225d9758020a1400e2ebcce043
