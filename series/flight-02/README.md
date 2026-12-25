@@ -32,6 +32,8 @@ All three Luna submissions missed the critical `directed-return` case in [field 
 
 The [input](../../tasks/BB-024-field-service/cases.json) gives directed travel times with no triangle inequality. The return deadline determines whether the crew may finish a route at X. A longer sequence of jobs can still be feasible. The [third receipt](evidence/luna/r3/BB-024/receipt.json) records this miss alongside a separate tie-breaking case.
 
+Gemini 4 Argon produced both behaviors in fresh sessions. Its [second program](evidence/go-argon/r2/BB-024/solve.py#L52) dropped the entire branch when a direct return from X would miss the deadline. It chose Y alone, losing one job in its [only missed check](evidence/go-argon/r2/BB-024/receipt.json). The [third program](evidence/go-argon/r3/BB-024/solve.py#L76) checked the return time before saving a finished route and kept exploring extensions either way. On the same input it reached X at minute 2, Y at minute 5 and base at minute 8. It [passed all 24 checks](evidence/go-argon/r3/BB-024/receipt.json). Neither session received feedback from the external grader.
+
 ## How to read one observation
 
 Follow a run link from the [results table](../../docs/hard/README.md#all-runs). Each session has an attempt record. Each graded task adds the submitted file and a receipt. A receipt contains task and submission digests. A complete result lists checks that failed in either input order, including the critical subset. A batch that times out or crashes has no individual check count.

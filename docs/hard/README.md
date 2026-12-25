@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**58/63 sessions reported** as of 2026-12-25T18:55Z. 252 graded submissions, 7 diagnostic sessions, 1 disqualified.
+**59/63 sessions reported** as of 2026-12-25T18:57Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -43,7 +43,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | GPT-6.1 Terra · high | Codex | [5/6](../../series/flight-02/evidence/terra/r1/) | [5/6](../../series/flight-02/evidence/terra/r2/) | [5/6](../../series/flight-02/evidence/terra/r3/) |
 | GPT-6 Luna · high | Codex | [2/6](../../series/flight-02/evidence/luna/r1/) | [3/6](../../series/flight-02/evidence/luna/r2/) | [4/6](../../series/flight-02/evidence/luna/r3/) |
 | GPT-6.2 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra62/r1/) | [0/6](../../series/flight-02/evidence/astra62/r2/) | [0/6](../../series/flight-02/evidence/astra62/r3/) |
-| Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [missing](../../series/flight-02/evidence/go-argon/r3/) |
+| Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [6/6](../../series/flight-02/evidence/go-argon/r3/) |
 | Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [5/6](../../series/flight-02/evidence/k32/r2/) | [4/6](../../series/flight-02/evidence/k32/r3/) |
 | Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
 | GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [missing](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
@@ -61,9 +61,9 @@ Includes all graded files, including diagnostic sessions. The last two columns s
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 37 | 2 | 3 | 5 | 16 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 39 | 2 | 1 | 5 | 16 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 37 | 5 | 0 | 5 | 16 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 18 | 1 | 23 | 5 | 16 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 36 | 6 | 0 | 5 | 16 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 31 | 10 | 1 | 5 | 16 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 38 | 2 | 3 | 5 | 15 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 40 | 2 | 1 | 5 | 15 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 38 | 5 | 0 | 5 | 15 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 19 | 1 | 23 | 5 | 15 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 37 | 6 | 0 | 5 | 15 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 32 | 10 | 1 | 5 | 15 |
