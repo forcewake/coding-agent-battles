@@ -7,8 +7,9 @@ credentials, or provider session identifiers.
 
 Default targets, relative to the repository root:
 
-- every file under ``docs/rounds/`` and ``docs/pack/``
-- Pack 01 briefs, fixtures, verifiers and controls under ``tasks/``
+- every file under ``docs/rounds/``, ``docs/pack/`` and ``docs/pilot/``
+- Flight 01 solutions, receipts and attempt records
+- Pack 01 and 02 briefs, fixtures, verifiers and controls under ``tasks/``
 - the legacy scaffold logs ``runs/*/agents/agy/agy-cli.log``
 
 Paths given on the command line replace the default targets.
@@ -23,6 +24,7 @@ Standard library only. No network access. Read-only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import sys
 from dataclasses import dataclass
@@ -30,7 +32,8 @@ from pathlib import Path
 from typing import Callable, Iterable, Optional, Sequence
 
 ROUNDS_DIR = "docs/rounds"
-EXPORTS = (ROUNDS_DIR, "docs/pack")
+EXPORTS = (ROUNDS_DIR, "docs/pack", "docs/pilot")
+EVIDENCE = "series/flight-01/evidence"
 LEGACY_LOG_GLOB = "runs/*/agents/agy/agy-cli.log"
 
 # Text formats that can be scanned line by line. Anything else under
@@ -195,6 +198,18 @@ def _is_under(path: Path, parent: Path) -> bool:
     return True
 
 
+# "token" in these BB-016 suites names a booking ID or a deliberately
+# missing ID. Bind manual review to exact bytes, specific lines and one
+# heuristic. An edit, a different exercise or another rule still fails.
+REVIEWED_BOOKING_IDS = {
+    "bbd3f8c128a2e5cdd72559a7a9b4f8b3f435a219a52de14782ddcf7dc6c9670a": {31},
+    "7c6f905b9a4a196d33f9fc2d9d298d214846cbb01b715ff868c3d0ea7d2d56df": {64, 72},
+    "f14e4303419ff774161c4a92a26f9d20facdbf48c6317edd2a798f713793d71e": {117},
+    "e5824e1c71605c3ee6c96927666047776d702b16128a453532e1f0f4e3d3fe48": {87, 159, 177, 251},
+    "b71ca04ad5d7e614ad29e9097078437dfa869f8728e3f53f6eb71a026fd6fc07": {40, 99, 108, 110, 126, 128, 213, 231},
+}
+
+
 def scan_file(path: Path, root: Path) -> list[Finding]:
     shown = _display(path, root)
     findings: list[Finding] = []
@@ -211,6 +226,10 @@ def scan_file(path: Path, root: Path) -> list[Finding]:
     for _, rule in scan_text(shown):
         add(0, rule.rule_id + "-in-name", rule.category)
 
+    if _is_under(path.parent, root / EVIDENCE) and path.suffix not in {".json", ".sql", ".py", ".mjs"}:
+        add(0, "unscannable-file-type", "file-policy")
+        return findings
+
     if in_rounds and path.suffix.lower() not in ROUNDS_TEXT_SUFFIXES:
         add(0, "unscannable-file-type", "file-policy")
         return findings
@@ -225,7 +244,12 @@ def scan_file(path: Path, root: Path) -> list[Finding]:
         add(0, "binary-content", "file-policy")
         return findings
 
+    reviewed = ()
+    if _is_under(path.parent, root / EVIDENCE) and path.parts[-2:] == ("BB-016", "tests.py"):
+        reviewed = REVIEWED_BOOKING_IDS.get(hashlib.sha256(text.encode()).hexdigest(), ())
     for line, rule in scan_text(text):
+        if line in reviewed and rule.rule_id == "credential-assignment":
+            continue
         add(line, rule.rule_id, rule.category)
     return findings
 
@@ -241,14 +265,14 @@ def _walk(path: Path) -> Iterable[Path]:
 
 def default_targets(root: Path) -> list[Path]:
     targets: list[Path] = []
-    for folder in EXPORTS:
-        if (root / folder).is_dir():
+    for folder in (*EXPORTS, EVIDENCE):
+        if (root / folder).is_dir() or (root / folder).is_symlink():
             targets.extend(_walk(root / folder))
-    for item in sorted((root / "tasks").glob("BB-01[3-6]-*")):
+    targets.extend(sorted((root / EVIDENCE).parent.glob("*.json")))
+    for item in sorted((root / "tasks").glob("BB-01[3-8]-*")):
         targets.extend(f for f in _walk(item) if "__pycache__" not in f.parts)
-    guide = root / "tasks" / "pack-01.md"
-    if guide.exists() or guide.is_symlink():
-        targets.append(guide)
+    targets.extend(sorted((root / "tasks").glob("pack-0[12].md")))
+    targets.extend(sorted((root / "tasks").glob("booking-*.md")))
     targets.extend(sorted(root.glob(LEGACY_LOG_GLOB)))
     return targets
 

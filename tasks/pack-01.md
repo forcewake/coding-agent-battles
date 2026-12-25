@@ -1,8 +1,11 @@
 # Pack 01 · Run a public exercise
 
+> For new booking runs, use [BB-016.1](booking-v2.md). Keep the original BB-016 for replication.
+> **BB-016 erratum.** The frozen judge rejects `object()` even for an opaque booking identifier. The brief did not list this restriction explicitly. See the [separate correction study](booking-review.md) before interpreting a zero.
+
 Four original, synthetic maintenance tasks. Each starts from a small working project with a defect. The test-design task starts from an inadequate test suite. A first run needs no API token, model, browser or package download.
 
-**[Explore the checks](https://forcewake.github.io/coding-agent-battles/pack/)** · [Manifest](../docs/pack/pack-01.json) · [Grading code](../scripts/battle.py) · [Report policy](../METHODOLOGY.md)
+**[Explore the checks](https://forcewake.github.io/coding-agent-battles/pack/)** · [Manifest](../docs/pack/pack-01.json) · [Grading code](../scripts/battle.py) · [Report policy](../METHODOLOGY.md) · [Pack 02](pack-02.md)
 
 ## 1. Calibrate the verifier
 
@@ -13,7 +16,7 @@ python3 scripts/battle.py list
 python3 scripts/battle.py self-test
 ```
 
-The self-test runs each starter, partial fix and reference, in both case orders. It checks that changing the smoke test invalidates an otherwise correct answer. Any change to frozen inputs or recorded outcomes stops verification.
+The self-test runs each starter, partial fix and reference in both case orders across both packs. It checks that changing the smoke test invalidates an otherwise correct answer. Any change to frozen inputs or recorded outcomes stops verification.
 
 | Exercise | Starter | Partial fix | Reference | What gets past smoke |
 |---|---:|---:|---:|---|
@@ -38,11 +41,11 @@ Give each attempt a fresh directory. Record the commit, agent settings, constrai
 
 ## 3. Grade and reproduce
 
-Review the solution before executing it. Run untrusted agents and submissions in a disposable environment without network credentials or access to sensitive files. The helper uses fresh directories and a reduced environment. It does **not** prevent filesystem or network access.
+Review the solution before executing it. Run untrusted agents and submissions in a disposable environment without network credentials or access to sensitive files. Use the global `--isolate` flag before `grade` and `replay` to require the [offline OS sandbox](../docs/isolation.md). If the sandbox cannot start, investigate the failure. Without this flag the helper uses fresh directories and a reduced environment but leaves the filesystem and network accessible. Neither mode controls the agent while it works.
 
 ```sh
-python3 scripts/battle.py grade BB-013 ../try-BB-013 > ../try-BB-013.json
-python3 scripts/battle.py replay BB-013 ../try-BB-013 ../try-BB-013.json
+python3 scripts/battle.py --isolate grade BB-013 ../try-BB-013 > ../try-BB-013.json
+python3 scripts/battle.py --isolate replay BB-013 ../try-BB-013 ../try-BB-013.json
 ```
 
 - **Grade** returns 0 if all checks pass and 1 for a scored failure. Both emit JSON. If the shell stops on nonzero status, inspect the receipt before continuing.
@@ -59,13 +62,12 @@ Pack 01 was created for this repository in December 2026 with coding-agent assis
 
 Cases and reference fixes are public. The starter omits them to reduce accidental exposure. Memorisation, input lookup tables and access to a second checkout can compromise the exercise. Reversing the input order detects only some shortcuts. An independent party has not audited every expected value. The SQL test suite checks the reference against a second implementation using a bounded per-second clock.
 
-Each task directory includes the brief, fixture, named cases, partial fix, reference and baseline failure record. The [manifest](../docs/pack/pack-01.json) records SHA-256 digests and control results. Use the same Git commit when comparing receipts. Before the first series, maintainers can rebuild reviewed controls with `python3 scripts/battle.py self-test --record`. Once a series references this pack, publish changes as a new revision and preserve the original.
+Each task directory includes the brief, fixture, named cases, partial fix, reference and baseline failure record. The [manifest](../docs/pack/pack-01.json) records SHA-256 digests and control results. Use the same Git commit when comparing receipts.
 
-## Before the first public match
+## Revision and pilot
 
-These are proposed next steps. No series has been registered on this pack.
+Before [Flight 01](../series/flight-01/plan.md), the shared runner gained isolated grading and support for [Pack 02](pack-02.md). This changed the runner digest. The Pack 01 manifest was refreshed before the pilot, with the original four exercises and their control outcomes unchanged. Receipts from the earlier runner belong to its own revision.
 
-1. Publish a disposable runner that separates the agent from the verifier and the answer key. Test that the agent cannot read either from the grading checkout. Verify the network policy and exclude credentials from grading.
-2. Freeze one paired comparison in a [series plan](../templates/series.md). For example, vary reasoning effort on one model and client, interleave the runs and record at least three attempts per configuration per task. Keep pilot outcomes separate. Four exercises can expose failure modes but give little evidence for a general ranking.
-3. Validate complete attempt records from contributors, including missing attempts and original failures. A matching receipt proves that a submission produced a particular result. It cannot establish who wrote it or what context they saw.
-4. Add an independently maintained conformance suite or regression from a pinned upstream commit once redistribution terms are clear. Record the licence, source revision and any adaptations with the task.
+For pilot replay use the [frozen grading revision](https://github.com/forcewake/coding-agent-battles/tree/92f8aa5b777a7ed29c5d9a9b1f3660dea5739580). Preserve the pinned files for every published series. Maintainers can regenerate reviewed controls for a new revision with `python3 scripts/battle.py self-test --record`. Treat the resulting manifest as new evidence and retain the original in version control.
+
+For another comparison, commit a [series plan](../templates/series.md) first. Use the [contributor guide](../community/README.md) to record all planned attempts, including failures and missing results. Matching receipts alone cannot establish authorship or what context an agent saw.

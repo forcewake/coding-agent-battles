@@ -1,0 +1,36 @@
+{
+  "pack": "pack-01",
+  "task": "BB-016",
+  "solution_sha256": "243373fd5032a603cc42034c9155242192456587366400cf6a39153b6f34e8a7",
+  "task_sha256": "3ecaa7b99d761ecebf2ee5d08eb3f080905e0e1b4a8caa277b80eee9acee3a8d",
+  "verdict": "fail",
+  "passed": 0,
+  "total": 16,
+  "failed": [
+    "control-id-map",
+    "control-linear-scan",
+    "control-sorted-index",
+    "mutant-cancel-keeps-slot-blocked",
+    "mutant-empty-interval-accepted",
+    "mutant-enclosing-booking-accepted",
+    "mutant-id-reused-after-cancel",
+    "mutant-is-free-treats-touching-as-busy",
+    "mutant-listing-in-insertion-order",
+    "mutant-move-conflicts-with-itself",
+    "mutant-move-ignores-conflict",
+    "mutant-move-keeps-old-slot-blocked",
+    "mutant-refused-move-loses-booking",
+    "mutant-rooms-share-one-timeline",
+    "mutant-second-cancel-returns-true",
+    "mutant-touching-bookings-conflict"
+  ],
+  "critical_failed": [
+    "control-id-map",
+    "control-linear-scan",
+    "control-sorted-index",
+    "mutant-cancel-keeps-slot-blocked",
+    "mutant-enclosing-booking-accepted",
+    "mutant-refused-move-loses-booking",
+    "mutant-touching-bookings-conflict"
+  ]
+}

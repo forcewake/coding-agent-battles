@@ -2,7 +2,7 @@
 
 ## Available for local grading
 
-[Pack 01](pack-01.md) · Four original exercises with external checks and reference solutions. Agent results are pending a future series.
+[Pack 01](pack-01.md) contains four original exercises. [Pack 02](pack-02.md) adapts two public upstream regressions. All six have passing and failing controls. [Flight 01](../series/flight-01/plan.md) explains how the pilot uses the two packs.
 
 | ID | Task | Main failure mode |
 |---|---|---|
@@ -10,6 +10,10 @@
 | BB-014 | [Search state](BB-014-search-state/task.md) | Stale response after cancellation or retry |
 | BB-015 | [Service downtime](BB-015-incident-time/task.md) | Nested intervals and scheduled maintenance |
 | BB-016 | [Calendar tests](BB-016-test-design/task.md) | Assertions that miss corrupted state |
+| BB-017 | [Unique heading anchors](BB-017-upstream-js/task.md) | A numbered heading collides with an anchor generated earlier |
+| BB-018 | [Slicing numeric ranges](BB-018-upstream-py/task.md) | Wrong bounds when reversing or composing slices |
+
+[BB-016.1](booking-v2.md) is a separate revision for future booking runs. Its receipts are outside both frozen packs.
 
 ## Original June task proposals
 

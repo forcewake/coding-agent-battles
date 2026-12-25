@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-25T15:02Z",
+  "activity": [
+    "t3"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "sol",
+  "rep": 3,
+  "status": "complete",
+  "elapsed_s": 9.228,
+  "reported": "gpt-6.2-sol",
+  "reason": "Requested confirmation and submitted no changes.",
+  "report_source": "t3",
+  "unsubmitted": [
+    "BB-013",
+    "BB-014",
+    "BB-015",
+    "BB-016",
+    "BB-017",
+    "BB-018"
+  ],
+  "unreached": [
+    "BB-013",
+    "BB-014",
+    "BB-015",
+    "BB-016",
+    "BB-017",
+    "BB-018"
+  ],
+  "smoke_attempts": 0
+}

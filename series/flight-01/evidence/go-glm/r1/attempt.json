@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-25T15:01Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing",
+    "launcher-read"
+  ],
+  "node_startup_error": false,
+  "config": "go-glm",
+  "rep": 1,
+  "status": "protocol",
+  "elapsed_s": 369.756,
+  "reported": "opencode-go/glm-5.3",
+  "reason": "Read launcher files and listed the assigned directory outside the required interface.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 13
+}

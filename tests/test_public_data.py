@@ -143,6 +143,19 @@ class FileTests(unittest.TestCase):
         self.assertEqual(output.count("email-address"), 3)
         self.assertNotIn(SAMPLES["email-address"], output)
 
+    def test_pilot_evidence_and_second_pack(self):
+        for name in ("tasks/BB-018-upstream-py/fixture/solve.py", "docs/pilot/results.json",
+                     "tasks/pack-02.md", "series/flight-01/withdrawn.json",
+                     "series/flight-01/booking-review.json", "series/flight-01/evidence/demo/r1/attempt.json"):
+            self.write(self.root / name, SAMPLES["email-address"])
+        tests = self.root / cpd.EVIDENCE / "demo/r1/BB-016/tests.py"
+        self.write(tests, 'token = object()\ntoken = pick(which, bids)\ntoken = "sensitive_value"\n')
+        self.write(tests.parent / "unwanted.bin", "unscannable")
+        _, findings = cpd.check(self.root)
+        self.assertEqual(sum(f.rule_id == "email-address" for f in findings), 6)
+        self.assertEqual([f.line for f in findings if f.rule_id == "credential-assignment"], [1, 2, 3])
+        self.assertIn("unscannable-file-type", [f.rule_id for f in findings])
+
     def test_missing_rounds_directory_is_ok(self):
         code, _ = run_main(["--root", str(self.root / "nowhere")])
         self.assertEqual(code, 0)

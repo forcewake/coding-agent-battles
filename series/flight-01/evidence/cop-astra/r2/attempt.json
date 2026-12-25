@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T15:03Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "cop-astra",
+  "rep": 2,
+  "status": "complete",
+  "elapsed_s": 87.686,
+  "reported": null,
+  "reason": null,
+  "report_source": null,
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 6
+}

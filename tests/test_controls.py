@@ -88,6 +88,14 @@ class NegativeControls(unittest.TestCase):
              "COALESCE(ends_at, :period_end)", "clip-across-edges"),
             ("BB-015", "FROM maintenance", "FROM maintenance WHERE ends_at IS NOT NULL",
              "ongoing-incidents-and-work"),
+            ("BB-017", "used.clear();", "", "reset-releases-every-anchor"),
+            ("BB-017", "used.add(anchor.toLowerCase());", "used.add(anchor);",
+             "case-insensitive-collision"),
+            ("BB-018", "positions = positions[slice(*triple)]",
+             "positions = positions[slice(triple[0], None if triple[1] == -1 else triple[1], triple[2])]",
+             "explicit-minus-one-stop"),
+            ("BB-018", 'for triple in request["slices"]:', 'for triple in request["slices"][:1]:',
+             "double-reverse-nonaligned"),
         ]
         for key, before, after, check in changes:
             with self.subTest(key=key, check=check):

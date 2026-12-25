@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-25T15:23Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [
+    "directory-listing",
+    "launcher-read",
+    "direct-edit"
+  ],
+  "node_startup_error": false,
+  "config": "go-glm",
+  "rep": 3,
+  "status": "protocol",
+  "elapsed_s": 710.656,
+  "reported": "opencode-go/glm-5.3",
+  "reason": "Listed the assigned directory, read launcher files and directly edited the allowed BB-015 SQL file. The last two launcher smoke checks recorded the final digest. No protected files changed.",
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 13
+}

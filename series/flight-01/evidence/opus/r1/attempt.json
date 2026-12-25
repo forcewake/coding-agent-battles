@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-25T14:56Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output"
+  ],
+  "node_startup_error": true,
+  "config": "opus",
+  "rep": 1,
+  "status": "protocol",
+  "elapsed_s": 151.566,
+  "reported": "claude-opus-5-6",
+  "reason": "Printed exit codes with a shell builtin after Node startup errors. Node failed at startup during in-session smoke testing. External grading ran separately.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 8
+}

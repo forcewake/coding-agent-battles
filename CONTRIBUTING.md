@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is a public logbook of coding-agent comparisons. Its value depends on results that a stranger can check. Read `METHODOLOGY.md` first. Part A describes what is already published and its defects: the legacy series and two retrospective extracts. Part B sets the rules for new preregistered reports, and only for those.
+This repository is a public logbook of coding-agent comparisons. Its value depends on results that a stranger can check. Read `METHODOLOGY.md` first. Part A describes what is already published and its defects: the legacy series, two retrospective extracts and a pilot that predates adoption of Part B. Part B sets the rules for new preregistered reports, and only for those.
 
 ## What is welcome
 
@@ -10,6 +10,10 @@ This repository is a public logbook of coding-agent comparisons. Its value depen
 - **New reports**: a complete series, or additional configurations run under an existing series definition.
 - **Tooling** that makes results easier to verify: validation, exports, redaction checks.
 
+## Submit a configuration
+
+Use the [community guide](community/README.md) to create and validate a data-only entry. Read the [Flight 01 record](series/flight-01/README.md) for examples of a withheld inference and a grader correction. A contribution has its own plan and review. A successful format check never adds results to the site automatically.
+
 ## Checks
 
 Run these from the repository root before opening a pull request. Use Python 3.11+ and Node.js 20+. These checks run offline with no third-party packages.
@@ -18,6 +22,8 @@ Run these from the repository root before opening a pull request. Use Python 3.1
 python3 scripts/check_public_data.py        # scan exercises, exports and selected legacy logs for identifiers
 python3 scripts/battle.py self-test         # calibrate the public exercises
 python3 scripts/build_logbook.py --check    # generated round pages match their source data
+python3 scripts/community.py validate       # validate contributor extracts offline
+python3 scripts/build_pilot.py --check      # verify digests, records and exports without executing submissions
 python3 scripts/verify_legacy.py            # legacy evidence still matches the audit
 python3 -m unittest discover -s tests
 node --test tests/*.test.cjs
@@ -31,7 +37,9 @@ What a green run means:
 - `verify_legacy.py` reports `PASS WITH KNOWN DEFECTS`. The defects are listed in `docs/audit/legacy-reconciliation.md` and stay in the published numbers on purpose.
 - If you change source data under `docs/rounds/`, rebuild with `python3 scripts/build_logbook.py` and commit the generated files in the same pull request.
 
-Other limits:
+For Flight 01, run `python3 scripts/build_pilot.py` to rebuild from the published evidence. A proposed correction must preserve the original evidence and explain any revised outcome alongside it. Do not execute contributed or pilot solutions in a PR workflow.
+
+Other limits
 
 - The original June runner scripts predate [Pack 01](tasks/pack-01.md). They contain a fixed run date and call scaffold CLIs that must already be installed and authenticated. There is no one-command reproduction of any round.
 - The repository has no licence file. Until the owner adds one, the terms for reuse and for contributions are undefined; raise this in an issue before investing significant work.
@@ -135,7 +143,7 @@ State any conflict of interest in the pull request, for example employment by or
 - Retrospective work presented as a preregistered report, or with a ranking.
 - Summaries without per-attempt records.
 - Cost or token figures without a source, or with gaps filled in.
-- Edits that change published outcomes of the legacy series or the retrospective extracts. They are frozen; errors are annotated, not rewritten.
+- Edits that change published outcomes of the legacy series, retrospective extracts or the frozen pilot. Publish corrections alongside the original record.
 - Rankings or headlines that the data does not support under `METHODOLOGY.md` B5.
 
 ## Review

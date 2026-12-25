@@ -1,3 +1,9 @@
 docs/pack/data.js linguist-generated=true
 docs/rounds/data.js linguist-generated=true
 docs/rounds/*/attempts.csv linguist-generated=true
+docs/pack/upstream.js linguist-generated=true
+docs/pilot/data.js linguist-generated=true
+docs/pilot/results.json linguist-generated=true
+docs/pilot/attempts.csv linguist-generated=true
+docs/pilot/booking-review.json linguist-generated=true
+series/flight-01/evidence/** -text -whitespace

@@ -1,0 +1,137 @@
+{
+  "routes": [
+    {
+      "slot": 6,
+      "status": "withdrawn",
+      "reason": "authentication",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:56Z"
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "status": "withdrawn",
+      "reason": "authentication",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:56Z"
+        }
+      ]
+    },
+    {
+      "slot": 9,
+      "status": "withdrawn",
+      "reason": "harness-startup",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:57Z"
+        },
+        {
+          "rep": 2,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:59Z"
+        }
+      ]
+    },
+    {
+      "slot": 10,
+      "status": "withdrawn",
+      "reason": "harness-startup",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:57Z"
+        },
+        {
+          "rep": 2,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:59Z"
+        }
+      ]
+    },
+    {
+      "slot": 11,
+      "status": "withdrawn",
+      "reason": "harness-startup",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:57Z"
+        },
+        {
+          "rep": 2,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:59Z"
+        }
+      ]
+    },
+    {
+      "slot": 16,
+      "status": "withdrawn",
+      "reason": "harness-startup",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:58Z"
+        },
+        {
+          "rep": 2,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:59Z"
+        }
+      ]
+    },
+    {
+      "slot": 17,
+      "status": "withdrawn",
+      "reason": "authentication",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:58Z"
+        }
+      ]
+    },
+    {
+      "slot": 19,
+      "status": "withdrawn",
+      "reason": "authentication",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:58Z"
+        }
+      ]
+    },
+    {
+      "slot": 22,
+      "status": "withdrawn",
+      "reason": "harness-startup",
+      "dispatches": [
+        {
+          "rep": 1,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:58Z"
+        },
+        {
+          "rep": 2,
+          "status": "infrastructure",
+          "requested_utc": "2026-12-25T14:59Z"
+        }
+      ]
+    }
+  ]
+}

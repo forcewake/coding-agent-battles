@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-12-25T14:57Z",
+  "activity": [
+    "t3",
+    "launcher",
+    "opencode"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "ds-high",
+  "rep": 1,
+  "status": "complete",
+  "elapsed_s": 266.05,
+  "reported": "opencode-go/deepseek-v4.1-flash",
+  "reason": null,
+  "report_source": "opencode",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 6
+}

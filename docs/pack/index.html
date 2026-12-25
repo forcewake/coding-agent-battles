@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../logbook.css">
   <link rel="stylesheet" href="pack.css">
   <script defer src="data.js"></script>
+  <script defer src="upstream.js"></script>
   <script defer src="viewer.js"></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
       <a class="brand" href="../index.html"><img src="../mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
       <nav aria-label="Site">
         <a href="../index.html">Logbook</a>
+        <a href="../pilot/index.html">Pilot</a>
         <a href="../archive.html">June archive</a>
         <a href="https://github.com/forcewake/coding-agent-battles">GitHub ↗</a>
       </nav>
@@ -26,26 +28,28 @@
   <main class="wrap">
     <div class="intro">
       <div>
-        <div class="eyebrow">Pack 01 <span>/</span> Public exercises</div>
+        <div class="eyebrow">Public exercises <span>/</span> Packs 01 &amp; 02</div>
         <h1>Run a task</h1>
       </div>
-      <a class="proof" href="pack-01.json" download>Download the manifest ↓</a>
+      <a class="proof" id="manifest" href="pack-01.json" download>Download Pack 01 manifest ↓</a>
     </div>
-    <p class="lead">Try your agent on a fresh copy. See which defects survive a quick smoke test.</p>
-    <noscript>Read the <a href="https://github.com/forcewake/coding-agent-battles/blob/main/tasks/pack-01.md">offline instructions</a>.</noscript>
+    <p class="lead">Pack 01 contains four original tasks. Pack 02 adapts two bugs from open-source projects. Try each on a fresh copy.</p>
+    <noscript>Download the <a href="pack-01.json" download>Pack 01</a> or <a href="pack-02.json" download>Pack 02</a> manifest to inspect the controls without JavaScript.</noscript>
     <nav id="picker" aria-label="Choose exercise"></nav>
     <section class="work" aria-labelledby="name">
       <div>
         <div class="eyebrow" id="runtime"></div>
-        <h2 id="name"></h2>
+        <h2 id="name" aria-live="polite"></h2>
         <p id="description"></p>
+        <p id="erratum" hidden><strong>Frozen judge warning.</strong> It rejects <code>object()</code> as an unknown booking ID even when smoke passes. A rejected file scores 0/16 without running calendar tests. <a id="correction">Read the correction ↗</a> · <a id="fresh">Use BB-016.1 for a fresh run ↗</a></p>
+        <p id="upstream" hidden><a id="provenance"></a></p>
         <p><a id="prompt">Open brief ↗</a> · <a id="source">Inspect task files ↗</a></p>
       </div>
       <div class="run">
         <h3>From the repository root</h3>
         <p>Prepare a new folder. Give the agent only that folder and its brief.</p>
         <pre><code id="start"></code></pre>
-        <p>Review the code before running it. Use a disposable VM for untrusted code.</p>
+        <p>Review the code first. Prefer <a id="isolation" href="https://github.com/forcewake/coding-agent-battles/blob/main/docs/isolation.md">offline grading with <code>--isolate</code></a>. Also use a disposable VM for untrusted code.</p>
         <pre><code id="grade"></code></pre>
         <a id="setup" href="https://github.com/forcewake/coding-agent-battles/blob/main/tasks/pack-01.md">Setup and replay instructions ↗</a>
       </div>
@@ -79,8 +83,8 @@
     </section>
     <section class="limits">
       <h2>What this proves</h2>
-      <p>Starter, partial fix and reference are authored controls. The partial fix passes the smoke test and misses at least one critical check. No agent has been ranked on this pack.</p>
-      <p>The cases are public. A receipt can be edited. The viewer checks its structure, task revision and arithmetic. Use the command-line replay with the actual solution to verify the result.</p>
+      <p>Starter, partial fix and reference are authored controls. The partial fix passes the smoke test and misses at least one critical check. See the <a href="../pilot/index.html">pilot</a> for agent attempts.</p>
+      <p>A failed batch can leave individual checks unknown. The cases are public. A receipt can be edited. The viewer checks its structure, task revision and arithmetic. Use the command-line replay with the actual solution to verify the result.</p>
     </section>
   </main>
   <footer class="wrap">

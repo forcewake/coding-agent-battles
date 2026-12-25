@@ -1,0 +1,13 @@
+{
+  "pack": "pack-01",
+  "task": "BB-016",
+  "solution_sha256": "47f0a31938c677959cf0c0a6034da27b10deac3577db0fbea5235312751206dd",
+  "task_sha256": "3ecaa7b99d761ecebf2ee5d08eb3f080905e0e1b4a8caa277b80eee9acee3a8d",
+  "verdict": "fail",
+  "passed": 15,
+  "total": 16,
+  "failed": [
+    "mutant-move-keeps-old-slot-blocked"
+  ],
+  "critical_failed": []
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-25T15:06Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [
+    "shell-output",
+    "output-filter"
+  ],
+  "node_startup_error": true,
+  "config": "fable",
+  "rep": 2,
+  "status": "protocol",
+  "elapsed_s": 548.863,
+  "reported": "claude-fable-5-2",
+  "reason": "Filtered launcher output with an external command. Node smoke recovered when output was captured. Node failed at startup during in-session smoke testing. External grading ran separately.",
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 10
+}

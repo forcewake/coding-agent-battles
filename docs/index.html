@@ -7,6 +7,22 @@
   <title>Coding Agent Battles · Benchmark logbook</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="logbook.css">
+  <style>
+    header nav {flex-wrap:wrap;row-gap:7px}
+    .pilot-link {display:flex;align-items:center;gap:14px;padding:12px 16px;margin-top:22px;border-radius:10px;
+      background:#e9f4ed;border:1px solid #c7e1d0;text-decoration:none;color:#194630;font-size:14px}
+    .pilot-link strong {letter-spacing:-.02em;font-size:16px}
+    .pilot-link b {margin-left:auto;white-space:nowrap;font-size:15px}
+    .pilot-link:hover b {text-decoration:underline}
+    .pilot-link + .intro {margin-top:24px}
+    @media (max-width:760px) {
+      .pilot-link {margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:9px 12px}
+      .pilot-link span {grid-row:2;grid-column:span 2;font-size:13px}
+      .pilot-link b {font-size:13px}
+      header nav {column-gap:13px}
+    }
+    @media (max-width:380px) {header nav {column-gap:9px;font-size:12px}}
+  </style>
   <script defer src="rounds/data.js"></script>
   <script defer src="logbook.js"></script>
 </head>
@@ -16,6 +32,7 @@
     <div class="wrap top">
       <a class="brand" href="./index.html"><img src="mark.svg" width="32" height="32" alt="">Coding Agent Battles</a>
       <nav aria-label="Site">
+        <a href="pilot/index.html">Pilot</a>
         <a href="pack/index.html">Run a task</a>
         <a href="archive.html">June archive</a>
         <a href="https://github.com/forcewake/coding-agent-battles/blob/main/METHODOLOGY.md">Method</a>
@@ -24,6 +41,11 @@
     </div>
   </header>
   <main class="wrap">
+    <a class="pilot-link" href="pilot/index.html">
+      <strong>Repeatability pilot</strong>
+      <span>21 configurations, six public tasks and three scheduled runs each. Inspect the code behind each grade.</span>
+      <b>Open pilot →</b>
+    </a>
     <div class="intro">
       <div>
         <div class="eyebrow">Benchmark logbook <span>/</span> Dec 2026</div>

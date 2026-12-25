@@ -1,0 +1,23 @@
+{
+  "config": "go-argon",
+  "rep": 3,
+  "status": "missing",
+  "elapsed_s": null,
+  "reported": null,
+  "reason": "No final result at this snapshot. Reserved for the planned run.",
+  "report_source": null,
+  "unsubmitted": [
+    "BB-013",
+    "BB-014",
+    "BB-015",
+    "BB-016",
+    "BB-017",
+    "BB-018"
+  ],
+  "unreached": [],
+  "smoke_attempts": 0,
+  "started_utc": null,
+  "flags": [],
+  "activity": [],
+  "node_startup_error": false
+}

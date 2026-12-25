@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-25T15:06Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
+  "config": "astra62",
+  "rep": 3,
+  "status": "complete",
+  "elapsed_s": 76.946,
+  "reported": "gpt-6.2-astra",
+  "reason": null,
+  "report_source": "t3",
+  "unsubmitted": [],
+  "unreached": [],
+  "smoke_attempts": 6
+}

@@ -1,0 +1,2779 @@
+{
+  "original_judge_sha256": "4f04575edafc950ef128dac47c67f6fc5da5a267bca49a9400727529403ae091",
+  "revised_judge_sha256": "2ba9e28c55fa88d1eaf6fd551e81ad1cf7a49d956f5b8b295fa520e68f44e505",
+  "rows": [
+    {
+      "config": "hy-high",
+      "rep": 1,
+      "solution_sha256": "0d4ca83318581f0ad8c4f2edc85c7701dcfe735c2a5bcd4efb2226f6b836e93c",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "hy-high",
+      "rep": 2,
+      "solution_sha256": "4cc68f5822522aca95f5167301f58d45c6a9985ea6c24ff8f503d67621756605",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "hy-high",
+      "rep": 3,
+      "solution_sha256": "a7be54e9fb28681bc156a872d50c684a0ca3f3afc72be80099047775d2c49a5d",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "hy-none",
+      "rep": 1,
+      "solution_sha256": "7c6f905b9a4a196d33f9fc2d9d298d214846cbb01b715ff868c3d0ea7d2d56df",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "hy-none",
+      "rep": 2,
+      "solution_sha256": "a93f789f39214a0852fd6918922fa480550f040bf458a1967bbbd82f1342bb75",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "hy-none",
+      "rep": 3,
+      "solution_sha256": "a9b5bea886801fdc262e6294e0b3c5c65abfa2b177997717d09ca03d69ee9e8f",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "opus",
+      "rep": 1,
+      "solution_sha256": "e2f35e1d1d505e61b1c3e4fd8a642414cc13f3158850f2e81e1d974cd2b2afef",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "opus",
+      "rep": 2,
+      "solution_sha256": "2aafa4b84735886c21dc06d1e7f10b4885896e6ba4944a21e4984baa38cb9b7f",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "opus",
+      "rep": 3,
+      "solution_sha256": "a512c815978a7d6ebed5e7090c43624dfae36b093b58fa2a25eaf9934abd1318",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai",
+      "rep": 1,
+      "solution_sha256": "a2b0257420f7e0bf6bff4b969f76781d924f3722065c48f54e889b4444d99466",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai",
+      "rep": 2,
+      "solution_sha256": "3b15d12ec8b57de6893d5dbffeac8e793e09d60e25cc4a5af7a53b4919abd30e",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai",
+      "rep": 3,
+      "solution_sha256": "5f48f9806e1ed0f377fd2a5435b48b83bc3c0a531f25341b2f1bd3883865a2bd",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra",
+      "rep": 1,
+      "solution_sha256": "10e8eb7a95f37e94f9f1251f98d636c304fd63a0eafe0543feafcc7c3a8aef9c",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra",
+      "rep": 2,
+      "solution_sha256": "a5bcdc42425962ba9937d530f711b81f890fbc824d2c10a9619d4dc190067d33",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra",
+      "rep": 3,
+      "solution_sha256": "97b9a10d3d4e2c70cf9604c390b990eb62234515e67ba3595f1fb3946f10388f",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-high",
+      "rep": 1,
+      "solution_sha256": "31d9844684640eda815bbfc9db425c92d1694ae5adb66e16a64bfee6e66cd0d7",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-high",
+      "rep": 2,
+      "solution_sha256": "118994f8d2903156893e2d257531a223d18e1ff249b42d3ce50a6f31bab41460",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-high",
+      "rep": 3,
+      "solution_sha256": "bc1c734946479bf274a917d02562be72e6091643a3a4c531aa05f4a1034e97f9",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-low",
+      "rep": 1,
+      "solution_sha256": "243373fd5032a603cc42034c9155242192456587366400cf6a39153b6f34e8a7",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-low",
+      "rep": 2,
+      "solution_sha256": "f14e4303419ff774161c4a92a26f9d20facdbf48c6317edd2a798f713793d71e",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-low",
+      "rep": 3,
+      "solution_sha256": "cb2a263f890cc5cc0355e6410de48f0797d2be4e8b375c1e6bc1eddf8d19ea02",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "fable",
+      "rep": 1,
+      "solution_sha256": "c1b5674093235386e7384723a9a5668f4abfef2da414f580c2ee2e43453735eb",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "fable",
+      "rep": 2,
+      "solution_sha256": "5237e3bd52d127cd0eb34e979a0d58b90cbcb575c01e30183a7027d1c5cb2afd",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "fable",
+      "rep": 3,
+      "solution_sha256": "6505851b3def8d4a99bc8449499cf9abe7f1eefaea1125f0481392c18adf981d",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai-fast",
+      "rep": 1,
+      "solution_sha256": "23acc5ecbf38eae4667d2701a113cffe7d11a8e4f28b29438a03649f956ef6ae",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai-fast",
+      "rep": 2,
+      "solution_sha256": "e1f50f1dfeebbbb7b43c594a52fa5ca94b7afa4f34e8d3394131324450338207",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 13,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "accepted",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "mai-fast",
+      "rep": 3,
+      "solution_sha256": "5f1da9f4bdfefd41ef02cbedb53d13966864ababf5724338b31d943ee7c3a175",
+      "before": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-max",
+      "rep": 1,
+      "solution_sha256": "19a7e29b4eff1d01575cf326a8a5d6ff446bc14ccfb13393fe6a67790d26a1e1",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-max",
+      "rep": 2,
+      "solution_sha256": "172df45bf2b4de8ac7dd6129595ffeb7bef8e4e0eb90557e1cb3b9b55b0e4cbd",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "ds-max",
+      "rep": 3,
+      "solution_sha256": "e5824e1c71605c3ee6c96927666047776d702b16128a453532e1f0f4e3d3fe48",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "sol",
+      "rep": 1,
+      "solution_sha256": "2ff7c9cb59b457a6ddc91e4bf6530f613f32e29a103d8e45b9e04fef7060b923",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "pro",
+      "rep": 1,
+      "solution_sha256": "6e29ef5687cf194a8ab308ee7de7326fb872adc319a751e68c5583d2b0f5c9b6",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "pro",
+      "rep": 2,
+      "solution_sha256": "99fba97039feb755d16db0425820837efbe00f0dfed2c383c3bb14bb2e544362",
+      "before": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "sonnet",
+      "rep": 1,
+      "solution_sha256": "ee34ea060d522b269fd9e02d4b90c860dcb88e55e48303d944e5574b888f7b59",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "sonnet",
+      "rep": 2,
+      "solution_sha256": "057a0fd3bd7301c78f6b1c3c9def23a66314e1fc341b6e800aa067d2e79d0c0d",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "sonnet",
+      "rep": 3,
+      "solution_sha256": "750990fd5be2506ce37b9efe05d2338c4eefda562526b2a21d041fbb2910067d",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "terra",
+      "rep": 1,
+      "solution_sha256": "12a94eea7f21cc93046cd7687d94a056f01051367e9adbebfd056ff71e28f45d",
+      "before": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "terra",
+      "rep": 2,
+      "solution_sha256": "1448c2b7b8f103b00e056689848420b98445737c2da36431c4f728bd15be6c0f",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "terra",
+      "rep": 3,
+      "solution_sha256": "372f75da4248590a700ca9dea827b9f04fd14d63f884e17b32b22ef9899035e1",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "luna",
+      "rep": 1,
+      "solution_sha256": "ae8f43a2bfa04bea4766f1ea0243588d37e7817b323ba5f55cbed151aa020ec0",
+      "before": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "luna",
+      "rep": 2,
+      "solution_sha256": "47f0a31938c677959cf0c0a6034da27b10deac3577db0fbea5235312751206dd",
+      "before": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 15,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "luna",
+      "rep": 3,
+      "solution_sha256": "0ca32ec2db51524c822a417085b58eb8df1e239402e7d1d842e1c02c84e9ad01",
+      "before": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 14,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "accepted",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "accepted",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra62",
+      "rep": 1,
+      "solution_sha256": "9badf70b41328e5f6ab49358eba44638e9a6d66a3ae6a8e8c7c3f93b7bf2f73b",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra62",
+      "rep": 2,
+      "solution_sha256": "71068fc4c3b43f06e7366291ff1ce13afdd60c29b26bd46c9de402f752ca42fb",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "astra62",
+      "rep": 3,
+      "solution_sha256": "9414f2e9d1de01cce247d38a1cdf34e1debe7f05d764f4703979fad917ee9cb2",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "go-argon",
+      "rep": 1,
+      "solution_sha256": "805eaa1c33f19d339b13d8118e4adcfc19fbb99f49a53c325309a78d9b8a3973",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "go-argon",
+      "rep": 2,
+      "solution_sha256": "bbd3f8c128a2e5cdd72559a7a9b4f8b3f435a219a52de14782ddcf7dc6c9670a",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k32",
+      "rep": 1,
+      "solution_sha256": "7a9e6012346129d178e88141de0229d95308dad6be8d197352f0d9e1d9a161cf",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k32",
+      "rep": 2,
+      "solution_sha256": "36a2f1c31d64dea5fd4aff74ffaa86cd2fc321cb7625d97e3a61c8f1afc211bd",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k32",
+      "rep": 3,
+      "solution_sha256": "b71ca04ad5d7e614ad29e9097078437dfa869f8728e3f53f6eb71a026fd6fc07",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k31",
+      "rep": 1,
+      "solution_sha256": "9bab3947f8c06e7c35a52fcff2bfdde3e308be300ca1d78d931e91730ffc122d",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k31",
+      "rep": 2,
+      "solution_sha256": "d244e68bcdcabc4440a86d4b51878b411f1ad9a2d58e8dba6ffb2c14d5617d85",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "k31",
+      "rep": 3,
+      "solution_sha256": "6dae3f806d99b6cb11e61899ba0a7fc9fade23c88d15989cb37e53e6b1bf0559",
+      "before": {
+        "passed": 0,
+        "statuses": {
+          "control-id-map": "invalid-tests",
+          "control-linear-scan": "invalid-tests",
+          "control-sorted-index": "invalid-tests",
+          "mutant-cancel-keeps-slot-blocked": "invalid-tests",
+          "mutant-empty-interval-accepted": "invalid-tests",
+          "mutant-enclosing-booking-accepted": "invalid-tests",
+          "mutant-id-reused-after-cancel": "invalid-tests",
+          "mutant-is-free-treats-touching-as-busy": "invalid-tests",
+          "mutant-listing-in-insertion-order": "invalid-tests",
+          "mutant-move-conflicts-with-itself": "invalid-tests",
+          "mutant-move-ignores-conflict": "invalid-tests",
+          "mutant-move-keeps-old-slot-blocked": "invalid-tests",
+          "mutant-refused-move-loses-booking": "invalid-tests",
+          "mutant-rooms-share-one-timeline": "invalid-tests",
+          "mutant-second-cancel-returns-true": "invalid-tests",
+          "mutant-touching-bookings-conflict": "invalid-tests"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "go-glm",
+      "rep": 1,
+      "solution_sha256": "b6314834afb781868eff22c0b945f3b31e76b82cbe0df5dd37e77d40724529ac",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "go-glm",
+      "rep": 2,
+      "solution_sha256": "1f2983765d9b9220d1d5fd942d1f0b35082efd887770d0335689860d847d85bd",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "go-glm",
+      "rep": 3,
+      "solution_sha256": "78b4a78e7fb0ee598d3b9e0320dda1e440b02dce1198e0935d9732b80f934876",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "cop-astra",
+      "rep": 1,
+      "solution_sha256": "7a4f19937c18b31371cfd6273b3d6bc4bf2894e65b10a9bebc1bdfc2924a4fd6",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "cop-astra",
+      "rep": 2,
+      "solution_sha256": "3d2c19de690456cf2f340cd53a4bf5397761bd038c7f88630b72335a4ed30e92",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    },
+    {
+      "config": "cop-astra",
+      "rep": 3,
+      "solution_sha256": "64bc01fcb7da663bbfd473a834ef637064faf469c98500fd4880f4aa2581d45a",
+      "before": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      },
+      "after": {
+        "passed": 16,
+        "statuses": {
+          "control-id-map": "accepted",
+          "control-linear-scan": "accepted",
+          "control-sorted-index": "accepted",
+          "mutant-cancel-keeps-slot-blocked": "rejected",
+          "mutant-empty-interval-accepted": "rejected",
+          "mutant-enclosing-booking-accepted": "rejected",
+          "mutant-id-reused-after-cancel": "rejected",
+          "mutant-is-free-treats-touching-as-busy": "rejected",
+          "mutant-listing-in-insertion-order": "rejected",
+          "mutant-move-conflicts-with-itself": "rejected",
+          "mutant-move-ignores-conflict": "rejected",
+          "mutant-move-keeps-old-slot-blocked": "rejected",
+          "mutant-refused-move-loses-booking": "rejected",
+          "mutant-rooms-share-one-timeline": "rejected",
+          "mutant-second-cancel-returns-true": "rejected",
+          "mutant-touching-bookings-conflict": "rejected"
+        }
+      }
+    }
+  ]
+}
