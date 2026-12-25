@@ -2,7 +2,7 @@
 
 [Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**46/63 sessions reported** as of 2026-12-25T18:20Z. 186 submissions, 6 diagnostic sessions.
+**48/63 sessions reported** as of 2026-12-25T18:27Z. 198 submissions, 6 diagnostic sessions.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -27,13 +27,13 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 
 | Configuration | Client | First | Second | Third |
 |---|---|---|---|---|
-| Hy4 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-high/r1/) | [missing](../../series/flight-02/evidence/hy-high/r2/) | [missing](../../series/flight-02/evidence/hy-high/r3/) |
+| Hy4 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-high/r1/) | [3/6](../../series/flight-02/evidence/hy-high/r2/) | [missing](../../series/flight-02/evidence/hy-high/r3/) |
 | Hy4 Flash · none | OpenCode | [infrastructure](../../series/flight-02/evidence/hy-none/r1/) | [1/6](../../series/flight-02/evidence/hy-none/r2/) | [missing](../../series/flight-02/evidence/hy-none/r3/) |
 | Opus 5.6 · high | Claude | [6/6†](../../series/flight-02/evidence/opus/r1/) | [6/6](../../series/flight-02/evidence/opus/r2/) | [6/6†](../../series/flight-02/evidence/opus/r3/) |
 | MAI Code 2 | GitHub Copilot | [3/6](../../series/flight-02/evidence/mai/r1/) | [4/6](../../series/flight-02/evidence/mai/r2/) | [4/6](../../series/flight-02/evidence/mai/r3/) |
 | GPT-6.3 Astra · high | Codex | [6/6](../../series/flight-02/evidence/astra/r1/) | [6/6](../../series/flight-02/evidence/astra/r2/) | [6/6](../../series/flight-02/evidence/astra/r3/) |
 | DeepSeek V4.1 Flash · high | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-high/r1/) | [missing](../../series/flight-02/evidence/ds-high/r2/) | [missing](../../series/flight-02/evidence/ds-high/r3/) |
-| DeepSeek V4.1 Flash · low | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-low/r1/) | [missing](../../series/flight-02/evidence/ds-low/r2/) | [missing](../../series/flight-02/evidence/ds-low/r3/) |
+| DeepSeek V4.1 Flash · low | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-low/r1/) | [5/6](../../series/flight-02/evidence/ds-low/r2/) | [missing](../../series/flight-02/evidence/ds-low/r3/) |
 | Fable 5.2 · high | Claude | [6/6†](../../series/flight-02/evidence/fable/r1/) | [6/6†](../../series/flight-02/evidence/fable/r2/) | [6/6](../../series/flight-02/evidence/fable/r3/) |
 | MAI Code 2 Flash | GitHub Copilot | [2/6](../../series/flight-02/evidence/mai-fast/r1/) | [4/6](../../series/flight-02/evidence/mai-fast/r2/) | [2/6†](../../series/flight-02/evidence/mai-fast/r3/) |
 | DeepSeek V4.1 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-max/r1/) | [missing](../../series/flight-02/evidence/ds-max/r2/) | [missing](../../series/flight-02/evidence/ds-max/r3/) |
@@ -55,9 +55,9 @@ Includes all submitted files, including diagnostic sessions. The last two column
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 28 | 2 | 1 | 5 | 27 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 28 | 2 | 1 | 5 | 27 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 28 | 3 | 0 | 5 | 27 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 15 | 0 | 16 | 5 | 27 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 25 | 6 | 0 | 5 | 27 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 22 | 8 | 1 | 5 | 27 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 29 | 2 | 2 | 5 | 25 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 30 | 2 | 1 | 5 | 25 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 29 | 4 | 0 | 5 | 25 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 15 | 0 | 18 | 5 | 25 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 27 | 6 | 0 | 5 | 25 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 24 | 8 | 1 | 5 | 25 |

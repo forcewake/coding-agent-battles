@@ -5,12 +5,12 @@ hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-021,infrastructure,,,,,
 hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-022,infrastructure,,,,,
 hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-023,infrastructure,,,,,
 hy-high,1,infrastructure,,2026-12-25T16:33Z,535.201,BB-024,infrastructure,,,,,
-hy-high,2,missing,,,,BB-019,missing,,,,,
-hy-high,2,missing,,,,BB-020,missing,,,,,
-hy-high,2,missing,,,,BB-021,missing,,,,,
-hy-high,2,missing,,,,BB-022,missing,,,,,
-hy-high,2,missing,,,,BB-023,missing,,,,,
-hy-high,2,missing,,,,BB-024,missing,,,,,
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-019,process exited 1,,30,,,300992af76486b83bd045e2770a2724f958f440525526da2e812b27cae6c52b3
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-020,pass,28,28,,,c7e200c4f23efbdf1d9893525662346d3ff6bdca9a9d4a0ac53cacfbd6d7f457
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-021,fail,23,26,oldest-grant-first several-credit-vintages split-payment-at-expiry,oldest-grant-first several-credit-vintages split-payment-at-expiry,8a52bd857e7641214cee47453bb2950cb4661be16d041cebba4339083e9caef1
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-022,process timed out,,29,,,a0e58a4f4f1ab11d8aa70b6fffdae443dd3a2408ed7087813f8670dd551fb6a4
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-023,pass,28,28,,,50854f9d5a11df040dba09888ed72e408b085baf12f80cbc2356f4d9a2869a30
+hy-high,2,complete,,2026-12-25T18:06Z,851.381,BB-024,pass,24,24,,,dca370afb2413db62b1631be5b83e53b631ad9591c0ce7d80855a3bf5dda3f91
 hy-high,3,missing,,,,BB-019,missing,,,,,
 hy-high,3,missing,,,,BB-020,missing,,,,,
 hy-high,3,missing,,,,BB-021,missing,,,,,
@@ -113,12 +113,12 @@ ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-021,infrastructure,,,,,
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-022,infrastructure,,,,,
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-023,infrastructure,,,,,
 ds-low,1,infrastructure,,2026-12-25T16:34Z,383.173,BB-024,infrastructure,,,,,
-ds-low,2,missing,,,,BB-019,missing,,,,,
-ds-low,2,missing,,,,BB-020,missing,,,,,
-ds-low,2,missing,,,,BB-021,missing,,,,,
-ds-low,2,missing,,,,BB-022,missing,,,,,
-ds-low,2,missing,,,,BB-023,missing,,,,,
-ds-low,2,missing,,,,BB-024,missing,,,,,
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-019,pass,30,30,,,d8bf68fd63f097f06cd4e603396d1879bf091dacd818b3639b00e09f78fe0232
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-020,pass,28,28,,,18a7e636cbfc1f9d8a0b08e99f0c27bfa758a28c9f264f35180f7bf9a0771201
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-021,pass,26,26,,,8afd389c9add0fd5ee178145996d765bcef551a8e4aabfdbd52b57259634c143
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-022,process timed out,,29,,,c5273fcd47eaf76efbdf2161967a59737d4d075bd18cee31c22fdb06fae4fa2e
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-023,pass,28,28,,,d8c4491d5c625ca2af4a4b9805081373cca78c5982c73a0cd8f66fc30f38e1ae
+ds-low,2,complete,,2026-12-25T18:06Z,1239.703,BB-024,pass,24,24,,,ae65c07372a225b205e7711f4a7523b47ccf935baff175440f5f59a49c583d27
 ds-low,3,missing,,,,BB-019,missing,,,,,
 ds-low,3,missing,,,,BB-020,missing,,,,,
 ds-low,3,missing,,,,BB-021,missing,,,,,
