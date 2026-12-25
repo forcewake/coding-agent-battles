@@ -8,6 +8,16 @@ The [public freeze](https://github.com/forcewake/coding-agent-battles/commit/fe1
 
 [Which graphs timed out?](resolver.md) compares six individual jobs from the dependency resolver.
 
+## When a one-letter edit hangs
+
+The [second Luna editor](evidence/luna/r2/BB-020/solve.mjs#L15) passed the supplied smoke test. Its [batch receipt](evidence/luna/r2/BB-020/receipt.json) records a timeout. We isolated this input after grading.
+
+```json
+[{"base":"b","events":[{"type":"local","at":0,"remove":0,"text":"a","id":"j"}]}]
+```
+
+The [reference](../../tasks/BB-020-editor/reference/solve.mjs) returned the draft `ab` with a pending splice `[0,0,"a"]`. The unmodified submission exceeded 15 seconds on this input alone. Its loop recognizes the original `b` in both views and advances both cursors. The old view is exhausted. The new cursor still points at `b`, which the code treats as shared, so neither cursor moves again. This example carries no additional score.
+
 ## How to read one observation
 
 Follow a run link from the [results table](../../docs/hard/README.md#all-runs). Each session has an attempt record. Each graded task adds the submitted file and a receipt. A receipt contains task and submission digests. A complete result lists checks that failed in either input order, including the critical subset. A batch that times out or crashes has no individual check count.
