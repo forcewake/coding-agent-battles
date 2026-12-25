@@ -155,12 +155,12 @@ mai-fast,2,complete,,2026-12-25T16:45Z,662.396,BB-021,pass,26,26,,,5e050d77de5e2
 mai-fast,2,complete,,2026-12-25T16:45Z,662.396,BB-022,process timed out,,29,,,d4e843f0c93db108ae94cd73e7787b6287c4a4ff57be739ee7c6048f4642eafa
 mai-fast,2,complete,,2026-12-25T16:45Z,662.396,BB-023,pass,28,28,,,4cdfe0871e5ee8df2da3195c85156ba796178f737b633d85901f638b8a26cb42
 mai-fast,2,complete,,2026-12-25T16:45Z,662.396,BB-024,fail,21,24,directed-return dispatch-2 masked-local-peak,directed-return dispatch-2 masked-local-peak,c9961d4a198950700ae5aa7c32d14b7046706b3cd8a5061faa1703840da3e2ec
-mai-fast,3,missing,,,,BB-019,missing,,,,,
-mai-fast,3,missing,,,,BB-020,missing,,,,,
-mai-fast,3,missing,,,,BB-021,missing,,,,,
-mai-fast,3,missing,,,,BB-022,missing,,,,,
-mai-fast,3,missing,,,,BB-023,missing,,,,,
-mai-fast,3,missing,,,,BB-024,missing,,,,,
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-019,pass,30,30,,,28a51cddb311684c4d7e1de3da238f0ba20056df95719ee3aaa8798a49025ce3
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-020,fail,22,28,insert-over-hidden-range nested-local-replacement redo-with-remote-insertion replace-across-two-islands split-delete utf16-islands,insert-over-hidden-range nested-local-replacement redo-with-remote-insertion replace-across-two-islands split-delete utf16-islands,3ba976b64c091f9c799a9ae58dbc6cad0264b9707c80b41518a81589d518b046
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-021,pass,26,26,,,0b6b191159e995d1fe36a07c777fbcb3005463c60f52beebf7724092d0fa192a
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-022,process timed out,,29,,,9086458afbc01d0d441697385ce8cff47feb5230614a455f8d4dd3704d9afc4b
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-023,fail,22,28,flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones reconnect-resends-in-order scale-limit,fuzz-reconnects fuzz-tombstones reconnect-resends-in-order,53dc2aa2444fb0c26fe29e05e91cbfdae8108d7160ba2e7c1974489cf317295a
+mai-fast,3,protocol,outside-access,2026-12-25T16:56Z,775.082,BB-024,fail,21,24,directed-return dispatch-2 masked-local-peak,directed-return dispatch-2 masked-local-peak,ee8069083472a883eb9b2b185bd4b5b8d63cfd919caaf55f1d1ce08831c2d2ff
 ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-019,infrastructure,,,,,
 ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-020,infrastructure,,,,,
 ds-max,1,infrastructure,,2026-12-25T16:34Z,331.48,BB-021,infrastructure,,,,,
