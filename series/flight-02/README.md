@@ -6,6 +6,8 @@ The [public freeze](https://github.com/forcewake/coding-agent-battles/commit/fe1
 
 **[Why a refund of one cent erased two](settlement.md)** · Replay two small counterexamples from the first MAI comparison. The original grades stay fixed.
 
+[Which graphs timed out?](resolver.md) compares six individual jobs from the dependency resolver.
+
 ## How to read one observation
 
 Follow a run link from the [results table](../../docs/hard/README.md#all-runs). Each session has an attempt record. Each graded task adds the submitted file and a receipt. A receipt contains task and submission digests. A complete result lists checks that failed in either input order, including the critical subset. A batch that times out or crashes has no individual check count.

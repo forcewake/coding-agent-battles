@@ -95,6 +95,9 @@ function app(data) {
 
   $('protocol').href = prefix+'series/flight-02/plan.md';
   $('roster').href = prefix+'series/flight-02/design.json';
+  $('probes').replaceChildren('Reproduce the ',
+    link('two-cent refund', 'series/flight-02/settlement.md'), ' or isolate a ',
+    link('resolver timeout', 'series/flight-02/resolver.md'), '. These probes carry no points.');
   const sessions = rows.flatMap(row => row.sessions);
   const submissions = rows.flatMap(row => row.cells.flat()).filter(r => r.result).length;
   const reported = sessions.filter(s => s.status !== 'missing').length;

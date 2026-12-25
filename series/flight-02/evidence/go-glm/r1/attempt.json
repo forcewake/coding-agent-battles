@@ -1,10 +1,17 @@
 {
+  "started_utc": "2026-12-25T16:36Z",
+  "activity": [
+    "t3",
+    "launcher"
+  ],
+  "flags": [],
+  "node_startup_error": false,
   "config": "go-glm",
   "rep": 1,
-  "status": "missing",
-  "elapsed_s": null,
+  "status": "infrastructure",
+  "elapsed_s": 680.046,
   "reported": null,
-  "reason": "No final result at this snapshot. Reserved for the planned run.",
+  "reason": "OpenCode Go reached its five-hour usage limit. This client also listed its directory and read the launcher directly. No eligible grade.",
   "report_source": null,
   "unsubmitted": [
     "BB-019",
@@ -15,9 +22,5 @@
     "BB-024"
   ],
   "unreached": [],
-  "smoke_attempts": 0,
-  "started_utc": null,
-  "flags": [],
-  "activity": [],
-  "node_startup_error": false
+  "smoke_attempts": 0
 }

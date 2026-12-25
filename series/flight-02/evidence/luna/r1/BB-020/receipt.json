@@ -1,0 +1,33 @@
+{
+  "pack": "pack-03",
+  "task": "BB-020",
+  "solution_sha256": "530a1e18ce2d3a8260903ad7a86646c9f7f052dd32c70ba0b63fcc9ab1f2ff79",
+  "task_sha256": "421df6a47563d22409fa51dc9c8792749efa8e79d7f2575e3a273a44d2b1b04d",
+  "verdict": "fail",
+  "passed": 17,
+  "total": 28,
+  "failed": [
+    "buffered-ack-commits-rebased-edit",
+    "combining-mark-and-newline",
+    "deleted-insertion-predecessor",
+    "doubly-deleted-target",
+    "drain-ack-then-remote",
+    "emoji-joiner-and-ack",
+    "first-buffered-arrival",
+    "interleaved-branch-history",
+    "same-value-replacement",
+    "server-drains-before-next-local",
+    "undo-overlapping-removals"
+  ],
+  "critical_failed": [
+    "buffered-ack-commits-rebased-edit",
+    "deleted-insertion-predecessor",
+    "drain-ack-then-remote",
+    "emoji-joiner-and-ack",
+    "first-buffered-arrival",
+    "interleaved-branch-history",
+    "same-value-replacement",
+    "server-drains-before-next-local",
+    "undo-overlapping-removals"
+  ]
+}

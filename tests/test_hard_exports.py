@@ -28,6 +28,17 @@ def receipt(**changes):
 
 
 class ExportTests(unittest.TestCase):
+    def test_primary_table_links_only_to_scored_submissions(self):
+        left = record(results={KEY: receipt()})
+        right = record(config="two", results={KEY: None})
+        data = {"primary": ["one", "two"], "tasks": [{"title": "test", "id": KEY}],
+                "attempts": [right, left]}
+        row = report.paired_receipts(data)[2]
+        self.assertIn(f"[Fail (1/2)](../../series/flight-02/evidence/one/r1/{KEY}/receipt.json)", row)
+        self.assertTrue(row.endswith("| No submission |"))
+        left["status"] = "protocol"
+        self.assertEqual(report.paired_receipts(data), [])
+
     def read_slot(self, **changes):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)

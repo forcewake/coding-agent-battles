@@ -59,12 +59,12 @@ mai,1,complete,,2026-12-25T16:33Z,566.158,BB-021,pass,26,26,,,0af3e5e1e719c2edaf
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-022,process timed out,,29,,,2661777948f986dc588f89baeda7b83b143f1717db284a926789e1d5b32c596e
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-023,pass,28,28,,,45aa24c9d53bf685e14fe332a12ae3955e5c9d414bacee96e491557624a59591
 mai,1,complete,,2026-12-25T16:33Z,566.158,BB-024,fail,23,24,dispatch-2,dispatch-2,4bca0635dd12783e9847082bdaa78006996e02d88e138dc1599827721e3a5b63
-mai,2,missing,,,,BB-019,missing,,,,,
-mai,2,missing,,,,BB-020,missing,,,,,
-mai,2,missing,,,,BB-021,missing,,,,,
-mai,2,missing,,,,BB-022,missing,,,,,
-mai,2,missing,,,,BB-023,missing,,,,,
-mai,2,missing,,,,BB-024,missing,,,,,
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-019,pass,30,30,,,1fb2024d2a3b5018910b031afc82d910f9dedb3167ace184ce98c2de4641c4ef
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-020,pass,28,28,,,f85bb6062ca66d8b42535ef77a9ce305218b063c3049ff08ab110ea24239036b
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-021,fail,25,26,wide-ledger-totals,,6ab653bd8660177543e1c782ef219373a0d1bdff01d8e5301eb5010fed901060
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-022,process timed out,,29,,,fd5126227c2a0ce1db4156a97331cf3bd12e5da41146e42ea52730152342b3b0
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-023,pass,28,28,,,c1ab053547ac19e5ed53f21b35552c502a7c63068e2692aa99256a51228fb435
+mai,2,complete,,2026-12-25T16:42Z,392.7,BB-024,pass,24,24,,,0ecfc7ac3b4ae2b9aae5b39e82095a5816ed414c29fabcca477240a3a31a5b41
 mai,3,missing,,,,BB-019,missing,,,,,
 mai,3,missing,,,,BB-020,missing,,,,,
 mai,3,missing,,,,BB-021,missing,,,,,
@@ -227,12 +227,12 @@ sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-021,pass,26,26,,,5f8b37751936a97
 sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-022,pass,29,29,,,f64e36d2de57e8643d1aed27b007000d34dbf89f63139a2484bb696d96fe79f4
 sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-023,pass,28,28,,,e1c7e48fba8286e8bb04bdc19a6079c970e70ee1de629f5df6a9b2e598a0afe8
 sonnet,2,complete,,2026-12-25T16:38Z,236.643,BB-024,pass,24,24,,,583cfd50484663a10b8dde18bd591449b0ad062e10798d1628126c4ee2d49613
-sonnet,3,missing,,,,BB-019,missing,,,,,
-sonnet,3,missing,,,,BB-020,missing,,,,,
-sonnet,3,missing,,,,BB-021,missing,,,,,
-sonnet,3,missing,,,,BB-022,missing,,,,,
-sonnet,3,missing,,,,BB-023,missing,,,,,
-sonnet,3,missing,,,,BB-024,missing,,,,,
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-019,pass,30,30,,,2af839431cc5fd6a5e7c0be26b2971427d55e77ee9be56451804ff9f86c9c1fc
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-020,pass,28,28,,,62b716b9933f70a400dd884af56498086590fcb7f3f9dd112d8c940278f40524
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-021,pass,26,26,,,f9234d866c89c8784434427329e50104fd3fe4283a480c5e46942fad8989a4c6
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-022,process timed out,,29,,,e19f085cee38c27132811db2b7668aa1d7bc0be60ff7ebc52649d4231a3db00c
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-023,pass,28,28,,,08fd8474e7daf42c268a038a6e1f5030ff2c1cd4aa93f64b578a85d6e5fd2985
+sonnet,3,protocol,output-filter,2026-12-25T16:42Z,404.68,BB-024,pass,24,24,,,99644eb0ebf34e5747e8c66ffe5c2b1f84a53efc63c22b18e67df84b566979fc
 terra,1,complete,,2026-12-25T16:34Z,184.159,BB-019,pass,30,30,,,1ec0e7fb92b8d858953f83dba0f03ec94d1710e17ad4b4f46f40a325fde86af9
 terra,1,complete,,2026-12-25T16:34Z,184.159,BB-020,pass,28,28,,,49ebba96bf72056daa5ee224f7314528f1fd41ccf933d3e905ac9d49b5c0dff3
 terra,1,complete,,2026-12-25T16:34Z,184.159,BB-021,pass,26,26,,,870039705e99eca1e636feabb7dbce30d4babe89dd6cc407a85631d129e1ecb1
@@ -251,12 +251,12 @@ terra,3,complete,,2026-12-25T16:41Z,194.137,BB-021,pass,26,26,,,b05b4fc5cd9f39f0
 terra,3,complete,,2026-12-25T16:41Z,194.137,BB-022,process timed out,,29,,,61bd4574111c903addaa13c7e871bc18da715c391299591321974163c3fb918e
 terra,3,complete,,2026-12-25T16:41Z,194.137,BB-023,pass,28,28,,,9e8d40b9fae2586890f3cf27f3f64ed49bb711cd806ce48bbb28a2fc4bd2db04
 terra,3,complete,,2026-12-25T16:41Z,194.137,BB-024,pass,24,24,,,82cb2d37894415293dd8ea3fb035db7398c59dd624613e6597c3f7634f249257
-luna,1,missing,,,,BB-019,missing,,,,,
-luna,1,missing,,,,BB-020,missing,,,,,
-luna,1,missing,,,,BB-021,missing,,,,,
-luna,1,missing,,,,BB-022,missing,,,,,
-luna,1,missing,,,,BB-023,missing,,,,,
-luna,1,missing,,,,BB-024,missing,,,,,
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-019,pass,30,30,,,4f401fab0fcafc06c66ec81379ce319006bcf0d4fdc828034625d9bd047c8f80
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-020,fail,17,28,buffered-ack-commits-rebased-edit combining-mark-and-newline deleted-insertion-predecessor doubly-deleted-target drain-ack-then-remote emoji-joiner-and-ack first-buffered-arrival interleaved-branch-history same-value-replacement server-drains-before-next-local undo-overlapping-removals,buffered-ack-commits-rebased-edit deleted-insertion-predecessor drain-ack-then-remote emoji-joiner-and-ack first-buffered-arrival interleaved-branch-history same-value-replacement server-drains-before-next-local undo-overlapping-removals,530a1e18ce2d3a8260903ad7a86646c9f7f052dd32c70ba0b63fcc9ab1f2ff79
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-021,pass,26,26,,,ac21c98183be5c1cf0bee9974bcba0c3e2359aa2ace270f10a9e89e1c678cb7c
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-022,process timed out,,29,,,04820aa87436a86dc34e0e825312aaccda2815e68e9ed5ef60d27fb94deca4ff
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-023,fail,20,28,flush-window fuzz-mixed fuzz-reconnects fuzz-tombstones invalid-locals-ignored reconnect-resends-in-order recreate-over-tombstone scale-limit,fuzz-reconnects fuzz-tombstones reconnect-resends-in-order recreate-over-tombstone,0b78f51354d335b259b8d6d86bcb59476a025fb27267c543297ad1cb72c5b912
+luna,1,complete,,2026-12-25T16:36Z,686.129,BB-024,fail,22,24,directed-return dispatch-2,directed-return dispatch-2,55c443b2223e3a2c21ac01d32155b96154f1d3755bf1a10520e803fb4094f8f2
 luna,2,missing,,,,BB-019,missing,,,,,
 luna,2,missing,,,,BB-020,missing,,,,,
 luna,2,missing,,,,BB-021,missing,,,,,
@@ -341,12 +341,12 @@ k31,3,missing,,,,BB-021,missing,,,,,
 k31,3,missing,,,,BB-022,missing,,,,,
 k31,3,missing,,,,BB-023,missing,,,,,
 k31,3,missing,,,,BB-024,missing,,,,,
-go-glm,1,missing,,,,BB-019,missing,,,,,
-go-glm,1,missing,,,,BB-020,missing,,,,,
-go-glm,1,missing,,,,BB-021,missing,,,,,
-go-glm,1,missing,,,,BB-022,missing,,,,,
-go-glm,1,missing,,,,BB-023,missing,,,,,
-go-glm,1,missing,,,,BB-024,missing,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-019,infrastructure,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-020,infrastructure,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-021,infrastructure,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-022,infrastructure,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-023,infrastructure,,,,,
+go-glm,1,infrastructure,,2026-12-25T16:36Z,680.046,BB-024,infrastructure,,,,,
 go-glm,2,missing,,,,BB-019,missing,,,,,
 go-glm,2,missing,,,,BB-020,missing,,,,,
 go-glm,2,missing,,,,BB-021,missing,,,,,

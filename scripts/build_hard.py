@@ -158,6 +158,25 @@ def contrast(data):
             f"Only Flash passed {b}. Neither passed {neither}.")
 
 
+def paired_receipts(data):
+    first = {a["config"]: a for a in data["attempts"] if a["rep"] == 1}
+    if any(first.get(k, {}).get("status") != "complete" for k in data["primary"]):
+        return []
+    rows = ["| Task | MAI Code 2 | MAI Code 2 Flash |", "|---|---|---|"]
+    for task in data["tasks"]:
+        key = task["id"]
+        cells = [task["title"]]
+        for config in data["primary"]:
+            r = first[config]["results"][key]
+            if not r:
+                cells.append("No submission")
+                continue
+            label = r.get("error") or ("Pass" if r["verdict"] == "pass" else f"Fail ({r['passed']}/{r['total']})")
+            cells.append(f"[{label}](../../series/flight-02/evidence/{config}/r1/{key}/receipt.json)")
+        rows.append("| " + " | ".join(cells) + " |")
+    return rows + [""]
+
+
 def markdown(data):
     runs = data["attempts"]
     seen = sum(a["status"] != "missing" for a in runs)
@@ -169,11 +188,15 @@ def markdown(data):
             f"**{seen}/{len(runs)} sessions reported** as of {data['as_of_utc']}. "
             f"{submissions} submissions, {flagged} diagnostic sessions.", "",
             "## First attempt · MAI Code 2 and MAI Code 2 Flash", "", contrast(data), "",
+            *paired_receipts(data),
             "Six tasks share one time budget. Later runs use different orders. Keep this series separate "
             "from Flight 01. The results describe these configurations on these tasks only.", "",
+            "[Replay the two-cent refund](../../series/flight-02/settlement.md) · "
+            "[Audit and limitations](../../series/flight-02/README.md)", "",
             "## All runs", "",
             "Full passes out of six tasks by repetition. † marks diagnostic sessions. "
-            "A missing answer in a completed session fails its task. Unscored sessions show the reason category.", "",
+            "A missing answer in a completed session fails its task. Unscored sessions show the reason category. "
+            "OpenCode Go hit its shared five-hour limit during the first wave. Those interruptions have no grades.", "",
             "| Configuration | Client | First | Second | Third |", "|---|---|---|---|---|"]
     for c in data["configs"]:
         cells = []
