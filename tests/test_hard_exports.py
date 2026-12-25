@@ -46,7 +46,8 @@ class ExportTests(unittest.TestCase):
             return report.attempt(path, CONFIG, 1, dict.fromkeys(hard.TASKS, TASK))
 
     def test_bad_attempt_metadata(self):
-        for bad in (dict(rep=True), dict(status="partial"), dict(elapsed_s=2700.1),
+        for bad in (dict(rep=True), dict(status="partial"), dict(elapsed_s=None),
+                    dict(elapsed_s=float("inf")), dict(elapsed_s=-1), dict(planned_status="complete"),
                     dict(reported="other", report_source="t3"), dict(reported="model"),
                     dict(flags=["smoke-skipped"]), dict(status="timeout", elapsed_s=2800)):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
@@ -61,16 +62,32 @@ class ExportTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.read_slot(**(missing | bad))
 
-    def test_session_timeout_requires_overrun_and_no_partial_grades(self):
-        timeout = dict(status="timeout", reason="Exceeded 45 minutes.", elapsed_s=2700.001)
-        late = self.read_slot(**timeout)
-        self.assertEqual(late["results"], dict.fromkeys(hard.TASKS))
-        self.assertEqual(report.outcome(late, None), "timeout")
-        self.assertEqual(self.read_slot(elapsed_s=2700)["status"], "complete")
-        for bad in (dict(elapsed_s=None), dict(elapsed_s=2700), dict(elapsed_s=2699),
-                    dict(unsubmitted=REST), dict(reason=None)):
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                self.read_slot(**(timeout | bad))
+    def test_original_rule_is_derived_and_never_relaxes_other_exclusions(self):
+        self.assertEqual(self.read_slot(elapsed_s=2700)["planned_status"], "complete")
+        for state in ("complete", "protocol", "disqualified", "infrastructure"):
+            flags = ["order"] if state == "protocol" else []
+            late = self.read_slot(status=state, flags=flags, reason="Observation.", elapsed_s=2700.001)
+            self.assertEqual(late["status"], state)
+            expected = "timeout" if state in ("complete", "protocol") else state
+            self.assertEqual(late["planned_status"], expected)
+            self.assertEqual(late["flags"], flags)
+        with self.assertRaises(ValueError):
+            self.read_slot(status="timeout", reason="Exceeded 45 minutes.", elapsed_s=2700.001)
+
+    def test_csv_separates_original_session_timeout_from_execution_errors(self):
+        late = self.read_slot(elapsed_s=3400)
+        late["results"][KEY] = receipt(error="process timed out", passed=None, failed=[], critical_failed=[])
+        late["unsubmitted"] = REST
+        data = dict(attempts=[late, self.read_slot()], primary=["one", "two"], configs=[CONFIG],
+                    as_of_utc=TIME, tasks=[dict(id=KEY, slug="task", title="Example")])
+        rows = list(csv.DictReader(report.export_csv(data).splitlines()))
+        self.assertEqual(rows[0]["outcome"], "process timed out")
+        self.assertEqual(rows[0]["status"], "complete")
+        self.assertEqual(rows[1]["outcome"], "no submission")
+        self.assertTrue(all(r["planned_status"] == r["planned_outcome"] == "timeout"
+                            for r in rows[:len(hard.TASKS)]))
+        self.assertEqual(rows[-1]["planned_outcome"], "no submission")
+        self.assertIn("0/6‡", report.markdown(data))
 
     def test_disqualification_withholds_every_file_and_does_not_count_as_failure(self):
         dq = dict(status="disqualified", reason="Replaced the launcher.")
@@ -114,7 +131,8 @@ class ExportTests(unittest.TestCase):
         complete = self.read_slot()
         missing = self.read_slot(status="missing", reason="No session", started_utc=None, elapsed_s=None)
         error = receipt(error="invalid JSON", passed=None, failed=[], critical_failed=[])
-        other = record(config="two", unsubmitted=REST, results={KEY: error, **dict.fromkeys(REST)})
+        other = record(config="two", planned_status="complete", unsubmitted=REST,
+                       results={KEY: error, **dict.fromkeys(REST)})
         data = dict(attempts=[complete, dict(missing, rep=2), other], primary=["one", "two"],
                     configs=[CONFIG, dict(CONFIG, id="two")], as_of_utc=TIME,
                     tasks=[dict(id=KEY, slug="task", title="Example")])
@@ -137,6 +155,10 @@ class ExportTests(unittest.TestCase):
         data["attempts"].append(left)
         self.assertIn("Both passed 2. Only MAI Code 2 passed 2. Only Flash passed 1. Neither passed 1.",
                       report.contrast(data))
+        right["planned_status"] = "timeout"
+        self.assertIn("No eligible", report.contrast(data))
+        self.assertEqual(report.paired_receipts(data), [])
+        del right["planned_status"]
         for status in ("protocol", "infrastructure", "timeout", "missing", "disqualified"):
             with self.subTest(status=status):
                 left["status"] = status

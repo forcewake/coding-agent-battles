@@ -122,7 +122,7 @@ The [plan](series/flight-01/plan.md) was committed on the public pull request br
 
 ### A4. Flight 02 · Harder maintenance tasks
 
-The [frozen plan](series/flight-02/plan.md) carries over the 21 active configurations from A3. Each gets three fresh six-task batches with rotating order, a 45-minute session limit and 15 seconds per execution batch. A process failure gives no individual check counts. The [report](docs/hard/README.md) records provider failures separately from sessions in which the agent returned without making changes. Flagged sessions remain available for diagnosis.
+The [frozen plan](series/flight-02/plan.md) carries over the 21 active configurations from A3. Each gets three fresh six-task batches with rotating order. A [post-hoc amendment](series/flight-02/amendment.md) removed the agent deadline after 61 of 63 session reports. The viewer preserves the original 45-minute rule alongside the amended results. Both views allow 15 seconds per execution batch. A process failure gives no individual check counts. The [report](docs/hard/README.md) records provider failures separately from sessions in which the agent returned without making changes. Flagged sessions remain available for diagnosis.
 
 The primary comparison covers the six first-run task pairs for MAI Code 2 and MAI Code 2 Flash only if both sessions are eligible. Multiple checks share one program. Multiple tasks share one session. Totals across checks, runs and pilots cannot establish a general ranking. [Audit and replay](series/flight-02/README.md) describe the evidence boundary.
 

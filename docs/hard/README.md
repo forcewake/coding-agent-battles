@@ -1,8 +1,8 @@
 # Flight 02 · Harder maintenance tasks
 
-[Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
+[Plan](../../series/flight-02/plan.md) · [Post-hoc amendment](../../series/flight-02/amendment.md) · [Task guide](../../tasks/pack-03.md) · [CSV](attempts.csv) · [JSON](results.json)
 
-**61/63 sessions reported** as of 2026-12-25T19:05Z. 258 graded submissions, 7 diagnostic sessions, 1 disqualified.
+**61/63 sessions reported** as of 2026-12-25T19:11Z. 270 graded submissions, 8 diagnostic sessions, 1 disqualified.
 
 ## First attempt · MAI Code 2 and MAI Code 2 Flash
 
@@ -17,11 +17,13 @@ Six eligible first-run pairs. Both passed 2. Only MAI Code 2 passed 1. Only Flas
 | Offline synchronization | [Pass](../../series/flight-02/evidence/mai/r1/BB-023/receipt.json) | [Fail (22/28)](../../series/flight-02/evidence/mai-fast/r1/BB-023/receipt.json) |
 | Field dispatch | [Fail (23/24)](../../series/flight-02/evidence/mai/r1/BB-024/receipt.json) | [Fail (21/24)](../../series/flight-02/evidence/mai-fast/r1/BB-024/receipt.json) |
 
-Six tasks share one time budget. Later runs use different orders. Keep this series separate from Flight 01. The results describe these configurations on these tasks only.
+Six tasks share one context. Later runs use different orders. Keep this series separate from Flight 01. The results describe these configurations on these tasks only.
 
 [Replay the two-cent refund](../../series/flight-02/settlement.md) · [Audit and limitations](../../series/flight-02/README.md)
 
 ## All runs
+
+**No session deadline.** We removed the 45-minute rule after seeing interim results. ‡ marks the 2 sessions the original rule excluded. Under that rule, 258 submissions received grades. The amended view includes 12 additional submissions. The 15-second execution limit still applies to every test batch. See the [amendment](../../series/flight-02/amendment.md) for both views and the CSV fields.
 
 Full passes out of six tasks by repetition. † marks diagnostic sessions. A missing answer in a completed session fails its task. Unscored sessions show the reason category. OpenCode Go hit its shared five-hour limit during the first wave. Those interruptions have no grades.
 
@@ -38,7 +40,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | MAI Code 2 Flash | GitHub Copilot | [2/6](../../series/flight-02/evidence/mai-fast/r1/) | [4/6](../../series/flight-02/evidence/mai-fast/r2/) | [2/6†](../../series/flight-02/evidence/mai-fast/r3/) |
 | DeepSeek V4.1 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/ds-max/r1/) | [6/6](../../series/flight-02/evidence/ds-max/r2/) | [5/6](../../series/flight-02/evidence/ds-max/r3/) |
 | GPT-6.2 Sol · high | Codex | [0/6](../../series/flight-02/evidence/sol/r1/) | [0/6](../../series/flight-02/evidence/sol/r2/) | [0/6](../../series/flight-02/evidence/sol/r3/) |
-| DeepSeek V4 Pro · max | OpenCode | [infrastructure](../../series/flight-02/evidence/pro/r1/) | [timeout](../../series/flight-02/evidence/pro/r2/) | [missing](../../series/flight-02/evidence/pro/r3/) |
+| DeepSeek V4 Pro · max | OpenCode | [infrastructure](../../series/flight-02/evidence/pro/r1/) | [3/6‡](../../series/flight-02/evidence/pro/r2/) | [missing](../../series/flight-02/evidence/pro/r3/) |
 | Sonnet 5.6 · high | Claude | [6/6](../../series/flight-02/evidence/sonnet/r1/) | [6/6](../../series/flight-02/evidence/sonnet/r2/) | [5/6†](../../series/flight-02/evidence/sonnet/r3/) |
 | GPT-6.1 Terra · high | Codex | [5/6](../../series/flight-02/evidence/terra/r1/) | [5/6](../../series/flight-02/evidence/terra/r2/) | [5/6](../../series/flight-02/evidence/terra/r3/) |
 | GPT-6 Luna · high | Codex | [2/6](../../series/flight-02/evidence/luna/r1/) | [3/6](../../series/flight-02/evidence/luna/r2/) | [4/6](../../series/flight-02/evidence/luna/r3/) |
@@ -46,7 +48,7 @@ Full passes out of six tasks by repetition. † marks diagnostic sessions. A mis
 | Gemini 4 Argon · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-argon/r1/) | [5/6](../../series/flight-02/evidence/go-argon/r2/) | [6/6](../../series/flight-02/evidence/go-argon/r3/) |
 | Kimi K3.2 Flash · max | OpenCode | [infrastructure](../../series/flight-02/evidence/k32/r1/) | [5/6](../../series/flight-02/evidence/k32/r2/) | [4/6](../../series/flight-02/evidence/k32/r3/) |
 | Kimi K3.1 Pro · high | OpenCode | [infrastructure](../../series/flight-02/evidence/k31/r1/) | [4/6](../../series/flight-02/evidence/k31/r2/) | [3/6](../../series/flight-02/evidence/k31/r3/) |
-| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [timeout](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
+| GLM-5.3 · high | OpenCode | [infrastructure](../../series/flight-02/evidence/go-glm/r1/) | [3/6†‡](../../series/flight-02/evidence/go-glm/r2/) | [missing](../../series/flight-02/evidence/go-glm/r3/) |
 | GPT-6.3 Astra · high | GitHub Copilot | [6/6](../../series/flight-02/evidence/cop-astra/r1/) | [6/6](../../series/flight-02/evidence/cop-astra/r2/) | [6/6](../../series/flight-02/evidence/cop-astra/r3/) |
 
 ### Disqualified sessions
@@ -61,9 +63,9 @@ Includes all graded files, including diagnostic sessions. The last two columns s
 
 | Task | Passed | Check misses | Batch errors | No answer | Unscored |
 |---|---:|---:|---:|---:|---:|
-| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 38 | 2 | 3 | 5 | 15 |
-| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 40 | 2 | 1 | 5 | 15 |
-| [Cloud billing](../../tasks/BB-021-billing/task.md) | 38 | 5 | 0 | 5 | 15 |
-| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 19 | 1 | 23 | 5 | 15 |
-| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 37 | 6 | 0 | 5 | 15 |
-| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 32 | 10 | 1 | 5 | 15 |
+| [Marketplace settlement](../../tasks/BB-019-settlement/task.md) | 38 | 3 | 4 | 5 | 13 |
+| [Offline editor reconciliation](../../tasks/BB-020-editor/task.md) | 42 | 2 | 1 | 5 | 13 |
+| [Cloud billing](../../tasks/BB-021-billing/task.md) | 40 | 5 | 0 | 5 | 13 |
+| [Dependency resolution](../../tasks/BB-022-resolver/task.md) | 19 | 1 | 25 | 5 | 13 |
+| [Offline synchronization](../../tasks/BB-023-sync/task.md) | 39 | 6 | 0 | 5 | 13 |
+| [Field dispatch](../../tasks/BB-024-field-service/task.md) | 32 | 11 | 2 | 5 | 13 |

@@ -1,5 +1,9 @@
 /* Use the logbook shell and the pilot's shared matrix and comparison styles. */
 header nav {flex-wrap:wrap;gap:6px 20px}
+#session-rule {display:flex;align-items:center;gap:8px 18px;margin:16px 0}
+#session-rule .switch {flex-shrink:0}
+#session-rule .switch[hidden] {display:none}
+#session-rule .note {margin:0}
 #coverage {display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
 #coverage[hidden] {display:none}
 #summary .snapshot::before {content:" · ";margin-left:2px}
@@ -68,6 +72,7 @@ header nav {flex-wrap:wrap;gap:6px 20px}
 }
 @media (max-width:760px) {
   header nav {column-gap:13px}
+  #session-rule {flex-direction:column;align-items:start}
   #paired strong {grid-column:1/-1}
   #coverage {font-size:13px;gap:5px 14px}
   #summary .snapshot::before {content:"";display:block;margin:0}

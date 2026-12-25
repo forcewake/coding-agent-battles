@@ -65,3 +65,50 @@ test('batch failures and unanswered tasks differ from missing observations', () 
   assert.equal(matches(row.cells[0],'reported'),false);
   assert.equal(matches(row.cells[0],'fail'),false);
 });
+
+test('original status excludes late grades, while the default counts eligible final files', () => {
+  const data = {tasks, configs:[a,b], attempts:[
+    {...run(a,1,'complete',pass,error), planned_status:'timeout', elapsed_s:2700.001},
+    {...run(a,2,'protocol',miss,pass), planned_status:'timeout', flags:['smoke-skipped']},
+    run(a,3,'complete',pass,pass),
+    run(b,1,'complete',miss,pass), run(b,2,'complete',pass,pass), run(b,3,'complete',pass,miss)
+  ]};
+  const [left,right] = matrix(data);
+  assert.deepEqual(left.first,{graded:2,passes:1,diagnostic:false});
+  assert.equal(matches([left.cells[1][0]],'error'),true);
+  assert.equal(matches(left.cells[0],'timeout'),false);
+  assert.equal(matches(left.cells[0],'protocol'),true);
+  assert.deepEqual(headToHead(left,right)[0],
+    {paired:2,a:1,b:1,aOnly:1,bOnly:1,flags:[],disqualified:[]});
+  assert.equal(headToHead(left,right)[1].paired,0);
+
+  const [original,other] = matrix(data,true);
+  assert.deepEqual(original.first,{graded:0,passes:0,diagnostic:false});
+  assert.deepEqual(original.sessions.map(s => s.status),['timeout','timeout','complete']);
+  assert.equal(original.sessions[0].elapsed_s,2700.001);
+  assert.deepEqual(headToHead(original,other).map(r => r.paired),[0,0,2]);
+  assert.deepEqual(headToHead(original,other)[1].flags,[]);
+  for (const cell of original.cells) {
+    for (const value of cell.slice(0,2)) {
+      assert.deepEqual(value,{kind:'timeout',verdict:null,diagnostic:false,result:null});
+      for (const filter of ['gap','reported','timeout']) assert.equal(matches([value],filter),true);
+      for (const filter of ['pass','fail','protocol','critical','error','unsubmitted']) {
+        assert.equal(matches([value],filter),false);
+      }
+    }
+  }
+  assert.equal(original.sessions[0].results,null);
+  assert.deepEqual(matrix(data),[left,right]);
+  assert.equal(data.attempts[0].results.edit,pass);
+});
+
+test('the original view trusts recorded status and never imposes a client-side clock', () => {
+  const data = {tasks, configs:[a,b], attempts:[
+    {...run(a,1,'complete',pass,miss), planned_status:'complete', elapsed_s:3700},
+    {...run(a,2,'protocol',error,pass), planned_status:'protocol'},
+    {...run(a,3,'infrastructure'), planned_status:'infrastructure', elapsed_s:3700},
+    {...run(b,1,'disqualified'), planned_status:'disqualified'},
+    run(b,2,'timeout'), run(b,3,'missing')
+  ]};
+  assert.deepEqual(matrix(data,true),matrix(data));
+});

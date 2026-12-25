@@ -9,19 +9,12 @@
   "node_startup_error": false,
   "config": "pro",
   "rep": 2,
-  "status": "timeout",
+  "status": "complete",
   "elapsed_s": 3355.125,
   "reported": "opencode-go/deepseek-v4-pro",
-  "reason": "Session exceeded the 45-minute admission limit. The launcher recorded writes for 4 of 6 tasks by the deadline. No partial grades.",
+  "reason": "The original 45-minute rule excluded this session. The launcher had recorded writes for 4 of 6 tasks by then. Grades use the final submissions.",
   "report_source": "opencode",
-  "unsubmitted": [
-    "BB-019",
-    "BB-020",
-    "BB-021",
-    "BB-022",
-    "BB-023",
-    "BB-024"
-  ],
+  "unsubmitted": [],
   "unreached": [],
   "smoke_attempts": 13
 }

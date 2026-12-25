@@ -20,7 +20,7 @@ SERIES = ROOT / "series" / "flight-02"
 PUBLIC = ROOT / "docs" / "hard"
 require = battle.require
 REPS = (1, 2, 3)
-SESSION_LIMIT_S = 45 * 60
+ORIGINAL_SESSION_LIMIT_S = 45 * 60
 
 
 def validate(result, key, task, code):
@@ -44,14 +44,14 @@ def attempt(folder, config, rep, catalog):
     missing = pilot.check_attempt(a, config["id"], rep, hard.TASKS, ("smoke-skipped",),
                                   extra_statuses=("disqualified",))
     status = a["status"]
-    require(status != "partial" and a["reported"] in (None, config["model"]), "unverified slot")
+    require(status not in ("partial", "timeout") and a["reported"] in (None, config["model"]), "unverified slot")
+    planned_status = status
     if status in ("complete", "protocol"):
-        require(a["elapsed_s"] is not None and 0 <= a["elapsed_s"] <= SESSION_LIMIT_S, "time limit exceeded")
+        require(a["elapsed_s"] is not None, "missing elapsed time")
+        if a["elapsed_s"] > ORIGINAL_SESSION_LIMIT_S:
+            planned_status = "timeout"
     else:
         require(a["reason"] and len(missing) == len(catalog), "ungraded session requires a reason")
-    if status == "timeout":
-        require(a["elapsed_s"] is not None and a["elapsed_s"] > SESSION_LIMIT_S,
-                "session timeout requires elapsed time over 45 minutes")
     if status == "missing":
         require(a["started_utc"] is None and a["elapsed_s"] is None and a["reported"] is None
                 and not (a["activity"] or a["smoke_attempts"] or a["node_startup_error"]),
@@ -68,7 +68,7 @@ def attempt(folder, config, rep, catalog):
         result = pilot.load(d / "receipt.json")
         validate(result, key, catalog[key], code)
         results[key] = result
-    return dict(a, results=results)
+    return dict(a, results=results, planned_status=planned_status)
 
 
 def build():
@@ -132,14 +132,17 @@ def export_csv(data):
     out = io.StringIO(newline="")
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["config", "run", "status", "flags", "started_utc", "session_seconds", "task",
-                     "outcome", "passed", "total", "misses", "critical_misses", "submission_sha256"])
+                     "outcome", "passed", "total", "misses", "critical_misses", "submission_sha256",
+                     "planned_status", "planned_outcome"])
     for a in data["attempts"]:
+        original = a["planned_status"]
         for key, result in a["results"].items():
             r = result or {}
             writer.writerow([a["config"], a["rep"], a["status"], " ".join(a["flags"]),
                              a["started_utc"], a["elapsed_s"], key, outcome(a, result), r.get("passed"),
                              r.get("total"), " ".join(r.get("failed", [])), " ".join(r.get("critical_failed", [])),
-                             r.get("solution_sha256")])
+                             r.get("solution_sha256"), original,
+                             "timeout" if original == "timeout" else outcome(a, result)])
     return out.getvalue()
 
 
@@ -147,9 +150,15 @@ def passes(a):
     return sum(bool(r and r["verdict"] == "pass") for r in a["results"].values())
 
 
+def eligible_first(data):
+    # Keep the predeclared comparison on the original admission rule.
+    return {a["config"]: a for a in data["attempts"]
+            if a["rep"] == 1 and a.get("planned_status", a["status"]) == "complete"}
+
+
 def contrast(data):
-    first = {a["config"]: a for a in data["attempts"] if a["rep"] == 1}
-    if any(k not in first or first[k]["status"] != "complete" for k in data["primary"]):
+    first = eligible_first(data)
+    if any(k not in first for k in data["primary"]):
         return "No eligible first-run pairs. At least one first session has a flag or an unavailable grade."
     left, right = (first[k]["results"] for k in data["primary"])
     require(left.keys() == right.keys() and len(left) == len(hard.TASKS), "incomplete task pairing")
@@ -164,8 +173,8 @@ def contrast(data):
 
 
 def paired_receipts(data):
-    first = {a["config"]: a for a in data["attempts"] if a["rep"] == 1}
-    if any(first.get(k, {}).get("status") != "complete" for k in data["primary"]):
+    first = eligible_first(data)
+    if any(k not in first for k in data["primary"]):
         return []
     rows = ["| Task | MAI Code 2 | MAI Code 2 Flash |", "|---|---|---|"]
     for task in data["tasks"]:
@@ -188,18 +197,27 @@ def markdown(data):
     flagged = sum(a["status"] == "protocol" for a in runs)
     excluded = sum(a["status"] == "disqualified" for a in runs)
     submissions = sum(bool(r) for a in runs for r in a["results"].values())
+    late = [a for a in runs if a["planned_status"] == "timeout"]
+    extra = sum(bool(r) for a in late for r in a["results"].values())
     rows = ["# Flight 02 · Harder maintenance tasks", "",
-            "[Plan](../../series/flight-02/plan.md) · [Task guide](../../tasks/pack-03.md) · "
+            "[Plan](../../series/flight-02/plan.md) · [Post-hoc amendment](../../series/flight-02/amendment.md) · "
+            "[Task guide](../../tasks/pack-03.md) · "
             "[CSV](attempts.csv) · [JSON](results.json)", "",
             f"**{seen}/{len(runs)} sessions reported** as of {data['as_of_utc']}. "
             f"{submissions} graded submissions, {flagged} diagnostic sessions, {excluded} disqualified.", "",
             "## First attempt · MAI Code 2 and MAI Code 2 Flash", "", contrast(data), "",
             *paired_receipts(data),
-            "Six tasks share one time budget. Later runs use different orders. Keep this series separate "
+            "Six tasks share one context. Later runs use different orders. Keep this series separate "
             "from Flight 01. The results describe these configurations on these tasks only.", "",
             "[Replay the two-cent refund](../../series/flight-02/settlement.md) · "
             "[Audit and limitations](../../series/flight-02/README.md)", "",
             "## All runs", "",
+            "**No session deadline.** We removed the 45-minute rule after seeing interim results. "
+            f"‡ marks the {len(late)} sessions the original rule excluded. "
+            f"Under that rule, {submissions - extra} submissions received grades. "
+            f"The amended view includes {extra} additional submissions. "
+            "The 15-second execution limit still applies to every test batch. "
+            "See the [amendment](../../series/flight-02/amendment.md) for both views and the CSV fields.", "",
             "Full passes out of six tasks by repetition. † marks diagnostic sessions. "
             "A missing answer in a completed session fails its task. Unscored sessions show the reason category. "
             "OpenCode Go hit its shared five-hour limit during the first wave. Those interruptions have no grades.", "",
@@ -209,6 +227,8 @@ def markdown(data):
         for a in runs:
             if a["config"] == c["id"]:
                 flag = "†" if a["flags"] else ""
+                if a["planned_status"] == "timeout":
+                    flag += "‡"
                 label = f"{passes(a)}/6{flag}" if a["status"] in ("complete", "protocol") else a["status"]
                 cells.append(f"[{label}](../../series/flight-02/evidence/{a['config']}/r{a['rep']}/)")
         rows.append(f"| {c['name']} | {c['harness']} | " + " | ".join(cells) + " |")

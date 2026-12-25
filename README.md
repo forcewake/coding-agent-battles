@@ -10,7 +10,7 @@ A public benchmark logbook for people choosing a coding agent. Compare two confi
 
 The same 21 configurations face six new tasks in three rotating orders. Reconcile concurrent edits, settle refunds across exchange rates, apply expiring credits, resolve dependencies, synchronize an outbox and schedule field crews. [Pack 03](tasks/pack-03.md) contains 165 checks, including 113 critical checks. Each partial repair passes its smoke test while failing the full evaluation.
 
-Read the first attempt separately. Runs two and three show how results change with order and a fresh context. Each session shares one 45-minute budget across six tasks. The log distinguishes unanswered tasks, wrong answers, execution errors and provider outages.
+Read the first attempt separately. Runs two and three show how results change with order and a fresh context. After seeing interim results we [removed the agent deadline](series/flight-02/amendment.md). The viewer also shows the original 45-minute rule. Both views keep the 15-second limit per program batch and distinguish unanswered tasks, wrong answers, execution errors and provider outages.
 
 **[Why a refund of one cent erased two](series/flight-02/settlement.md)** · Replay two small counterexamples from the first MAI comparison. The original grades stay fixed.
 

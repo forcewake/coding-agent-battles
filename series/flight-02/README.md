@@ -1,6 +1,6 @@
 # Flight 02 · Harder maintenance tasks
 
-[Results](../../docs/hard/README.md) · [Plan](plan.md) · [Configurations](design.json) · [Exercises](../../tasks/pack-03.md) · [All attempts](../../docs/hard/attempts.csv)
+[Results](../../docs/hard/README.md) · [Plan](plan.md) · [Post-hoc amendment](amendment.md) · [Configurations](design.json) · [Exercises](../../tasks/pack-03.md) · [All attempts](../../docs/hard/attempts.csv)
 
 The [public freeze](https://github.com/forcewake/coding-agent-battles/commit/fe18219f08b5ec832e282cbad179b35bbc911b2e) predates the first dispatch. The exercises, expected outputs, execution limits and roster are pinned in [regression tests](../../tests/test_flight_freeze.py). The site and static data checks can evolve without changing those grades.
 
@@ -42,21 +42,21 @@ Follow a run link from the [results table](../../docs/hard/README.md#all-runs). 
 - **Protocol** keeps any grades for diagnosis. One flag excludes that whole session from paired comparisons.
 - **Disqualified** means the [frozen plan](plan.md#counting-outcomes) requires withholding the whole session. Only the attempt record and reason are public. All six task rows are unscored and excluded from replay. For [Hy4 Flash None, run 3](evidence/hy-none/r3/attempt.json), the client overwrote the supplied shell launcher, then rebuilt it without its clean environment and fixed interpreter path. The Python launcher itself was unchanged. No replacement run was issued.
 - **Infrastructure** covers interruptions such as OpenCode Go exhausting its shared five-hour allowance. The session has no grades. Partial edits from interrupted sessions are withheld. Later scheduled repetitions use their own order.
-- **Session timeout** means the agent went over 45 minutes for the six tasks. The whole session is ungraded. A submitted program exceeding its separate 15-second batch limit fails only that task.
+- **Session timeout** appears only under the original 45-minute rule. The default view now grades final submissions regardless of session length. A program exceeding its 15-second batch limit fails that task in either view.
 - **Missing** reserves a slot without a final report at the snapshot time. Refresh the data before drawing conclusions about coverage.
 
 The [planned pair](design.json) is MAI Code 2 and MAI Code 2 Flash. Both first sessions must be eligible. The remaining comparisons are exploratory. Each environment carries its own client behavior, and agents in separate contexts helped author and review these exercises. See the [limitations](plan.md#evidence-boundary).
 
 ### What happened at the 45-minute deadline?
 
-The client could continue working past the admission deadline. The launcher recorded writes for the following number of distinct tasks by minute 45. A write alone says nothing about whether a solution would have passed.
+At the time of the [amendment](amendment.md), two sessions had finished after the deadline. The launcher recorded writes for the following number of distinct tasks by minute 45. A write alone says nothing about whether a solution would have passed.
 
 | Second attempt | Tasks with a write by 45 min | Session duration |
 |---|---:|---:|
 | [DeepSeek V4 Pro Max](evidence/pro/r2/attempt.json) | 4 of 6 | 55 min 55 s |
 | [GLM-5.3 High](evidence/go-glm/r2/attempt.json) | 3 of 6 | 58 min 10 s |
 
-Both clients eventually wrote all six files. Neither session received any grades. The GLM attempt record also documents commands outside the launcher and an unsuccessful direct edit. Its protected files remained unchanged.
+Both clients eventually wrote all six files. Under the original rule both sessions were ungraded. Each passed three tasks when we evaluated the final files. GLM's grades are diagnostic because it used commands outside the launcher and attempted a direct edit. The edit failed and its protected files remained unchanged.
 
 ## Check the data
 
